@@ -2018,6 +2018,23 @@ if __name__ == "__main__":
     </aside>
   </div>
 
+  <!-- Shareable PNG Card Modal (VIP & MVP) -->
+  <div id="share-card-modal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-md items-center justify-center p-4">
+    <div class="glass-card max-w-2xl w-full rounded-3xl border border-amber-500/40 p-5 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="share-card-modal-title" class="text-sm sm:text-base font-black text-amber-300">🖼️ VICI Shareable Tactical Card</h3>
+        <button id="btn-close-share-card" onclick="closeShareCardModal()" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">✕ Close</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center">
+        <canvas id="share-card-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="btn-download-share-card" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition cursor-pointer">⬇️ Download PNG</button>
+        <button id="btn-native-share-card" type="button" class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-black transition cursor-pointer">📤 Share Image</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     function detectDeviceLang() {
       const supported = ['ar', 'en', 'fr', 'tr', 'pt', 'es'];
@@ -6788,6 +6805,7 @@ ${d.summary}
       const inp = document.getElementById('quick-jump-input');
       if (!modal) return;
       modal.classList.remove('hidden');
+      modal.classList.add('flex');
       if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 40); }
       renderQuickJumpResults('');
       playTacticalSound('click');
@@ -7259,8 +7277,18 @@ ${d.summary}
 
     document.getElementById('btn-open-vip-card')?.addEventListener('click', () => openShareCardModal('vip'));
     document.getElementById('btn-open-mvp-card')?.addEventListener('click', () => openShareCardModal('mvp'));
-    document.getElementById('btn-close-share-card')?.addEventListener('click', () => {
-      document.getElementById('share-card-modal')?.classList.add('hidden');
+    function closeShareCardModal() {
+      const m = document.getElementById('share-card-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    document.getElementById('btn-close-share-card')?.addEventListener('click', closeShareCardModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeShareCardModal();
+    });
+    document.getElementById('share-card-modal')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'share-card-modal') closeShareCardModal();
     });
 
     document.getElementById('btn-download-share-card')?.addEventListener('click', () => {
@@ -7295,21 +7323,5 @@ ${d.summary}
     startAutoSyncLoop();
   </script>
 
-  <!-- Shareable PNG Card Modal (VIP & MVP) -->
-  <div id="share-card-modal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-card max-w-2xl w-full rounded-3xl border border-amber-500/40 p-5 flex flex-col gap-4 shadow-2xl">
-      <div class="flex items-center justify-between gap-2">
-        <h3 id="share-card-modal-title" class="text-sm sm:text-base font-black text-amber-300">🖼️ VICI Shareable Tactical Card</h3>
-        <button id="btn-close-share-card" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕ Close</button>
-      </div>
-      <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center">
-        <canvas id="share-card-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
-      </div>
-      <div class="flex flex-wrap items-center justify-end gap-2">
-        <button id="btn-download-share-card" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">⬇️ Download PNG</button>
-        <button id="btn-native-share-card" type="button" class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-black transition">📤 Share Image</button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
