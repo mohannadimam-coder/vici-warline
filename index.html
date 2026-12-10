@@ -183,7 +183,7 @@
             <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">بدون إيميل</span>
           </div>
           <div class="flex gap-2">
-            <input id="login-member-name" type="text" placeholder="اكتب اسمك داخل التحالف..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <input id="login-member-name" type="text" placeholder="Enter your in-game alliance name..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
             <button id="btn-login-member" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition shrink-0">دخول عضو ↗</button>
           </div>
           <div id="member-wa-step" class="hidden flex-col gap-2 pt-2 border-t border-sky-500/25">
@@ -202,7 +202,7 @@
             <span>دخول آدمن (Admin)</span>
           </button>
           <div id="admin-login-box" class="hidden flex gap-2 pt-1">
-            <input id="login-admin-pass" type="password" dir="ltr" placeholder="كلمة مرور الآدمن..." class="flex-1 bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <input id="login-admin-pass" type="password" dir="ltr" placeholder="Admin password..." class="flex-1 bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
             <button id="btn-login-admin" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition shrink-0">تأكيد الدخول ✓</button>
           </div>
         </div>
@@ -221,7 +221,7 @@
     <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-amber-500/40 shadow-2xl overflow-hidden">
       <div class="p-3 border-b border-slate-800 flex items-center gap-2">
         <span class="text-amber-400 text-sm">⚡</span>
-        <input id="quick-jump-input" type="text" placeholder="ابحث عن قسم أو اسم عضو للانتقال الفوري..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" autocomplete="off" />
+        <input id="quick-jump-input" type="text" placeholder="Search module or member name to jump..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" autocomplete="off" />
         <button id="btn-close-quick-jump" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700">✕</button>
       </div>
       <div id="quick-jump-results" class="max-h-80 overflow-y-auto custom-scroll p-2 flex flex-col gap-1"></div>
@@ -672,7 +672,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
               <div class="relative flex-1 min-w-[220px]">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none"></i>
-                <input id="deep-search-input" type="text" placeholder="ابحث في كل أخبار وتحديثات Warline: Sniper Squad..." class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl ps-9 pe-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
+                <input id="deep-search-input" type="text" placeholder="Search all Warline: Sniper Squad news & updates..." class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl ps-9 pe-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
               </div>
               <select id="tier-filter" class="bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500">
                 <option value="all">كل المصادر (رسمي + غير رسمي)</option>
@@ -740,7 +740,7 @@
                       <option value="leak">تسريب</option>
                     </select>
                   </div>
-                  <textarea id="custom-raw-text" rows="3" placeholder="الصق أي منشور لـ Warline: Sniper Squad لفحص مصداقيته ونشره..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-500"></textarea>
+                  <textarea id="custom-raw-text" rows="3" placeholder="Paste any Warline: Sniper Squad post to verify & publish..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-500"></textarea>
                   <button id="ui-ingest-btn" type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">مطابقة ونشر لمجموعة Vici</button>
                 </form>
               </div>
@@ -844,7 +844,7 @@
               <option value="instagram">Instagram (Warline Official)</option>
               <option value="reddit">Reddit (r/WarlineOfficial)</option>
             </select>
-            <input id="comm-imp-url" type="url" placeholder="رابط المصدر (URL)..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+            <input id="comm-imp-url" type="url" placeholder="Source URL..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
             <select id="comm-imp-route" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
               <option value="event">توجيه إلى: تقويم الفعاليات</option>
               <option value="code">توجيه إلى: أكواد الهدايا</option>
@@ -852,7 +852,7 @@
               <option value="guide">توجيه إلى: المجتمعات فقط</option>
             </select>
             <button type="submit" class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">تلخيص ونشر مع المصدر ✓</button>
-            <textarea id="comm-imp-text" rows="2" placeholder="الصق نص المنشور من Discord أو Facebook أو Instagram هنا..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white" required></textarea>
+            <textarea id="comm-imp-text" rows="2" placeholder="Paste post text from Discord, Facebook, or Instagram here..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white" required></textarea>
           </form>
 
           <!-- Summarized Community Posts Grid (with Source below every post) -->
@@ -928,15 +928,15 @@
 
             <!-- Collapsible Add New Event Form -->
             <form id="add-gantt-event-form" data-admin-only="1" class="hidden grid grid-cols-1 sm:grid-cols-6 gap-2 p-3 rounded-xl bg-slate-900/90 border border-amber-500/30">
-              <input id="new-ev-name" type="text" placeholder="اسم الفعالية الجديدة..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
-              <input id="new-ev-time" type="text" placeholder="وقت الفعالية (مثال: 20:00 UTC)..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              <input id="new-ev-name" type="text" placeholder="New event name..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
+              <input id="new-ev-time" type="text" placeholder="Event time (e.g. 20:00 UTC)..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               <select id="new-ev-cat" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
                 <option value="discount">فعالية الخصومات</option>
                 <option value="conquest">فعاليات الغزو</option>
                 <option value="special">فعالية خاصة</option>
               </select>
               <button type="submit" class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">حفظ ومزامنة ✓</button>
-              <input id="new-ev-desc" type="text" placeholder="وصف الفعالية وتفاصيلها للأعضاء..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              <input id="new-ev-desc" type="text" placeholder="Event description & details for members..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               <select id="new-ev-start" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
                 <option value="0">من الإثنين (07/12)</option>
                 <option value="1">من الثلاثاء (08/12)</option>
@@ -1076,14 +1076,14 @@
               <button id="btn-share-scout-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">مشاركة رصد الخصم واتساب ↗</button>
             </div>
             <form id="enemy-scout-form" data-admin-only="1" class="grid grid-cols-2 sm:grid-cols-6 gap-2 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
-              <input id="sc-enemy-name" type="text" placeholder="اسم التحالف الخصم..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
+              <input id="sc-enemy-name" type="text" placeholder="Enemy alliance name..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
               <select id="sc-day" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold">
                 <option value="Day 1">Day 1</option><option value="Day 2">Day 2</option><option value="Day 3">Day 3</option>
                 <option value="Day 4">Day 4</option><option value="Day 5">Day 5</option><option value="Day 6">Day 6 (Showdown)</option>
               </select>
-              <input id="sc-vici-pts" type="number" min="0" step="0.1" placeholder="نقاط Vici (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-emerald-300 font-bold" required />
-              <input id="sc-enemy-pts" type="number" min="0" step="0.1" placeholder="نقاط الخصم (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-rose-300 font-bold" required />
-              <input id="sc-peak-utc" type="text" placeholder="ذروة الخصم (مثال 21:00 UTC)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+              <input id="sc-vici-pts" type="number" min="0" step="0.1" placeholder="Vici Score (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-emerald-300 font-bold" required />
+              <input id="sc-enemy-pts" type="number" min="0" step="0.1" placeholder="Enemy Score (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-rose-300 font-bold" required />
+              <input id="sc-peak-utc" type="text" placeholder="Enemy peak (e.g. 21:00 UTC)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               <button type="submit" class="py-1.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-extrabold transition">+ تسجيل رصد</button>
             </form>
             <div id="enemy-scout-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
@@ -1258,7 +1258,7 @@
                 <p class="text-xs text-slate-400 mt-0.5">رسالة جاهزة تشرح للعضو الجديد قواعد التبرع بالطاقة، أولوية الـ 5 ضباط، ونظام القطار.</p>
               </div>
               <div class="flex items-center gap-2">
-                <input id="onb-recruit-name" type="text" placeholder="اسم العضو الجديد (اختياري)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white w-44" />
+                <input id="onb-recruit-name" type="text" placeholder="New member name (optional)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white w-44" />
                 <select id="onb-lang" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-sky-300">
                   <option value="ar">العربية</option>
                   <option value="en" selected>English</option>
@@ -1395,7 +1395,7 @@
 
             <!-- Add Member Form -->
             <form id="roster-add-form" data-admin-only="1" class="grid grid-cols-2 sm:grid-cols-7 gap-2 bg-slate-950/70 border border-purple-500/30 rounded-xl p-3">
-              <input id="ros-name" type="text" placeholder="اسم العضو الجديد..." class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
+              <input id="ros-name" type="text" placeholder="New member name..." class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
               <select id="ros-rank" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-300 font-bold">
                 <option value="L5">L5 (قائد)</option>
                 <option value="L4">L4 (ضابط)</option>
@@ -1403,8 +1403,8 @@
                 <option value="L2">L2 (عضو)</option>
                 <option value="L1">L1 (احتياط)</option>
               </select>
-              <input id="ros-power" type="number" step="0.1" min="0" placeholder="القوة (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
-              <input id="ros-level" type="number" min="1" max="35" value="27" placeholder="المستوى" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              <input id="ros-power" type="number" step="0.1" min="0" placeholder="Power (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
+              <input id="ros-level" type="number" min="1" max="35" value="27" placeholder="Level" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               <input id="ros-train" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="موعد القطار" / dir="ltr">
               <button type="submit" class="py-1.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">+ إضافة عضو</button>
             </form>
@@ -1423,7 +1423,7 @@
             </div>
 
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <input id="roster-search" type="text" placeholder="بحث بالاسم، الرتبة، الدور، أو VIP القطار..." class="w-full sm:w-72 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white" />
+              <input id="roster-search" type="text" placeholder="Search by name, rank, role, or Train VIP..." class="w-full sm:w-72 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white" />
               <div class="flex items-center gap-2">
                 <label class="text-[11px] text-slate-400">ترتيب حسب:</label>
                 <select id="roster-sort" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs font-bold text-amber-300">
@@ -1543,7 +1543,7 @@
                 <label class="text-[11px] font-bold text-amber-300">قائد القطار (Conductor)</label>
                 <div class="relative">
                   <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                  <input id="tr-conductor-input" type="text" autocomplete="off" placeholder="ابحث عن قائد القطار..." class="w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-amber-500" required />
+                  <input id="tr-conductor-input" type="text" autocomplete="off" placeholder="Search Train Conductor..." class="w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-amber-500" required />
                 </div>
                 <div id="tr-conductor-dd" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-44 overflow-y-auto custom-scroll"></div>
               </div>
@@ -1553,7 +1553,7 @@
               </div>
               <div class="md:col-span-3 flex flex-col gap-1">
                 <label class="text-[11px] font-bold text-sky-300">وقت انطلاق القطار</label>
-                <input id="tr-launch-time" type="text" dir="ltr" placeholder="مثال: 20:00 UTC" class="bg-slate-900 border border-sky-500/40 rounded-lg px-2.5 py-2 text-xs text-sky-200 font-bold" />
+                <input id="tr-launch-time" type="text" dir="ltr" placeholder="e.g. 20:00 UTC" class="bg-slate-900 border border-sky-500/40 rounded-lg px-2.5 py-2 text-xs text-sky-200 font-bold" />
               </div>
               <div class="md:col-span-2 flex flex-col gap-1">
                 <label class="text-[11px] font-bold text-emerald-300">الجولة القادمة (+7 أيام)</label>
@@ -1575,7 +1575,7 @@
               </div>
               <div class="md:col-span-6 flex flex-col gap-1">
                 <label class="text-[11px] font-bold text-slate-400">سبب مخصص (اختياري)</label>
-                <input id="tr-vip-custom-reason" type="text" placeholder="أو اكتب سبباً مخصصاً..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+                <input id="tr-vip-custom-reason" type="text" placeholder="Or enter custom reason..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
               </div>
               <!-- Single VIP Searchable Autocomplete Slot (1 Person Only) -->
               <div class="md:col-span-12 pt-2 border-t border-slate-800/80">
@@ -1583,7 +1583,7 @@
                   <label class="text-[11px] font-bold text-sky-300">العضو المختار للـ VIP (شخص واحد فقط)</label>
                   <div class="relative">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                    <input id="vip-slot-1" data-vip-slot="1" type="text" autocomplete="off" placeholder="اكتب أول أحرف من اسم العضو..." class="vip-ac-input w-full bg-slate-900 border border-sky-500/40 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-sky-400" />
+                    <input id="vip-slot-1" data-vip-slot="1" type="text" autocomplete="off" placeholder="Type first letters of member name..." class="vip-ac-input w-full bg-slate-900 border border-sky-500/40 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-sky-400" />
                   </div>
                   <div id="vip-dd-1" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-sky-500/40 rounded-xl shadow-2xl max-h-40 overflow-y-auto custom-scroll"></div>
                 </div>
@@ -1622,7 +1622,7 @@
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">الدور القيادي</label>
-                <input id="edit-m-role" type="text" placeholder="مثال: الدبلوماسي" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+                <input id="edit-m-role" type="text" placeholder="e.g. Diplomat" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">القوة (M)</label>
@@ -1648,7 +1648,7 @@
               </div>
               <div class="col-span-2 flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">ركاب VIP في القطار (افصل بفاصلة، حتى 5 أسماء)</label>
-                <input id="edit-m-vips" type="text" placeholder="مثال: HellShade, .com" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+                <input id="edit-m-vips" type="text" placeholder="e.g. HellShade, .com" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="col-span-2 sm:col-span-1 flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">رقم الواتساب (WhatsApp)</label>
@@ -1740,7 +1740,7 @@
                 <option value="قائد القطار">قاد القطار</option>
                 <option value="حرب / VS">حرب / نقاط VS</option>
               </select>
-              <input id="prof-log-reason" type="text" placeholder="اكتب الملاحظة أو سبب الـ VIP..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
+              <input id="prof-log-reason" type="text" placeholder="Enter note or VIP reason..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
               <button type="submit" class="py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">+ حفظ في الملف</button>
             </form>
           </div>
@@ -1760,8 +1760,8 @@
             <!-- Send Message to Admin Form (Available to All Members & Admins) -->
             <form id="msg-admin-form" class="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3.5 flex flex-col gap-2.5 text-xs">
               <div class="font-extrabold text-purple-300">إرسال رسالة جديدة إلى الإدارة:</div>
-              <input id="msg-admin-subject" type="text" placeholder="عنوان الرسالة (مثال: طلب مقعد VIP / بلاغ / اقتراح)..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" required />
-              <textarea id="msg-admin-body" rows="3" placeholder="اكتب رسالتك هنا..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" required></textarea>
+              <input id="msg-admin-subject" type="text" placeholder="Subject (e.g. VIP Request / Report / Suggestion)..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" required />
+              <textarea id="msg-admin-body" rows="3" placeholder="Write your message here..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" required></textarea>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold cursor-pointer">
                   <span>📎 إرفاق صورة أو وثيقة</span>
@@ -4397,7 +4397,7 @@ ${d.summary}
       if (document.getElementById('new-ev-time')) document.getElementById('new-ev-time').value = '';
       if (document.getElementById('new-ev-desc')) document.getElementById('new-ev-desc').value = '';
       document.getElementById('add-gantt-event-form').classList.add('hidden');
-      recordAutoSnapshot('إضافة فعالية: ' + name);
+      recordAutoSnapshot('Added Event: ' + name);
       pushRosterToGoogleSheet(true);
       renderGanttTimeline();
       if (window.lucide) lucide.createIcons();
@@ -4591,16 +4591,16 @@ ${d.summary}
 
       const isArSec = typeof getUiLang === 'function' && getUiLang() === 'ar';
       const secTitles = isArSec ? {
-        members: '👥 إدارة الأعضاء وفرق الحرب',
-        train: '🚂 قطار التحالف ومقاعد VIP',
-        schedule: '📅 تقويم الفعاليات وVS',
-        meta: '🛡️ نمو Vici والميتا',
-        simulator: '📡 الرصد والبحث المباشر',
-        community: '💬 المجتمعات والديسكورد',
-        season: '🗂️ المواسم المفروزة',
-        guides: '📖 شروحات المواسم',
-        codes: '🎁 أكواد الهدايا',
-        blueprint: '🤖 بوت 24/7 (Python)'
+        members: '👥 Members & War Squads',
+        train: '🚂 Alliance Train & VIP',
+        schedule: '📅 Events & VS Calendar',
+        meta: '🛡️ Vici Growth & Meta',
+        simulator: '📡 Live Monitor & Search',
+        community: '💬 Community & Discord',
+        season: '🗂️ Sorted Seasons',
+        guides: '📖 Season Guides',
+        codes: '🎁 Gift Codes',
+        blueprint: '🤖 24/7 Bot (Python)'
       } : {
         members: '👥 Members & War Squads',
         train: '🚂 Alliance Train & VIP',
@@ -4655,7 +4655,7 @@ ${d.summary}
       const route = document.getElementById('comm-imp-route').value;
       const txt = document.getElementById('comm-imp-text').value.trim();
       if (!txt) return;
-      const secMap = { event: 'تقويم الفعاليات', code: 'أكواد الهدايا', update: 'شروحات المواسم', guide: 'المجتمعات' };
+      const secMap = { event: 'Events Calendar', code: 'Gift Codes', update: 'Season Guides', guide: 'Community' };
       const summary = txt.length > 180 ? txt.slice(0, 177) + '...' : txt;
       const newPost = {
         id: `cm-${Date.now()}`, platform: plat, channel: 'Imported', section: secMap[route],
@@ -4863,7 +4863,7 @@ ${d.summary}
       const snaps = getSnapshots();
       const isArSnap = typeof getUiLang === 'function' && getUiLang() === 'ar';
       sel.innerHTML = snaps.length
-        ? snaps.map(s => `<option value="${s.id}">${isArSnap ? s.label : s.label.replace('نقطة البداية الافتراضية', 'Default Baseline Snapshot').replace('حفظ يدوي من القائد', 'Manual Leader Snapshot').replace('تحديث بيانات الأعضاء/القطار', 'Roster / Train Update')}</option>`).join('')
+        ? snaps.map(s => `<option value="${s.id}">${isArSnap ? s.label : toEnSnapshotLabel(s.label).replace('حفظ يدوي من القائد', 'Manual Leader Snapshot').replace('تحديث بيانات الأعضاء/القطار', 'Roster / Train Update')}</option>`).join('')
         : `<option value="">${isArSnap ? 'لا توجد لقطات سابقة بعد' : 'No snapshots saved yet'}</option>`;
     }
 
@@ -5007,7 +5007,7 @@ ${d.summary}
       const completedDate = m.trainDate || getUtcTodayIso();
       if (!Array.isArray(m.trainHistory)) m.trainHistory = [];
       if (!m.trainHistory.some(h => h.date === completedDate && h.role === 'قائد القطار')) {
-        m.trainHistory.unshift({ date: completedDate, role: 'قائد القطار', reason: 'أتمّ قيادة القطار بنجاح' });
+        m.trainHistory.unshift({ date: completedDate, role: 'Train Conductor', reason: 'Completed Train run successfully' });
       }
       m.trainCount = Number(m.trainCount || 0) + 1;
       const baseDate = m.nextRound && m.nextRound > completedDate ? m.nextRound : addDaysIso(completedDate, 7);
@@ -5027,7 +5027,7 @@ ${d.summary}
       const roleEl = document.getElementById('prof-role');
       if (m.role) { roleEl.textContent = m.role; roleEl.classList.remove('hidden'); }
       else { roleEl.classList.add('hidden'); }
-      document.getElementById('prof-meta').textContent = `القوة: ${m.power}M • المستوى: Lv ${m.level || 27} • ${getActualSimLastSeen(m)} • نقاط VS: ${m.vsPoints || 0}`;
+      document.getElementById('prof-meta').textContent = `Power: ${m.power}M • Lv ${m.level || 27} • ${getActualSimLastSeen(m)} • VS: ${(m.vsPoints || 0).toLocaleString('en-US')} pts`;
 
       const tCount = Number(m.trainCount || 0);
       const vCount = Number(m.vipCount || 0);
@@ -5055,12 +5055,25 @@ ${d.summary}
       const hEl = document.getElementById('prof-history-list');
       hEl.innerHTML = hist.length
         ? hist.map(h => {
-            const badgeCls = h.role === 'VIP' ? 'bg-sky-500/20 text-sky-300' : (h.role === 'قائد القطار' ? 'bg-amber-500/20 text-amber-300' : (h.role === 'ملاحظة' ? 'bg-purple-500/20 text-purple-300' : 'bg-emerald-500/20 text-emerald-300'));
+            const enRole = h.role === 'قائد القطار' ? 'Train Conductor' : (h.role === 'ملاحظة' ? 'Note' : (h.role === 'تحديث' ? 'Update' : (h.role === 'حرب / VS' ? 'War / VS' : (h.role === 'إنذار' ? 'Strike' : (h.role || 'Update')))));
+            const enReason = String(h.reason || '')
+              .replace('مجدول من كشف Drive (تم التنفيذ)', 'Scheduled from Drive (Completed)')
+              .replace('مجدول من كشف Drive (مجدول)', 'Scheduled from Drive (Scheduled)')
+              .replace(/مقعد VIP مع ([^ (]+)\s*\(كشف Drive\)/g, 'VIP Seat with $1 (Drive)')
+              .replace('أتمّ قيادة القطار بنجاح', 'Completed Train run successfully')
+              .replace('تغيير الحالة إلى:', 'Status changed to:')
+              .replace('جاهز للحشد', 'Rally Ready')
+              .replace('درع مفعل', 'Shield Active')
+              .replace('خامل / غير متصل', 'Inactive / Offline')
+              .replace('تحديث بيانات', 'Profile updated')
+              .replace('تحديث الملف:', 'Profile update:')
+              .replace('تأكيد حضور الحرب / Ragnarok', 'Confirmed War / Ragnarok attendance');
+            const badgeCls = h.role === 'VIP' ? 'bg-sky-500/20 text-sky-300' : (h.role === 'قائد القطار' || enRole === 'Train Conductor' ? 'bg-amber-500/20 text-amber-300' : (h.role === 'ملاحظة' || enRole === 'Note' ? 'bg-purple-500/20 text-purple-300' : 'bg-emerald-500/20 text-emerald-300'));
             return `
               <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-xs">
                 <div>
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${badgeCls}">${h.role}</span>
-                  <span class="text-slate-200 font-semibold ms-1.5">${h.reason || (getUiLang() === 'ar' ? 'بدون تفاصيل' : 'No details')}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${badgeCls}">${enRole}</span>
+                  <span class="text-slate-200 font-semibold ms-1.5">${enReason || 'No details'}</span>
                 </div>
                 <span class="font-mono text-[11px] text-slate-400 shrink-0">${h.date}</span>
               </div>
@@ -5334,7 +5347,7 @@ ${d.summary}
                 ${m.whatsapp ? `<button data-ros-wa="${m.id}" class="px-1.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-[10px] font-bold" title="مراسلة واتساب">${isArRos ? '💬 واتساب' : '💬 WhatsApp'}</button>` : ''}
                 <button data-ros-prof="${m.id}" class="px-1.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 text-[10px] font-bold" title="ملف العضو">${isArRos ? 'ملف' : 'Profile'} (${(m.trainCount || 0) + (m.vipCount || 0)})</button>
                 <button data-ros-edit="${m.id}" class="px-1.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-[10px] font-bold" title="تعديل">${isArRos ? 'تعديل' : 'Edit'}</button>
-                <button data-ros-del="${m.id}" class="p-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs" title="حذف">✕</button>
+                <button data-ros-del="${m.id}" class="p-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs" title="Delete">✕</button>
               </div>
             </div>
             <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80 text-[10px]">
@@ -5367,7 +5380,7 @@ ${d.summary}
           item.status = order[(order.indexOf(item.status) + 1) % order.length];
           if (!Array.isArray(item.trainHistory)) item.trainHistory = [];
           const lblMap = { ready: 'جاهز للحشد', shield: 'درع مفعل', offline: 'خامل / غير متصل' };
-          item.trainHistory.unshift({ date: getUtcTodayIso(), role: 'تحديث', reason: `تغيير الحالة إلى: ${lblMap[item.status]}` });
+          item.trainHistory.unshift({ date: getUtcTodayIso(), role: 'Update', reason: `Status changed to: ${item.status}` });
           saveRoster();
           renderRoster();
         });
