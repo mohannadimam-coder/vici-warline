@@ -84,6 +84,30 @@
     body.role-member #btn-sos-rally {
       display: none !important;
     }
+        .collapsible-nav-body {
+      max-height: 750px;
+      opacity: 1;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    .collapsible-nav-body.nav-collapsed {
+      max-height: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none;
+      border-top-width: 0 !important;
+    }
+    @keyframes magicDockIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .magic-dock-show {
+      animation: magicDockIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    input[type="date"], input[type="time"] {
+      direction: ltr !important;
+      unicode-bidi: isolate;
+      text-align: center;
+    }
     body.css-fullscreen {
       position: fixed !important;
       inset: 0 !important;
@@ -108,6 +132,19 @@
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(245,158,11,0.18)_0%,_rgba(15,23,42,0.94)_58%,_#020617_100%)] pointer-events-none"></div>
     <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px); background-size: 44px 44px;"></div>
 
+    <div class="absolute top-4 end-4 z-20 flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-slate-700/80 backdrop-blur">
+      <i data-lucide="globe-2" class="w-3.5 h-3.5 text-amber-400"></i>
+      <select id="landing-lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+        <option value="auto" class="bg-slate-900">🌐 Auto</option>
+        <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
+        <option value="en" class="bg-slate-900">🇺🇸 English</option>
+        <option value="bilingual" class="bg-slate-900">⚡ AR + EN</option>
+        <option value="fr" class="bg-slate-900">🇫🇷 Français</option>
+        <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
+        <option value="pt" class="bg-slate-900">🇧🇷 Português</option>
+        <option value="es" class="bg-slate-900">🇪🇸 Español</option>
+      </select>
+    </div>
     <div class="relative z-10 max-w-2xl w-full flex flex-col items-center gap-7">
       <div class="relative flex items-center justify-center">
         <span class="absolute w-32 h-32 rounded-full border border-amber-400/35 radar-ring pointer-events-none"></span>
@@ -174,9 +211,29 @@
     </div>
   </div>
 
-  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Quick Jump Command Palette Modal -->
+  <div id="quick-jump-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-amber-500/40 shadow-2xl overflow-hidden">
+      <div class="p-3 border-b border-slate-800 flex items-center gap-2">
+        <span class="text-amber-400 text-sm">⚡</span>
+        <input id="quick-jump-input" type="text" placeholder="ابحث عن قسم أو اسم عضو للانتقال الفوري..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" autocomplete="off" />
+        <button id="btn-close-quick-jump" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700">✕</button>
+      </div>
+      <div id="quick-jump-results" class="max-h-80 overflow-y-auto custom-scroll p-2 flex flex-col gap-1"></div>
+    </div>
+  </div>
 
-  <header id="main-header" class="bg-slate-950/95 border-b border-amber-500/20 sticky top-0 z-30 backdrop-blur-md">
+  <!-- Floating Mobile Quick-Dock -->
+  <div id="floating-quick-dock" class="hidden fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-slate-950/90 backdrop-blur-md border border-amber-500/40 rounded-full px-2.5 py-1.5 shadow-2xl">
+    <button id="btn-dock-top" type="button" class="px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[11px] font-extrabold transition">⬆️ للأعلى</button>
+    <button id="btn-dock-nav" type="button" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">▲ القائمة</button>
+    <button id="btn-dock-hub" type="button" class="hidden px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[11px] font-bold transition">🏠 الأقسام</button>
+    <button id="btn-dock-logout" type="button" class="px-2.5 py-1 rounded-full bg-rose-600/25 hover:bg-rose-600/45 text-rose-200 text-[11px] font-extrabold transition">🚪 خروج</button>
+  </div>
+
+<div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <header id="main-header" class="bg-slate-950/95 border-b border-amber-500/20 relative md:sticky md:top-0 z-30 backdrop-blur-md transition-all duration-300">
     <div class="w-full px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-emerald-600/20 border border-amber-400/40 flex items-center justify-center shadow-lg shrink-0">
@@ -224,9 +281,24 @@
             <option value="es" class="bg-slate-900">🇪🇸 Español</option>
           </select>
         </div>
+
+        <button id="btn-toggle-top-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center gap-1 transition" title="إخفاء أو إظهار القائمة">
+          <span id="lbl-toggle-top-nav">▲ إخفاء القائمة</span>
+        </button>
+
+        <button id="btn-quick-jump" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1 transition" title="انتقال سريع للأقسام والأعضاء">
+          <span>⚡ انتقال سريع</span>
+        </button>
+
+        <button id="btn-sound-toggle" type="button" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition" title="المؤثرات الصوتية">🔊</button>
+
+        <button id="btn-logout-header" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 text-xs font-extrabold flex items-center gap-1 transition" title="خروج من التطبيق">
+          <span>🚪 خروج</span>
+        </button>
       </div>
     </div>
 
+    <div id="collapsible-header-nav" class="collapsible-nav-body">
     <!-- Primary Section Tabs -->
     <div class="bg-slate-900/85 border-t border-slate-800/80 px-4 lg:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <nav class="flex flex-wrap items-center gap-1.5">
@@ -326,6 +398,7 @@
         </button>
       </div>
     </div>
+    </div>
   </header>
 
   <div class="flex-1 flex relative overflow-hidden">
@@ -351,6 +424,7 @@
               <span id="admin-inbox-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
             </button>
             <button id="btn-switch-account" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">تبديل الحساب</button>
+            <button id="btn-logout-app" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-500/40 text-rose-200 text-[11px] font-extrabold transition">🚪 خروج</button>
             <div class="admin-only flex items-center gap-2 flex-wrap">
               <i data-lucide="history" class="w-3.5 h-3.5 text-sky-400"></i>
               <label class="text-slate-400 text-[11px]">العودة إلى تاريخ:</label>
@@ -1276,7 +1350,7 @@
               </select>
               <input id="ros-power" type="number" step="0.1" min="0" placeholder="القوة (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
               <input id="ros-level" type="number" min="1" max="35" value="27" placeholder="المستوى" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-              <input id="ros-train" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="موعد القطار" />
+              <input id="ros-train" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="موعد القطار" / dir="ltr">
               <button type="submit" class="py-1.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">+ إضافة عضو</button>
             </form>
 
@@ -1359,9 +1433,9 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="search" class="w-4 h-4 text-sky-400"></i>
-                  تعيين قائد القطار ومقاعد VIP (1–5) مع التعبئة التلقائية بالبحث
+                  تعيين قائد القطار والعضو المختار للـ VIP (شخص واحد)
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">اكتب أول أحرف من اسم أي عضو في خانات VIP ليظهر لك فوراً، ويتحدّث موعد الجولة القادمة تلقائياً (+7 أيام).</p>
+                <p class="text-xs text-slate-400 mt-0.5">حدّد قائد القطار، وقت الانطلاق، العضو المختار للـ VIP وسبب اختياره ليصل الإشعار متكاملاً للجميع.</p>
               </div>
               <div class="flex items-center gap-2">
                 <button id="btn-auto-rotate-overdue" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">تحديث المواعيد المنتهية (+7 أيام)</button>
@@ -1370,7 +1444,7 @@
             </div>
 
             <form id="train-assign-form" data-admin-only="1" class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-slate-950/75 border border-slate-800 rounded-xl p-4">
-              <div class="md:col-span-4 flex flex-col gap-1 relative">
+              <div class="md:col-span-3 flex flex-col gap-1 relative">
                 <label class="text-[11px] font-bold text-amber-300">قائد القطار (Conductor)</label>
                 <div class="relative">
                   <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
@@ -1378,13 +1452,17 @@
                 </div>
                 <div id="tr-conductor-dd" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-44 overflow-y-auto custom-scroll"></div>
               </div>
-              <div class="md:col-span-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-slate-300">تاريخ القطار (Train Date)</label>
-                <input id="tr-date-input" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-200 font-bold" required />
+              <div class="md:col-span-2 flex flex-col gap-1">
+                <label class="text-[11px] font-bold text-slate-300">تاريخ القطار</label>
+                <input id="tr-date-input" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-200 font-bold" required / dir="ltr">
               </div>
               <div class="md:col-span-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-emerald-300">الجولة القادمة (تلقائي +7 أيام)</label>
-                <input id="tr-next-input" type="date" class="bg-slate-900 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-xs text-emerald-300 font-bold" />
+                <label class="text-[11px] font-bold text-sky-300">وقت انطلاق القطار</label>
+                <input id="tr-launch-time" type="text" dir="ltr" placeholder="مثال: 20:00 UTC" class="bg-slate-900 border border-sky-500/40 rounded-lg px-2.5 py-2 text-xs text-sky-200 font-bold" />
+              </div>
+              <div class="md:col-span-2 flex flex-col gap-1">
+                <label class="text-[11px] font-bold text-emerald-300">الجولة القادمة (+7 أيام)</label>
+                <input id="tr-next-input" type="date" class="bg-slate-900 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-xs text-emerald-300 font-bold" / dir="ltr">
               </div>
               <div class="md:col-span-2 flex items-end">
                 <button type="submit" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">حفظ القطار ✓</button>
@@ -1404,47 +1482,15 @@
                 <label class="text-[11px] font-bold text-slate-400">سبب مخصص (اختياري)</label>
                 <input id="tr-vip-custom-reason" type="text" placeholder="أو اكتب سبباً مخصصاً..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
               </div>
-              <!-- 5 VIP Searchable Autocomplete Slots -->
-              <div class="md:col-span-12 grid grid-cols-1 sm:grid-cols-5 gap-2.5 pt-2 border-t border-slate-800/80">
-                <div class="flex flex-col gap-1 relative">
-                  <label class="text-[10px] font-bold text-sky-300">VIP 1 (بحث تلقائي)</label>
+              <!-- Single VIP Searchable Autocomplete Slot (1 Person Only) -->
+              <div class="md:col-span-12 pt-2 border-t border-slate-800/80">
+                <div class="flex flex-col gap-1 relative max-w-md">
+                  <label class="text-[11px] font-bold text-sky-300">العضو المختار للـ VIP (شخص واحد فقط)</label>
                   <div class="relative">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                    <input id="vip-slot-1" data-vip-slot="1" type="text" autocomplete="off" placeholder="اكتب أول أحرف..." class="vip-ac-input w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+                    <input id="vip-slot-1" data-vip-slot="1" type="text" autocomplete="off" placeholder="اكتب أول أحرف من اسم العضو..." class="vip-ac-input w-full bg-slate-900 border border-sky-500/40 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-sky-400" />
                   </div>
                   <div id="vip-dd-1" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-sky-500/40 rounded-xl shadow-2xl max-h-40 overflow-y-auto custom-scroll"></div>
-                </div>
-                <div class="flex flex-col gap-1 relative">
-                  <label class="text-[10px] font-bold text-sky-300">VIP 2 (بحث تلقائي)</label>
-                  <div class="relative">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                    <input id="vip-slot-2" data-vip-slot="2" type="text" autocomplete="off" placeholder="اكتب أول أحرف..." class="vip-ac-input w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
-                  </div>
-                  <div id="vip-dd-2" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-sky-500/40 rounded-xl shadow-2xl max-h-40 overflow-y-auto custom-scroll"></div>
-                </div>
-                <div class="flex flex-col gap-1 relative">
-                  <label class="text-[10px] font-bold text-sky-300">VIP 3 (بحث تلقائي)</label>
-                  <div class="relative">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                    <input id="vip-slot-3" data-vip-slot="3" type="text" autocomplete="off" placeholder="اكتب أول أحرف..." class="vip-ac-input w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
-                  </div>
-                  <div id="vip-dd-3" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-sky-500/40 rounded-xl shadow-2xl max-h-40 overflow-y-auto custom-scroll"></div>
-                </div>
-                <div class="flex flex-col gap-1 relative">
-                  <label class="text-[10px] font-bold text-sky-300">VIP 4 (بحث تلقائي)</label>
-                  <div class="relative">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                    <input id="vip-slot-4" data-vip-slot="4" type="text" autocomplete="off" placeholder="اكتب أول أحرف..." class="vip-ac-input w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
-                  </div>
-                  <div id="vip-dd-4" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-sky-500/40 rounded-xl shadow-2xl max-h-40 overflow-y-auto custom-scroll"></div>
-                </div>
-                <div class="flex flex-col gap-1 relative">
-                  <label class="text-[10px] font-bold text-sky-300">VIP 5 (بحث تلقائي)</label>
-                  <div class="relative">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
-                    <input id="vip-slot-5" data-vip-slot="5" type="text" autocomplete="off" placeholder="اكتب أول أحرف..." class="vip-ac-input w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
-                  </div>
-                  <div id="vip-dd-5" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-sky-500/40 rounded-xl shadow-2xl max-h-40 overflow-y-auto custom-scroll"></div>
                 </div>
               </div>
             </form>
@@ -1499,11 +1545,11 @@
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">موعد القطار (Train Date)</label>
-                <input id="edit-m-train" type="date" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" />
+                <input id="edit-m-train" type="date" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" / dir="ltr">
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">الجولة القادمة (Next Round)</label>
-                <input id="edit-m-next" type="date" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-emerald-200" />
+                <input id="edit-m-next" type="date" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-emerald-200" / dir="ltr">
               </div>
               <div class="col-span-2 flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">ركاب VIP في القطار (افصل بفاصلة، حتى 5 أسماء)</label>
@@ -1592,7 +1638,7 @@
 
             <form id="prof-add-log-form" data-admin-only="1" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs">
               <input type="hidden" id="prof-m-id" />
-              <input id="prof-log-date" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" required />
+              <input id="prof-log-date" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" required / dir="ltr">
               <select id="prof-log-type" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-sky-300 font-bold">
                 <option value="ملاحظة">ملاحظة إدارية</option>
                 <option value="VIP">أخذ مقعد VIP</option>
@@ -1879,9 +1925,15 @@ if __name__ == "__main__":
 
   <script>
     function detectDeviceLang() {
-      const raw = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
-      const short = raw.split('-')[0];
-      return ['ar', 'en', 'fr', 'tr', 'pt', 'es'].includes(short) ? short : 'en';
+      const supported = ['ar', 'en', 'fr', 'tr', 'pt', 'es'];
+      const candidates = [];
+      if (navigator.language) candidates.push(navigator.language);
+      if (Array.isArray(navigator.languages)) candidates.push(...navigator.languages);
+      for (const c of candidates) {
+        const short = String(c || '').toLowerCase().split(/[-_]/)[0];
+        if (supported.includes(short)) return short;
+      }
+      return 'en';
     }
 
     const UI_STRINGS = {
@@ -3490,6 +3542,41 @@ ${d.summary}
       'إغلاق VS اليوم:': { en: 'VS Day Close:' },
       '⚠️ أقل من ساعة!': { en: '⚠️ Under 1 Hour!' },
       'بدء المؤقت': { en: 'Start Timer' },
+      '▲ إخفاء القائمة': { en: '▲ Hide Menu' },
+      '▼ إظهار القائمة': { en: '▼ Show Menu' },
+      '🚪 خروج': { en: '🚪 Logout' },
+      '⚡ انتقال سريع': { en: '⚡ Quick Jump' },
+      '⬆️ للأعلى': { en: '⬆️ Top' },
+      '▲ القائمة': { en: '▲ Menu' },
+      '▼ القائمة': { en: '▼ Menu' },
+      '🏠 الأقسام': { en: '🏠 Hub' },
+      'مركز القيادة التكتيكي وإدارة العمليات': { en: 'Tactical Command & Operations Hub', tr: 'Taktik Komuta ve Operasyon Merkezi', fr: 'Centre de Commandement Tactique', es: 'Centro de Mando Táctico', pt: 'Centro de Comando Tático' },
+      '⚡ مزامنة وحفظ تلقائي': { en: '⚡ Auto-Sync & Cloud Save', tr: '⚡ Otomatik Senkronizasyon', fr: '⚡ Synchro Auto', es: '⚡ Sincronización Auto', pt: '⚡ Sincronização Auto' },
+      'دخول الأعضاء (اطلاع فقط)': { en: 'Member Login (View Only)', tr: 'Üye Girişi (Salt Okunur)', fr: 'Connexion Membre (Lecture)', es: 'Acceso Miembro (Solo Lectura)', pt: 'Login Membro (Leitura)' },
+      'بدون إيميل': { en: 'No Email Needed' },
+      'دخول عضو ↗': { en: 'Member Login ↗' },
+      'دخول الإدارة (القائد)': { en: 'Admin Login (Leader)' },
+      'كلمة مرور الآدمن': { en: 'Admin Password' },
+      'دخول آدمن ↗': { en: 'Admin Login ↗' },
+      'حفظ تسجيل الدخول (بشرط الفتح من نفس الـ IP)': { en: 'Remember Login (Same IP Only)' },
+      'تبديل الحساب': { en: 'Switch Account' },
+      '📩 مراسلة الإدارة': { en: '📩 Message Admin' },
+      '🛡️ آدمن': { en: '🛡️ Admin' },
+      'العودة لشاشة الأقسام': { en: 'Back to Hub' },
+      'حفظ تلقائي نشط — كل تعديل محفوظ': { en: 'Auto-Save Active — All Changes Saved' },
+      'المتصلون الآن في المحاكي': { en: 'Online Now in Simulator' },
+      'قائد التحالف': { en: 'Alliance Leader' },
+      'الدبلوماسي': { en: 'Diplomat' },
+      'الخبير': { en: 'Strategist' },
+      'الإمدادات اللوجستية': { en: 'Logistics Officer' },
+      'جاهز للحشد': { en: 'Rally Ready' },
+      'متصل': { en: 'Online' },
+      'مجموعة Vici': { en: 'Vici Group' },
+      'ملء الشاشة': { en: 'Fullscreen' },
+      'شاشة الأقسام': { en: 'Command Hub' },
+      'قطار التحالف VIP': { en: 'Alliance Train VIP' },
+      'موعد القطار': { en: 'Train Date' },
+      'فحص ومطابقة الآن': { en: 'Scan & Match Now' },
       'تفعيل الإشعارات': { en: 'Enable Alerts' },
       'مركز إدارة أعضاء تحالف Vici وجدول القطار': { en: 'Vici Alliance Members Management Hub' },
       'مزامنة فورية للجميع': { en: 'Sync Google Sheet Now' },
@@ -3758,7 +3845,12 @@ ${d.summary}
       'تم الأخذ': { en: 'Completed' },
       'مزامنة سحابية فورية ✓': { en: 'Instant Cloud Sync ✓' },
       'مزامنة فورية للجميع': { en: 'Instant Sync All' },
-      '🟢 مزامنة حية فورية ✓': { en: '🟢 Live Instant Sync ✓' }
+      '🟢 مزامنة حية فورية ✓': { en: '🟢 Live Instant Sync ✓' },
+      'وقت انطلاق القطار': { en: 'Train Launch Time' },
+      'تاريخ القطار': { en: 'Train Date' },
+      'الجولة القادمة (+7 أيام)': { en: 'Next Round (+7d)' },
+      'العضو المختار للـ VIP (شخص واحد فقط)': { en: 'Selected VIP Member (1 Person Only)' },
+      'تعيين قائد القطار والعضو المختار للـ VIP (شخص واحد)': { en: 'Assign Conductor & VIP Member (1 Person)' }
     };
 
     function applyUniversalDeviceTranslation() {
@@ -3800,11 +3892,21 @@ ${d.summary}
         'login-admin-pass': ['كلمة مرور الآدمن...', 'Enter Admin password...'],
         'new-ev-name': ['اسم الفعالية الجديدة...', 'New event name...'],
         'new-ev-time': ['وقت الفعالية (مثال: 20:00 UTC)...', 'Event time (e.g. 20:00 UTC)...'],
-        'new-ev-desc': ['وصف الفعالية وتفاصيلها للأعضاء...', 'Event description & details...']
+        'new-ev-desc': ['وصف الفعالية وتفاصيلها للأعضاء...', 'Event description & details...'],
+        'quick-jump-input': ['ابحث عن قسم أو اسم عضو للانتقال الفوري...', 'Search section or member name...']
       };
       Object.keys(phMap).forEach(id => {
         const el = document.getElementById(id);
         if (el) el.placeholder = uiLang === 'ar' ? phMap[id][0] : phMap[id][1];
+      });
+
+      // Show detected device language inside Auto option
+      const detLang = detectDeviceLang().toUpperCase();
+      ['lang-select', 'landing-lang-select'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (sel && sel.options && sel.options[0]) {
+          sel.options[0].textContent = `🌐 Auto (${detLang})`;
+        }
       });
 
       // Translate <option> elements & title attributes across all sections
@@ -4163,7 +4265,9 @@ ${d.summary}
       if (item) openWhatsAppShare(formatWhatsAppMessage(item, state.resolvedLang));
     });
 
-    function switchTab(tabName) {
+    state.navStack = state.navStack || ['hub'];
+    state.activeTab = state.activeTab || 'hub';
+    function switchTab(tabName, opts = {}) {
       try {
         sessionStorage.setItem('vici_active_tab', tabName);
         const savedLogin = JSON.parse(localStorage.getItem('vici_saved_login') || 'null');
@@ -4172,7 +4276,19 @@ ${d.summary}
           localStorage.setItem('vici_saved_login', JSON.stringify(savedLogin));
         }
       } catch (e) {}
+      const prevTab = state.activeTab;
       state.activeTab = tabName;
+      if (!opts.fromPopState && tabName !== prevTab) {
+        if (!Array.isArray(state.navStack)) state.navStack = ['hub'];
+        if (state.navStack[state.navStack.length - 1] !== tabName) {
+          state.navStack.push(tabName);
+          if (state.navStack.length > 30) state.navStack.shift();
+        }
+        try {
+          window.history.pushState({ viciTab: tabName }, '', '#tab=' + tabName);
+        } catch (e) {}
+      }
+      if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
       const views = {
         hub: document.getElementById('view-hub'),
         simulator: document.getElementById('view-simulator'),
@@ -4204,6 +4320,11 @@ ${d.summary}
       if (hdr) hdr.classList.toggle('hidden', !isHub);
       const backBtn = document.getElementById('btn-back-to-hub');
       if (backBtn) backBtn.classList.toggle('hidden', isHub);
+      const dockHub = document.getElementById('btn-dock-hub');
+      if (dockHub) dockHub.classList.toggle('hidden', isHub);
+      const dockNav = document.getElementById('btn-dock-nav');
+      if (dockNav) dockNav.classList.toggle('hidden', !isHub);
+      if (typeof playTacticalSound === 'function') playTacticalSound('click');
 
       const secTitles = {
         members: '👥 إدارة الأعضاء وفرق الحرب',
@@ -4235,6 +4356,9 @@ ${d.summary}
           ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 flex items-center gap-1.5 transition'
           : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition';
       });
+      if (typeof getUiLang === 'function' && getUiLang() !== 'ar' && typeof applyUniversalDeviceTranslation === 'function') {
+        applyUniversalDeviceTranslation();
+      }
     }
 
     document.getElementById('tab-simulator').addEventListener('click', () => switchTab('simulator'));
@@ -4566,7 +4690,7 @@ ${lines}
       const roleEl = document.getElementById('prof-role');
       if (m.role) { roleEl.textContent = m.role; roleEl.classList.remove('hidden'); }
       else { roleEl.classList.add('hidden'); }
-      document.getElementById('prof-meta').textContent = `القوة: ${m.power}M • المستوى: Lv ${m.level || 27} • آخر ظهور: ${m.lastSeen || 'متصل'} • نقاط VS: ${m.vsPoints || 0}`;
+      document.getElementById('prof-meta').textContent = `القوة: ${m.power}M • المستوى: Lv ${m.level || 27} • ${getActualSimLastSeen(m)} • نقاط VS: ${m.vsPoints || 0}`;
 
       const tCount = Number(m.trainCount || 0);
       const vCount = Number(m.vipCount || 0);
@@ -4666,10 +4790,12 @@ ${lines}
       document.getElementById('tr-conductor-input').value = m.name || '';
       document.getElementById('tr-date-input').value = m.trainDate || getUtcTodayIso();
       document.getElementById('tr-next-input').value = m.nextRound || addDaysIso(m.trainDate || getUtcTodayIso(), 7);
-      for (let i = 1; i <= 5; i++) {
-        const el = document.getElementById(`vip-slot-${i}`);
-        if (el) el.value = (m.vips && m.vips[i - 1]) ? m.vips[i - 1] : '';
-      }
+      const timeEl = document.getElementById('tr-launch-time');
+      if (timeEl) timeEl.value = m.trainTime || '';
+      const custEl = document.getElementById('tr-vip-custom-reason');
+      if (custEl) custEl.value = m.vipReason || '';
+      const el1 = document.getElementById('vip-slot-1');
+      if (el1) el1.value = (m.vips && m.vips[0]) ? m.vips[0] : '';
     }
 
     function renderTrainBoard() {
@@ -4692,9 +4818,12 @@ ${lines}
       const bTitle = document.getElementById('today-train-title');
       const bVips = document.getElementById('today-train-vips');
       if (todayConductor) {
-        if (bDate) bDate.textContent = `${todayConductor.trainDate} • الجولة القادمة: ${todayConductor.nextRound || addDaysIso(todayConductor.trainDate, 7)}`;
-        if (bTitle) bTitle.textContent = `صاحب القطار اليوم: ${todayConductor.name} (${todayConductor.rank} • Lv ${todayConductor.level})`;
-        if (bVips) bVips.textContent = `مقاعد VIP: ${(todayConductor.vips && todayConductor.vips.length) ? todayConductor.vips.join(' • ') : 'لم تُحدد بعد — استخدم خانات البحث أدناه'}`;
+        const tTime = todayConductor.trainTime ? ` • ⏰ الانطلاق: ${todayConductor.trainTime}` : '';
+        const tVip = (todayConductor.vips && todayConductor.vips[0]) ? todayConductor.vips[0] : 'لم يُحدد بعد';
+        const tReason = todayConductor.vipReason ? ` (${todayConductor.vipReason})` : '';
+        if (bDate) bDate.textContent = `📅 ${todayConductor.trainDate}${tTime} • 🔁 الجولة القادمة: ${todayConductor.nextRound || addDaysIso(todayConductor.trainDate, 7)}`;
+        if (bTitle) bTitle.textContent = `🚂 قائد القطار: ${todayConductor.name} (${todayConductor.rank} • Lv ${todayConductor.level})`;
+        if (bVips) bVips.textContent = `⭐ VIP: ${tVip}${tReason}`;
       }
 
       const board = document.getElementById('train-board-grid');
@@ -4705,7 +4834,9 @@ ${lines}
       board.innerHTML = list.map(m => {
         const isToday = m.trainDate === todayIso;
         const nextR = m.nextRound || addDaysIso(m.trainDate, 7);
-        const vipsText = (m.vips && m.vips.length) ? m.vips.join(' • ') : 'لم يُحدد VIP بعد';
+        const vipsText = (m.vips && m.vips[0]) ? m.vips[0] : 'لم يُحدد VIP بعد';
+        const timeLine = m.trainTime ? `<div class="text-[11px] text-amber-200 font-bold">⏰ وقت الانطلاق: ${m.trainTime}</div>` : '';
+        const reasonLine = m.vipReason ? `<div class="text-[10px] text-purple-300 mt-0.5">📝 السبب: ${m.vipReason}</div>` : '';
         return `
           <div class="rounded-xl p-3.5 border ${isToday ? 'bg-amber-500/15 border-amber-400 shadow-lg' : 'bg-slate-950/85 border-slate-800'} flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
@@ -4713,8 +4844,9 @@ ${lines}
               <span class="text-[10px] font-bold text-slate-400">${m.rank} • Lv ${m.level}</span>
             </div>
             <button type="button" data-ros-prof="${m.id}" class="text-sm font-extrabold text-white hover:text-amber-300 hover:underline text-start">${m.name}</button>
+            ${timeLine}
             <div class="text-[11px] text-emerald-300 font-semibold">الجولة القادمة (+7 أيام): ${nextR}</div>
-            <div class="text-[11px] text-sky-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2 py-1.5">⭐ VIP: ${vipsText}</div>
+            <div class="text-[11px] text-sky-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2 py-1.5">⭐ VIP: ${vipsText}${reasonLine}</div>
             <div class="flex items-center gap-1.5 pt-1">
               <button data-tr-done="${m.id}" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition">✓ تم الأخذ (+7 أيام)</button>
               <button data-tr-fill="${m.id}" class="py-1.5 px-2.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-500/40 text-sky-300 text-[11px] font-bold transition">تعبئة VIP</button>
@@ -4798,7 +4930,7 @@ ${lines}
         if (rf === 'L2') return m.rank === 'L2';
         if (rf === 'L1') return m.rank === 'L1';
         if (rf === 'train') return Boolean(m.trainDate);
-        if (rf === 'online') return m.lastSeen === 'متصل';
+        if (rf === 'online') return isUserOnlineInSim(m.name);
         if (rf === 'inactive') return String(m.lastSeen || '').includes('ي') || m.status === 'offline';
         return true;
       });
@@ -4842,7 +4974,7 @@ ${lines}
                   ${m.role ? `<span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold">${m.role}</span>` : ''}
                   ${(m.strikes || 0) > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 text-[9px] font-black">⚠️ ${m.strikes}/3</span>` : ''}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${Number(m.power).toFixed(2).replace(/\.00$/, '')}M • Lv ${m.level || 27} • ${m.lastSeen || 'متصل'}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${Number(m.power).toFixed(2).replace(/\.00$/, '')}M • Lv ${m.level || 27} • ${getActualSimLastSeen(m)}</div>
                 ${trainLine}
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -4949,7 +5081,7 @@ ${lines}
 
     document.getElementById('btn-share-train-wa')?.addEventListener('click', () => {
       const scheduled = state.roster.filter(m => m.trainDate >= '2026-12-09').sort((a, b) => a.trainDate.localeCompare(b.trainDate));
-      const lines = scheduled.map(m => `• *${m.trainDate}* — ${m.name} (${m.rank})${m.vips && m.vips.length ? ' | VIP: ' + m.vips.join(', ') : ''}`).join('\n');
+      const lines = scheduled.map(m => `• *${m.trainDate}*${m.trainTime ? ' ⏰ ' + m.trainTime : ''} — *${m.name}* (${m.rank})${m.vips && m.vips[0] ? ' | ⭐ VIP: ' + m.vips[0] + (m.vipReason ? ' (' + m.vipReason + ')' : '') : ''}`).join('\n');
       openWhatsAppShare(`🚂 *VICI ALLIANCE | جدول القطار ومقاعد VIP*\n\n${lines}`);
     });
 
@@ -5154,7 +5286,9 @@ ${lines}
       const name = document.getElementById('tr-conductor-input').value.trim();
       const trainDate = document.getElementById('tr-date-input').value;
       const nextRound = document.getElementById('tr-next-input').value || addDaysIso(trainDate, 7);
-      const vips = [1, 2, 3, 4, 5].map(i => (document.getElementById(`vip-slot-${i}`)?.value || '').trim()).filter(Boolean);
+      const vipOne = (document.getElementById('vip-slot-1')?.value || '').trim();
+      const vips = vipOne ? [vipOne] : [];
+      const trainTime = (document.getElementById('tr-launch-time')?.value || '').trim();
       const m = state.roster.find(x => x.name.toLowerCase() === name.toLowerCase());
       if (!m) {
         showToast('لم يتم العثور على العضو — اختره من قائمة البحث', 'warn');
@@ -5163,7 +5297,9 @@ ${lines}
       const customR = (document.getElementById('tr-vip-custom-reason')?.value || '').trim();
       const vipReason = customR || document.getElementById('tr-vip-reason')?.value || 'مقعد VIP';
       m.trainDate = trainDate;
+      m.trainTime = trainTime;
       m.nextRound = nextRound;
+      m.vipReason = vipReason;
       m.vips = vips;
       vips.forEach(vn => {
         const vm = state.roster.find(x => x.name.toLowerCase() === vn.toLowerCase());
@@ -5194,8 +5330,10 @@ ${lines}
       const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
       const tc = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
       if (!tc) return;
-      const vips = (tc.vips && tc.vips.length) ? tc.vips.join('، ') : 'سيتم التحديد لاحقاً';
-      openWhatsAppShare(`🚂 *VICI ALLIANCE | إشعار قطار اليوم (${tc.trainDate})*\n• القائد: *${tc.name}* (${tc.rank})\n• مقاعد VIP: ${vips}\n• الجولة القادمة: ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`);
+      const vipName = (tc.vips && tc.vips[0]) ? tc.vips[0] : 'سيتم التحديد لاحقاً';
+      const tTime = tc.trainTime || 'غير محدد';
+      const vReason = tc.vipReason || 'تقدير من القيادة';
+      openWhatsAppShare(`🚂🔥 *VICI ALLIANCE (${state.serverId}) | إشعار قطار التحالف* 🔥🚂\n\n📅 *تاريخ القطار:* ${tc.trainDate}\n⏰ *وقت الانطلاق:* ${tTime}\n👑 *قائد القطار:* ${tc.name} (${tc.rank})\n⭐ *العضو المختار للـ VIP:* ${vipName}\n📝 *سبب اختيار الـ VIP:* ${vReason}\n🔁 *الجولة القادمة:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`);
     });
 
     document.getElementById('btn-auto-rotate-overdue')?.addEventListener('click', () => {
@@ -5459,6 +5597,23 @@ ${lines}
       return list;
     }
 
+    function getActualSimLastSeen(member) {
+      if (!member) return '—';
+      const now = Date.now();
+      const key = Object.keys(state.presenceUsers || {}).find(k => k.trim().toLowerCase() === member.name.trim().toLowerCase());
+      const ts = (key && state.presenceUsers[key]?.ts) || member.simLastSeenTs || 0;
+      const uiLang = getUiLang();
+      if (!ts) return uiLang === 'ar' ? 'لم يدخل المحاكي بعد' : 'Not logged in yet';
+      const diffSec = Math.max(0, Math.floor((now - ts) / 1000));
+      if (diffSec < 90) return uiLang === 'ar' ? 'متصل الآن في المحاكي' : 'Online in Sim now';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return uiLang === 'ar' ? `آخر ظهور: منذ ${mins} دقيقة` : `Last seen: ${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return uiLang === 'ar' ? `آخر ظهور: منذ ${hrs} ساعة` : `Last seen: ${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return uiLang === 'ar' ? `آخر ظهور: منذ ${days} يوم` : `Last seen: ${days}d ago`;
+    }
+
     function isUserOnlineInSim(name) {
       if (!name) return false;
       const list = getActivePresenceList();
@@ -5523,6 +5678,8 @@ ${lines}
       if (!state.authUserName) return;
       const now = Date.now();
       state.presenceUsers[state.authUserName] = { sessionId: state.mySessionId, name: state.authUserName, role: state.authRole, ts: now };
+      const selfM = state.roster.find(x => x.name.trim().toLowerCase() === state.authUserName.trim().toLowerCase());
+      if (selfM) selfM.simLastSeenTs = now;
       if (state.authRole === 'admin') {
         try { localStorage.setItem('vici_local_active_admin', JSON.stringify({ sessionId: state.mySessionId, ts: now })); } catch (e) {}
       }
@@ -6011,9 +6168,305 @@ ${lines}
       const tc = state.roster.find(m => m.trainDate === todayIso);
       if (tc) {
         loadConductorIntoTrainForm(tc);
-        showToast(`🚂 قطار اليوم (${tc.trainDate}): ${tc.name}`);
+        showToast(`🚂 قطار اليوم (${tc.trainDate}${tc.trainTime ? ' ⏰ ' + tc.trainTime : ''}): ${tc.name}${tc.vips && tc.vips[0] ? ' | VIP: ' + tc.vips[0] : ''}`);
       }
     }, 900);
+
+    // --- Tactical Sound Effects (Web Audio API, zero external assets) ---
+    let viciAudioCtx = null;
+    function isSoundEnabled() {
+      try { return localStorage.getItem('vici_sound_enabled') !== 'false'; } catch (e) { return true; }
+    }
+    function updateSoundBtnUi() {
+      const btn = document.getElementById('btn-sound-toggle');
+      if (btn) btn.textContent = isSoundEnabled() ? '🔊' : '🔇';
+    }
+    function playTacticalSound(type = 'click') {
+      if (!isSoundEnabled()) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!viciAudioCtx) viciAudioCtx = new AC();
+        if (viciAudioCtx.state === 'suspended') viciAudioCtx.resume();
+        const osc = viciAudioCtx.createOscillator();
+        const gain = viciAudioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(viciAudioCtx.destination);
+        const now = viciAudioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.045);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.06);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === 'logout') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.14);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        }
+      } catch (e) {}
+    }
+    updateSoundBtnUi();
+    document.getElementById('btn-sound-toggle')?.addEventListener('click', () => {
+      const next = !isSoundEnabled();
+      try { localStorage.setItem('vici_sound_enabled', next ? 'true' : 'false'); } catch (e) {}
+      updateSoundBtnUi();
+      if (next) playTacticalSound('success');
+      showToast(next ? 'تم تفعيل المؤثرات الصوتية 🔊' : 'تم كتم المؤثرات الصوتية 🔇');
+    });
+
+    // --- Collapsible Top Navigation Panel ---
+    function setTopNavCollapsed(collapsed) {
+      const navBody = document.getElementById('collapsible-header-nav');
+      const lbl = document.getElementById('lbl-toggle-top-nav');
+      const dockNav = document.getElementById('btn-dock-nav');
+      if (navBody) navBody.classList.toggle('nav-collapsed', collapsed);
+      const lang = typeof getUiLang === 'function' ? getUiLang() : 'ar';
+      if (lbl) {
+        lbl.textContent = collapsed
+          ? (lang === 'en' ? '▼ Show Menu' : '▼ إظهار القائمة')
+          : (lang === 'en' ? '▲ Hide Menu' : '▲ إخفاء القائمة');
+      }
+      if (dockNav) dockNav.textContent = collapsed ? '▼ القائمة' : '▲ القائمة';
+      try { localStorage.setItem('vici_nav_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('vici_nav_collapsed') === '1') setTopNavCollapsed(true);
+    } catch (e) {}
+    document.getElementById('btn-toggle-top-nav')?.addEventListener('click', () => {
+      const navBody = document.getElementById('collapsible-header-nav');
+      const isCol = navBody ? navBody.classList.contains('nav-collapsed') : false;
+      setTopNavCollapsed(!isCol);
+      playTacticalSound('click');
+    });
+
+    // --- Dedicated App Logout ---
+    function logoutApp() {
+      playTacticalSound('logout');
+      sendPresenceLeave();
+      try {
+        sessionStorage.removeItem('vici_auth_role');
+        sessionStorage.removeItem('vici_auth_user');
+        localStorage.removeItem('vici_saved_login');
+      } catch (e) {}
+      state.authRole = null;
+      state.authUserName = '';
+      state.pendingMemberMatch = null;
+      ['admin-inbox-modal', 'quick-jump-modal', 'gsheet-sync-modal', 'member-profile-modal'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+      const waDrawer = document.getElementById('wa-drawer');
+      if (waDrawer && !waDrawer.classList.contains('hidden')) waDrawer.classList.add('hidden');
+      const passEl = document.getElementById('login-admin-pass');
+      if (passEl) passEl.value = '';
+      document.getElementById('landing-screen')?.classList.remove('hidden');
+      showToast('تم تسجيل الخروج من التطبيق بنجاح ✓');
+    }
+    document.getElementById('btn-logout-app')?.addEventListener('click', logoutApp);
+    document.getElementById('btn-logout-header')?.addEventListener('click', logoutApp);
+    document.getElementById('btn-dock-logout')?.addEventListener('click', logoutApp);
+
+    // --- Sync Landing Language Selector + Live Device Language Change ---
+    const landLangSel = document.getElementById('landing-lang-select');
+    if (landLangSel) {
+      landLangSel.value = state.langMode;
+      landLangSel.addEventListener('change', (e) => {
+        const mainSel = document.getElementById('lang-select');
+        if (mainSel) {
+          mainSel.value = e.target.value;
+          mainSel.dispatchEvent(new Event('change'));
+        }
+      });
+    }
+    document.getElementById('lang-select')?.addEventListener('change', (e) => {
+      if (landLangSel) landLangSel.value = e.target.value;
+    });
+    window.addEventListener('languagechange', () => {
+      if (state.langMode === 'auto') {
+        state.resolvedLang = detectDeviceLang();
+        renderAll();
+      }
+    });
+
+    // --- Mobile Hardware Back Button (History API popstate) ---
+    try {
+      window.history.replaceState({ viciTab: state.activeTab || 'hub' }, '', '#tab=' + (state.activeTab || 'hub'));
+    } catch (e) {}
+
+    let lastBackWarnAt = 0;
+    window.addEventListener('popstate', (e) => {
+      // 1. Close any open modal or drawer first
+      const openModalIds = ['quick-jump-modal', 'admin-inbox-modal', 'member-profile-modal', 'gsheet-sync-modal'];
+      for (const mid of openModalIds) {
+        const mEl = document.getElementById(mid);
+        if (mEl && !mEl.classList.contains('hidden')) {
+          mEl.classList.add('hidden');
+          if (typeof playTacticalSound === 'function') playTacticalSound('click');
+          return;
+        }
+      }
+      if (state.waDrawerOpen) {
+        state.waDrawerOpen = false;
+        updateDrawerVisibility();
+        return;
+      }
+      // 2. Navigate to previous tab in history
+      if (e.state && e.state.viciTab && e.state.viciTab !== state.activeTab) {
+        switchTab(e.state.viciTab, { fromPopState: true });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (state.activeTab && state.activeTab !== 'hub') {
+        if (Array.isArray(state.navStack) && state.navStack.length > 1) {
+          state.navStack.pop();
+          const prev = state.navStack[state.navStack.length - 1] || 'hub';
+          switchTab(prev, { fromPopState: true });
+        } else {
+          switchTab('hub', { fromPopState: true });
+        }
+        try { window.history.pushState({ viciTab: state.activeTab }, '', '#tab=' + state.activeTab); } catch (err) {}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      // 3. Double-back guard on Hub so user isn't kicked out accidentally
+      const now = Date.now();
+      if (now - lastBackWarnAt > 2200) {
+        lastBackWarnAt = now;
+        try { window.history.pushState({ viciTab: 'hub' }, '', '#tab=hub'); } catch (err) {}
+        showToast(getUiLang() === 'ar' ? 'اضغط زر الرجوع مرة أخرى للخروج' : 'Press Back again to exit');
+      }
+    });
+
+    // Push history entry when opening modals so phone Back closes them cleanly
+    ['btn-quick-jump', 'btn-open-msg-admin', 'btn-open-gsheet-modal'].forEach(btnId => {
+      document.getElementById(btnId)?.addEventListener('click', () => {
+        try { window.history.pushState({ viciModal: btnId, viciTab: state.activeTab }, '', '#tab=' + state.activeTab); } catch (e) {}
+      });
+    });
+
+    // --- Floating Mobile Quick-Dock (tracks both window and inner scroll container) ---
+    const floatingDock = document.getElementById('floating-quick-dock');
+    const mainScrollEl = document.querySelector('.flex-1.overflow-y-auto.custom-scroll');
+    function updateFloatingDockVisibility() {
+      if (!floatingDock) return;
+      const scrollTop = Math.max(window.scrollY || 0, mainScrollEl ? mainScrollEl.scrollTop : 0);
+      const show = scrollTop > 90 || (state.activeTab && state.activeTab !== 'hub');
+      floatingDock.classList.toggle('hidden', !show);
+      if (show) floatingDock.classList.add('magic-dock-show');
+    }
+    window.addEventListener('scroll', updateFloatingDockVisibility, { passive: true });
+    if (mainScrollEl) mainScrollEl.addEventListener('scroll', updateFloatingDockVisibility, { passive: true });
+    document.getElementById('btn-dock-top')?.addEventListener('click', () => {
+      playTacticalSound('click');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (mainScrollEl) mainScrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-dock-nav')?.addEventListener('click', () => {
+      const navBody = document.getElementById('collapsible-header-nav');
+      const isCol = navBody ? navBody.classList.contains('nav-collapsed') : false;
+      setTopNavCollapsed(!isCol);
+      if (isCol) window.scrollTo({ top: 0, behavior: 'smooth' });
+      playTacticalSound('click');
+    });
+    document.getElementById('btn-dock-hub')?.addEventListener('click', () => {
+      switchTab('hub');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Quick Jump Command Palette (Sections + Members) ---
+    const QUICK_SECTIONS = [
+      { tab: 'hub', icon: '🎛️', label: 'شاشة الأقسام الرئيسية (Hub)' },
+      { tab: 'members', icon: '👥', label: 'إدارة الأعضاء وفرق الحرب' },
+      { tab: 'train', icon: '🚂', label: 'قطار التحالف VIP' },
+      { tab: 'schedule', icon: '📅', label: 'تقويم الفعاليات وVS' },
+      { tab: 'meta', icon: '🛡️', label: 'نمو Vici والميتا' },
+      { tab: 'simulator', icon: '📡', label: 'الرصد والبحث المباشر' },
+      { tab: 'community', icon: '💬', label: 'المجتمعات والديسكورد' },
+      { tab: 'season', icon: '🗂️', label: 'المواسم المفروزة' },
+      { tab: 'guides', icon: '📖', label: 'شروحات المواسم' },
+      { tab: 'codes', icon: '🎁', label: 'أكواد الهدايا' },
+      { tab: 'blueprint', icon: '🤖', label: 'بوت 24/7 (Python)' }
+    ];
+    function renderQuickJumpResults(q = '') {
+      const box = document.getElementById('quick-jump-results');
+      if (!box) return;
+      const needle = q.trim().toLowerCase();
+      const secMatches = QUICK_SECTIONS.filter(s => !needle || s.label.toLowerCase().includes(needle) || s.tab.includes(needle));
+      const memMatches = needle.length >= 1
+        ? (state.roster || []).filter(m => m.name.toLowerCase().includes(needle)).slice(0, 8)
+        : [];
+      let out = secMatches.map(s =>
+        `<button type="button" data-qj-tab="${s.tab}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-slate-200 flex items-center justify-between transition"><span>${s.icon} ${s.label}</span><span class="text-[10px] text-amber-400">قسم ↗</span></button>`
+      ).join('');
+      if (memMatches.length) {
+        out += `<div class="text-[10px] font-black text-slate-400 px-3 pt-2 pb-1">الأعضاء المطابقون</div>` + memMatches.map(m =>
+          `<button type="button" data-qj-member="${m.name}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-emerald-300 flex items-center justify-between transition"><span>🎖️ ${m.name} <span class="text-slate-400 font-normal">(${m.rank} • Lv ${m.hqLevel})</span></span><span class="text-[10px] text-sky-400">ملف العضو ↗</span></button>`
+        ).join('');
+      }
+      if (!out) out = '<div class="text-xs text-slate-500 text-center py-4">لا توجد نتائج مطابقة</div>';
+      box.innerHTML = out;
+      box.querySelectorAll('[data-qj-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('quick-jump-modal')?.classList.add('hidden');
+          switchTab(btn.dataset.qjTab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      box.querySelectorAll('[data-qj-member]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('quick-jump-modal')?.classList.add('hidden');
+          switchTab('members');
+          const searchEl = document.getElementById('ros-search');
+          if (searchEl) {
+            searchEl.value = btn.dataset.qjMember;
+            renderMembersRoster();
+          }
+          playTacticalSound('success');
+        });
+      });
+    }
+    function openQuickJump() {
+      const modal = document.getElementById('quick-jump-modal');
+      const inp = document.getElementById('quick-jump-input');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 40); }
+      renderQuickJumpResults('');
+      playTacticalSound('click');
+    }
+    document.getElementById('btn-quick-jump')?.addEventListener('click', openQuickJump);
+    document.getElementById('btn-close-quick-jump')?.addEventListener('click', () => {
+      document.getElementById('quick-jump-modal')?.classList.add('hidden');
+    });
+    document.getElementById('quick-jump-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'quick-jump-modal') document.getElementById('quick-jump-modal').classList.add('hidden');
+    });
+    document.getElementById('quick-jump-input')?.addEventListener('input', (e) => {
+      renderQuickJumpResults(e.target.value);
+    });
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openQuickJump();
+      } else if (e.key === 'Escape') {
+        document.getElementById('quick-jump-modal')?.classList.add('hidden');
+      }
+    });
 
     appendCrawlerLog('VICI Event Calendar (Gantt) + Season Guides initialized.');
     setAnnouncementTemplate('ragnarok');
