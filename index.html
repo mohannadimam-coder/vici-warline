@@ -142,7 +142,7 @@
 
     <div class="absolute top-4 end-4 z-20 flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-slate-700/80 backdrop-blur">
       <i data-lucide="globe-2" class="w-3.5 h-3.5 text-amber-400"></i>
-      <select id="landing-lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+      <select id="landing-lang-select" autocomplete="off" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
         <option value="en" selected class="bg-slate-900">🇺🇸 English (Default)</option>
         <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
         <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
@@ -276,7 +276,7 @@
 
         <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700/80">
           <i data-lucide="globe-2" class="w-3.5 h-3.5 text-amber-400"></i>
-          <select id="lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+          <select id="lang-select" autocomplete="off" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
         <option value="en" selected class="bg-slate-900">🇺🇸 English (Default)</option>
         <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
         <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
@@ -2036,17 +2036,7 @@ if __name__ == "__main__":
 
 
   <script>
-    function detectDeviceLang() {
-      const supported = ['ar', 'en', 'fr', 'tr', 'pt', 'es'];
-      const candidates = [];
-      if (navigator.language) candidates.push(navigator.language);
-      if (Array.isArray(navigator.languages)) candidates.push(...navigator.languages);
-      for (const c of candidates) {
-        const short = String(c || '').toLowerCase().split(/[-_]/)[0];
-        if (supported.includes(short)) return short;
-      }
-      return 'en';
-    }
+    function detectDeviceLang() { return 'en'; }
 
     const UI_STRINGS = {
       ar: {
@@ -2687,10 +2677,14 @@ if __name__ == "__main__":
     };
 
     try {
-      const savedMode = localStorage.getItem('vici_warline_lang_mode_v3');
-      if (savedMode && LANG_LABELS[savedMode]) {
+      ['vici_warline_lang_mode', 'vici_warline_lang_mode_v2', 'vici_warline_lang_mode_v3'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      const savedMode = localStorage.getItem('vici_warline_lang_mode_v4');
+      if (savedMode && savedMode !== 'auto' && ['en', 'ar', 'fr', 'tr', 'pt', 'es'].includes(savedMode)) {
         state.langMode = savedMode;
-        state.resolvedLang = savedMode === 'auto' ? detectDeviceLang() : savedMode;
+        state.resolvedLang = savedMode;
+      } else {
+        state.langMode = 'en';
+        state.resolvedLang = 'en';
       }
       const savedChecks = localStorage.getItem('vici_alliance_checklist');
       if (savedChecks) state.checklistDone = JSON.parse(savedChecks);
@@ -7448,7 +7442,7 @@ ${d.summary}
       const target = (!lang || lang === 'auto') ? 'en' : lang;
       state.langMode = target;
       state.resolvedLang = ['ar', 'en', 'fr', 'tr', 'pt', 'es'].includes(target) ? target : 'en';
-      try { localStorage.setItem('vici_warline_lang_mode_v3', target); } catch (e) {}
+      try { localStorage.setItem('vici_warline_lang_mode_v4', target); } catch (e) {}
 
       document.documentElement.dir = target === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = target;
@@ -7470,7 +7464,7 @@ ${d.summary}
 
     (function bootSavedLang() {
       let saved = 'en';
-      try { saved = localStorage.getItem('vici_warline_lang_mode_v3') || 'en'; } catch (e) {}
+      try { saved = localStorage.getItem('vici_warline_lang_mode_v4') || 'en'; } catch (e) {}
       if (!saved || saved === 'auto') saved = 'en';
       const s1 = document.getElementById('lang-select');
       const s2 = document.getElementById('landing-lang-select');
