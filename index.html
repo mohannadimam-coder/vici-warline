@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vici Command" />
   <title>VICI ALLIANCE — Warline: Sniper Squad Command Hub</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -291,6 +295,7 @@
           <span>⚡ انتقال سريع</span>
         </button>
 
+        <button id="btn-install-pwa" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition" title="Install App"><span>📲 Install</span></button>
         <button id="btn-sound-toggle" type="button" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition" title="المؤثرات الصوتية">🔊</button>
 
         <button id="btn-logout-header" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 text-xs font-extrabold flex items-center gap-1 transition" title="خروج من التطبيق">
@@ -475,6 +480,40 @@
 
               <button id="btn-open-landing" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition">الواجهة الرئيسية</button>
             </div>
+          </div>
+
+          <!-- Pinned Leader Order of the Day -->
+          <div id="leader-order-banner" class="glass-card rounded-2xl p-4 border border-amber-400/45 bg-gradient-to-r from-amber-500/12 via-slate-900/95 to-slate-950 flex flex-col gap-2.5 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider">📌 Leader Order</span>
+                <span id="leader-order-time" class="text-[10px] text-slate-400 font-mono"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-ack-order" type="button" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition">Acknowledge ✓ (<span id="leader-order-ack-count">0</span>)</button>
+                <button id="btn-edit-leader-order" data-admin-only="1" type="button" class="admin-only px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold transition">✏️ Edit Order</button>
+              </div>
+            </div>
+            <p id="leader-order-text" class="text-xs sm:text-sm font-bold text-white leading-relaxed">Focus Energy donations on Alliance Tech & stay shield-ready for Operation Ragnarok (Cryocore).</p>
+            <div id="leader-order-edit-box" class="hidden admin-only flex items-center gap-2 pt-1">
+              <input id="leader-order-input" type="text" placeholder="Enter new pinned alliance order..." class="flex-1 bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none" />
+              <button id="btn-save-leader-order" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">Save ✓</button>
+            </div>
+          </div>
+
+          <!-- Weekly Progress Tracker & Top 5 Rising Stars -->
+          <div id="hub-rising-stars-card" class="glass-card rounded-2xl p-4 border border-emerald-500/30 bg-slate-900/90 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm">📈</span>
+                <h3 class="text-xs sm:text-sm font-black text-emerald-300">Weekly Growth Tracker — Top 5 Rising Stars</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-open-mvp-card" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold transition">🖼️ MVP Card</button>
+                <button id="btn-reset-weekly-baseline" data-admin-only="1" type="button" class="admin-only px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-[10px] font-bold transition">📸 Reset Weekly Baseline</button>
+              </div>
+            </div>
+            <div id="hub-rising-stars-list" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
           </div>
 
           <!-- TIER 1: Flagship Command Modules (Members & Train) -->
@@ -1006,6 +1045,21 @@
                 <input id="calc-train" type="number" min="0" value="72" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
               </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-3 flex flex-col gap-1">
+                <label class="text-[11px] font-bold text-cyan-300">Universal Speedups (Hours)</label>
+                <input id="calc-univ" type="number" min="0" value="36" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
+              </div>
+              <div class="bg-slate-950/80 border border-orange-500/30 rounded-xl p-3 flex flex-col gap-1">
+                <label class="text-[11px] font-bold text-orange-300">Stamina Cans (50 AP each)</label>
+                <input id="calc-stamina" type="number" min="0" value="20" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
+              </div>
+              <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-3 flex flex-col gap-1">
+                <label class="text-[11px] font-bold text-amber-300">Alliance VS Tech Bonus (%)</label>
+                <input id="calc-bonus" type="number" min="0" max="300" value="50" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
+              </div>
+            </div>
+            <div id="vs-planner-advice" class="bg-slate-950/90 border border-emerald-500/30 rounded-xl p-3 flex flex-col gap-2 text-xs"></div>
             <div id="vs-calc-breakdown" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs"></div>
           </div>
 
@@ -1402,6 +1456,44 @@
             </div>
             <div id="war-squads-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
           </div>
+          <!-- Diplomacy & Target Coordinates (NAP / KOS / Farms) -->
+          <div id="diplomacy-board-card" class="glass-card rounded-2xl p-5 border border-sky-500/30 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-sky-400"></i>
+                  Diplomacy &amp; Target Coordinates (NAP / KOS / Farms)
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Track allied NAP alliances, KOS hostiles, and high-loot coordinates (X:Y) with 1-tap copy &amp; cloud sync.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-share-diplomacy-wa" type="button" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">Share List WA ↗</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5" id="diplomacy-filter-bar">
+                <button type="button" data-dip-filter="all" class="dip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-sky-500 text-slate-950 transition">All</button>
+                <button type="button" data-dip-filter="NAP" class="dip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition">🤝 NAP</button>
+                <button type="button" data-dip-filter="KOS" class="dip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-rose-300 hover:bg-slate-700 transition">💀 KOS</button>
+                <button type="button" data-dip-filter="FARM" class="dip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-amber-300 hover:bg-slate-700 transition">🌾 Farm</button>
+                <button type="button" data-dip-filter="WATCH" class="dip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-sky-300 hover:bg-slate-700 transition">👁️ Watch</button>
+              </div>
+              <input id="diplomacy-search" type="text" placeholder="Search tag, player, or X:Y..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <form id="diplomacy-form" data-admin-only="1" class="grid grid-cols-2 sm:grid-cols-6 gap-2 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
+              <input id="dip-tag" type="text" placeholder="Alliance Tag / Name..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
+              <select id="dip-status" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold">
+                <option value="NAP">🤝 NAP (Ally)</option>
+                <option value="KOS">💀 KOS (Hostile)</option>
+                <option value="FARM">🌾 Farm / Loot</option>
+                <option value="WATCH">👁️ Watchlist</option>
+              </select>
+              <input id="dip-coords" type="text" dir="ltr" placeholder="Coords (e.g. 412:588)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sky-300 font-mono" />
+              <input id="dip-notes" type="text" placeholder="Power / Notes..." class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+              <button type="submit" class="py-1.5 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold transition">+ Add Target</button>
+            </form>
+            <div id="diplomacy-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
         </section>
 
         <!-- TAB: Dedicated Alliance Train & VIP Rotation -->
@@ -1421,6 +1513,8 @@
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                 تم أخذ القطار (تدوير +7 أيام)
               </button>
+              <button id="btn-remind-train-15m" type="button" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-500/40 text-sky-300 text-xs font-extrabold transition">🔔 Remind Me (15m)</button>
+              <button id="btn-open-vip-card" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">🖼️ VIP Card</button>
               <button id="btn-share-today-train-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                 إشعار واتساب لقطار اليوم ↗
@@ -2677,7 +2771,15 @@ if __name__ == "__main__":
 
       const resetUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), state.serverResetUtcHour, 0, 0));
       if (resetUtc <= now) resetUtc.setUTCDate(resetUtc.getUTCDate() + 1);
-      const localResetStr = resetUtc.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const isArTm = getUiLang() === 'ar';
+      const locFmt = isArTm ? 'ar-EG' : 'en-US';
+      const offMin = -now.getTimezoneOffset();
+      const offSign = offMin >= 0 ? '+' : '-';
+      const offHrs = Math.floor(Math.abs(offMin) / 60);
+      const offRem = Math.abs(offMin) % 60;
+      const utcOffStr = `UTC${offSign}${offHrs}${offRem ? ':' + String(offRem).padStart(2, '0') : ''}`;
+      const utcResetStr = `${String(state.serverResetUtcHour).padStart(2, '0')}:00 UTC`;
+      const localResetStr = resetUtc.toLocaleTimeString(locFmt, { hour: '2-digit', minute: '2-digit' });
       const diffMs = resetUtc - now;
       const h = String(Math.floor(diffMs / 3600000)).padStart(2, '0');
       const m = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, '0');
@@ -2685,8 +2787,10 @@ if __name__ == "__main__":
 
       const lr = document.getElementById('val-local-reset');
       const rc = document.getElementById('val-reset-countdown');
-      if (lr) lr.textContent = `${localResetStr} (${String(state.serverResetUtcHour).padStart(2, '0')}:00 UTC)`;
-      if (rc) rc.textContent = `⏳ ${h}:${m}:${s}`;
+      if (lr) lr.textContent = isArTm
+        ? `${localResetStr} (${tz} • ${utcOffStr}) | ${utcResetStr}`
+        : `${localResetStr} Local (${utcOffStr}) • ${utcResetStr}`;
+      if (rc) rc.textContent = isArTm ? `⏳ المتبقي: ${h}:${m}:${s}` : `⏳ ${h}:${m}:${s} left`;
 
       const nextMon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), state.serverResetUtcHour, 0, 0));
       const day = nextMon.getUTCDay();
@@ -2696,8 +2800,9 @@ if __name__ == "__main__":
       const wHours = Math.floor(((nextMon - now) % 86400000) / 3600000);
       const wrEl = document.getElementById('val-weekly-reset');
       const wcEl = document.getElementById('val-weekly-countdown');
-      if (wrEl) wrEl.textContent = nextMon.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-      if (wcEl) wcEl.textContent = getUiLang() === 'ar' ? `متبقي ${wDays} يوم و ${wHours} ساعة` : `${wDays}d ${wHours}h remaining`;
+      const monLocalStr = nextMon.toLocaleString(locFmt, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      if (wrEl) wrEl.textContent = `${monLocalStr} (${utcResetStr})`;
+      if (wcEl) wcEl.textContent = isArTm ? `⏳ متبقي ${wDays} يوم و ${wHours} ساعة` : `⏳ ${wDays}d ${wHours}h left`;
 
       const activeDayNum = getCurrentVsDay();
       const vsObj = VS_DAYS.find(d => d.day === activeDayNum) || VS_DAYS[0];
@@ -2712,7 +2817,7 @@ if __name__ == "__main__":
       const sVsClose = document.getElementById('strip-vs-close');
       const sVsWarn = document.getElementById('strip-vs-warn');
       const sVsBox = document.getElementById('strip-vs-box');
-      if (sDaily) sDaily.textContent = `${h}:${m}:${s}`;
+      if (sDaily) sDaily.textContent = `${localResetStr} (${h}:${m}:${s} left)`;
       if (sLegend) sLegend.textContent = `${wDays}d ${wHours}h`;
       if (sVsClose) sVsClose.textContent = `${h}:${m}:${s}`;
       const lessThanHour = diffMs <= 3600000;
@@ -2847,6 +2952,9 @@ if __name__ == "__main__":
         'تم تفعيل المؤثرات الصوتية 🔊': 'Tactical sound effects enabled 🔊',
         'تم كتم المؤثرات الصوتية 🔇': 'Tactical sound effects muted 🔇',
         'تم تسجيل الخروج من التطبيق بنجاح ✓': 'Logged out of the app successfully ✓',
+        'جميع المواعيد محدّثة بالفعل ✓': 'All train dates are already up to date ✓',
+        'تم نسخ رسالة الترحيب ✓': 'Welcome message copied ✓',
+        'تم نسخ كود Apps Script ✓': 'Apps Script code copied ✓',
         'تم حفظ التعديلات ✓': 'Changes saved ✓'
       };
       if (exactMap[msg]) return exactMap[msg];
@@ -3262,7 +3370,12 @@ if __name__ == "__main__":
                     </div>
                     ${descHtml}
                   </div>
-                  <button data-share-gev="${ev.id}" class="share-gev-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/40 text-[#25D366] text-[10px] font-extrabold transition">${lang === 'ar' ? 'واتساب ↗' : 'WhatsApp ↗'}</button>
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <button type="button" data-rsvp-in="${ev.id}" class="px-2 py-1 rounded-lg border text-[10px] font-extrabold transition ${(state.eventRsvps?.[ev.id]?.in || []).includes(state.authUserName) ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/35'}">✅ I'm In (${(state.eventRsvps?.[ev.id]?.in || []).length})</button>
+                    <button type="button" data-rsvp-shield="${ev.id}" class="px-2 py-1 rounded-lg border text-[10px] font-extrabold transition ${(state.eventRsvps?.[ev.id]?.shield || []).includes(state.authUserName) ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border-sky-500/35'}">🛡️ Shield (${(state.eventRsvps?.[ev.id]?.shield || []).length})</button>
+                    <button type="button" data-remind-gev="${ev.id}" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold transition">🔔 15m</button>
+                    <button data-share-gev="${ev.id}" class="share-gev-btn px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/40 text-[#25D366] text-[10px] font-extrabold transition">${lang === 'ar' ? 'واتساب ↗' : 'WhatsApp ↗'}</button>
+                  </div>
                 </div>
               `;
             }).join('') + `</div>`
@@ -3298,6 +3411,19 @@ if __name__ == "__main__":
           </table>
         </div>
       `;
+
+      container.querySelectorAll('[data-rsvp-in]').forEach(btn => {
+        btn.addEventListener('click', () => toggleEventRsvp(btn.dataset.rsvpIn, 'in'));
+      });
+      container.querySelectorAll('[data-rsvp-shield]').forEach(btn => {
+        btn.addEventListener('click', () => toggleEventRsvp(btn.dataset.rsvpShield, 'shield'));
+      });
+      container.querySelectorAll('[data-remind-gev]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = state.ganttEvents.find(x => x.id === btn.dataset.remindGev);
+          if (ev) schedule15MinReminder(ev.en || ev.ar, ev.time || '20:00 UTC');
+        });
+      });
 
       container.querySelectorAll('.share-gev-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -3556,6 +3682,7 @@ ${d.summary}
       renderRoster();
       renderPresenceBar();
       renderReadinessAndMvp();
+      if (typeof renderRisingStars === 'function') renderRisingStars();
       renderWarSquads();
       renderEnemyScouts();
       updateOnboardingPreview();
@@ -4053,10 +4180,10 @@ ${d.summary}
       // Translate dynamic stats & countdown labels
       const hubMemStat = document.getElementById('hub-members-stat');
       if (hubMemStat && uiLang !== 'ar') {
-        const onlineC = state.roster.filter(m => m.lastSeen === 'متصل').length;
+        const onlineC = state.roster.filter(m => typeof isUserOnlineInSim === 'function' && isUserOnlineInSim(m.name)).length;
         hubMemStat.textContent = `${state.roster.length} Members • ${onlineC} Online`;
       } else if (hubMemStat && uiLang === 'ar') {
-        const onlineC = state.roster.filter(m => m.lastSeen === 'متصل').length;
+        const onlineC = state.roster.filter(m => typeof isUserOnlineInSim === 'function' && isUserOnlineInSim(m.name)).length;
         hubMemStat.textContent = `${state.roster.length} عضو • ${onlineC} متصل الآن`;
       }
     }
@@ -4547,32 +4674,40 @@ ${d.summary}
     // --- Feature: Officer Pairings & Counter Matrix (Grounded Warline: Sniper Squad Data) ---
     const OFFICER_MATRIX = [
       {
-        id: 'om-1', role: 'fortress', badge: 'اقتحام الحصون / S1–S2',
+        id: 'om-1', role: 'fortress',
+        badge: 'Fortress Siege / S1–S2', badgeAr: 'اقتحام الحصون / S1–S2',
         pair: 'Elias "Caliber" Stone + Adrian "Prowler" Keller',
-        unit: 'طائرات / قناصة (Aircraft & Snipers)',
+        unit: 'Aircraft & Snipers', unitAr: 'طائرات / قناصة (Aircraft & Snipers)',
         armament: 'Signature Armaments (V1.3.01 / V1.5.02)',
-        note: 'توليفة ضغط عالي للصف الخلفي لكسر دفاعات الدبابات واستغلال تحوّل الميتا نحو الطائرات في المراحل المتقدمة.'
+        note: 'High backline burst combo to break Tank defenses and capitalize on the late-game Aircraft meta shift.',
+        noteAr: 'توليفة ضغط عالي للصف الخلفي لكسر دفاعات الدبابات واستغلال تحوّل الميتا نحو الطائرات في المراحل المتقدمة.'
       },
       {
-        id: 'om-2', role: 'arctic', badge: 'الموسم 2: Operation Ragnarok',
+        id: 'om-2', role: 'arctic',
+        badge: 'Season 2: Operation Ragnarok', badgeAr: 'الموسم 2: Operation Ragnarok',
         pair: 'Jan / Lian Kowalski + Elias "Caliber" Stone',
-        unit: 'دبابات + دعم حراري (Tanks & Cryocore)',
+        unit: 'Tanks & Cryocore Thermal Support', unitAr: 'دبابات + دعم حراري (Tanks & Cryocore)',
         armament: 'Arctic Reels & Flaming Ammo',
-        note: 'مثالية لمعارك Cryocore والصيد القطبي في V1.5.02؛ فعّل أبراج Thermospires واستخدم Flaming Ammo لإنقاذ الحلفاء المتجمدين.'
+        note: 'Ideal for Cryocore & Arctic Reels in V1.5.02; activate Thermospires and deploy Flaming Ammo to rescue frozen allies.',
+        noteAr: 'مثالية لمعارك Cryocore والصيد القطبي في V1.5.02؛ فعّل أبراج Thermospires واستخدم Flaming Ammo لإنقاذ الحلفاء المتجمدين.'
       },
       {
-        id: 'om-3', role: 'defense', badge: 'الدفاع عن القاعدة والحشود',
+        id: 'om-3', role: 'defense',
+        badge: 'Base Defense & Rallies', badgeAr: 'الدفاع عن القاعدة والحشود',
         pair: 'Alexis "Lynx" Clauser + Adrian "Prowler" Keller',
-        unit: 'صف أمامي مدرّع + قناصة (2 Front + 3 Back)',
+        unit: 'Armored Frontline + Snipers (2 Front + 3 Back)', unitAr: 'صف أمامي مدرّع + قناصة (2 Front + 3 Back)',
         armament: 'Motor Pool + Base Temp Boost',
-        note: 'ثبات عالٍ في الصف الأمامي (خانتان للدبابات) مع 3 خانات ضرر ودعم في الخلف؛ ركّز مواردك على أعلى 5 ضباط فقط.'
+        note: 'Strong 2-Tank frontline stability with 3 backline DPS; invest resources strictly in your Top 5 Officers.',
+        noteAr: 'ثبات عالٍ في الصف الأمامي (خانتان للدبابات) مع 3 خانات ضرر ودعم في الخلف؛ ركّز مواردك على أعلى 5 ضباط فقط.'
       },
       {
-        id: 'om-4', role: 'coalition', badge: 'حرب التحالفات وTactical Rivalry',
+        id: 'om-4', role: 'coalition',
+        badge: 'Alliance War & Tactical Rivalry', badgeAr: 'حرب التحالفات وTactical Rivalry',
         pair: 'Jan / Lian Kowalski + Alexis "Lynx" Clauser',
-        unit: 'نظام المضادات (Tanks > Inf > Aircraft > Tanks)',
+        unit: 'Counter Matrix (Tanks > Inf > Aircraft > Tanks)', unitAr: 'نظام المضادات (Tanks > Inf > Aircraft > Tanks)',
         armament: '3 Signature Armaments',
-        note: 'تبديل مرن حسب خصمك في Coalition War وArmed Assault مع مرافقة شاحنات Omen Express 2–5.'
+        note: 'Flexible counter-swapping in Coalition War & Armed Assault while escorting Omen Express trucks 2–5.',
+        noteAr: 'تبديل مرن حسب خصمك في Coalition War وArmed Assault مع مرافقة شاحنات Omen Express 2–5.'
       }
     ];
 
@@ -4587,8 +4722,8 @@ ${d.summary}
             <span class="text-[11px] font-bold text-amber-300">${o.unit}</span>
           </div>
           <div class="text-sm font-extrabold text-white">${o.pair}</div>
-          <div class="text-[11px] text-emerald-300 font-semibold">التسليح: ${o.armament}</div>
-          <p class="text-xs text-slate-300 leading-relaxed">${o.note}</p>
+          <div class="text-[11px] text-emerald-300 font-semibold">${getUiLang() === 'ar' ? 'التسليح:' : 'Armament:'} ${o.armament}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">${getUiLang() === 'ar' ? o.noteAr : o.note}</p>
         </div>
       `).join('');
     }
@@ -4607,22 +4742,48 @@ ${d.summary}
 
     // --- Feature: VS Points & Resource ROI Calculator ---
     function renderVsCalculator() {
-      const radar = Math.max(0, Number(document.getElementById('calc-radar')?.value || 0));
-      const build = Math.max(0, Number(document.getElementById('calc-build')?.value || 0));
-      const tech = Math.max(0, Number(document.getElementById('calc-tech')?.value || 0));
-      const officer = Math.max(0, Number(document.getElementById('calc-officer')?.value || 0));
-      const train = Math.max(0, Number(document.getElementById('calc-train')?.value || 0));
+      const radar = Number(document.getElementById('calc-radar')?.value || 0);
+      const build = Number(document.getElementById('calc-build')?.value || 0);
+      const tech = Number(document.getElementById('calc-tech')?.value || 0);
+      const officer = Number(document.getElementById('calc-officer')?.value || 0);
+      const train = Number(document.getElementById('calc-train')?.value || 0);
+      const univ = Number(document.getElementById('calc-univ')?.value || 0);
+      const stamina = Number(document.getElementById('calc-stamina')?.value || 0);
+      const bonusPct = Number(document.getElementById('calc-bonus')?.value || 0);
+      const mult = 1 + (Math.max(0, bonusPct) / 100);
+
+      // Optimal day for Universal Speedups: Tech (22k/h) > Build (18k/h) > Train (16k/h)
+      const univTechPts = Math.round(univ * 22000 * mult);
+      const univBuildPts = Math.round(univ * 18000 * mult);
+      const univTrainPts = Math.round(univ * 16000 * mult);
+      const stamPts = Math.round(stamina * 12000 * mult);
 
       const pts = [
-        { day: 'اليوم 1 (Gather Intel)', val: radar * 25000, tip: `${radar} مهمة رادار/جمع`, color: 'sky' },
-        { day: 'اليوم 2 (Base Expansion)', val: build * 18000, tip: `${build} ساعة تسريع بناء`, color: 'amber' },
-        { day: 'اليوم 3 (Tech Advance)', val: tech * 22000, tip: `${tech} ساعة تسريع أبحاث`, color: 'purple' },
-        { day: 'اليوم 4 (Officer Formation)', val: officer * 45000, tip: `${officer} شظية/شارة ضباط`, color: 'rose' },
-        { day: 'اليوم 5 (Full Readiness)', val: train * 16000, tip: `${train} ساعة تسريع تدريب`, color: 'emerald' }
+        { day: 'Day 1 (Gather Intel)', val: Math.round((radar * 25000 * mult) + stamPts), tip: `${radar} Radar + ${stamina} Stamina`, color: 'sky' },
+        { day: 'Day 2 (Base Expansion)', val: Math.round(build * 18000 * mult), tip: `${build}h Build speedups`, color: 'amber' },
+        { day: 'Day 3 (Tech Advance)', val: Math.round(tech * 22000 * mult) + univTechPts, tip: `${tech}h Tech + ${univ}h Univ`, color: 'purple' },
+        { day: 'Day 4 (Officer Formation)', val: Math.round(officer * 45000 * mult), tip: `${officer} Officer shards/badges`, color: 'rose' },
+        { day: 'Day 5 (Full Readiness)', val: Math.round(train * 16000 * mult), tip: `${train}h Training speedups`, color: 'emerald' }
       ];
       const total = pts.reduce((a, b) => a + b.val, 0);
       const totalEl = document.getElementById('vs-calc-total');
       if (totalEl) totalEl.textContent = total.toLocaleString('en-US') + ' pts';
+
+      const adviceEl = document.getElementById('vs-planner-advice');
+      if (adviceEl) {
+        const chestMax = 7200000;
+        const pct = Math.min(100, Math.round((total / chestMax) * 100));
+        const chestTier = total >= 7200000 ? 'Chest 9 (MAX 7.2M+)' : total >= 3600000 ? 'Chest 6 (3.6M+)' : total >= 1200000 ? 'Chest 3 (1.2M+)' : 'Below 1.2M';
+        adviceEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-emerald-300">⚡ Optimal Speedup ROI: Dump ${univ}h Universal on <strong>Day 3 (Tech Advance)</strong> for <strong>+${univTechPts.toLocaleString('en-US')} pts</strong> (vs +${univBuildPts.toLocaleString('en-US')} on Day 2 / +${univTrainPts.toLocaleString('en-US')} on Day 5).</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black">${chestTier} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all" style="width:${pct}%"></div>
+          </div>
+        `;
+      }
 
       const box = document.getElementById('vs-calc-breakdown');
       if (box) {
@@ -4712,6 +4873,10 @@ ${d.summary}
             customEvents,
             warSquads: state.warSquads,
             enemyScouts: state.enemyScouts,
+            leaderOrder: state.leaderOrder,
+            eventRsvps: state.eventRsvps,
+            weeklyBaseline: state.weeklyBaseline,
+            diplomacyList: state.diplomacyList,
             syncedAt
           })
         });
@@ -4752,6 +4917,32 @@ ${d.summary}
         if (Array.isArray(data.enemyScouts)) {
           state.enemyScouts = data.enemyScouts;
           try { localStorage.setItem('vici_enemy_vs_log', JSON.stringify(state.enemyScouts)); } catch (e) {}
+          changed = true;
+        }
+        if (data.leaderOrder && typeof data.leaderOrder === 'object' && data.leaderOrder.text) {
+          const localAcks = Array.isArray(state.leaderOrder?.acks) ? state.leaderOrder.acks : [];
+          const remoteAcks = Array.isArray(data.leaderOrder.acks) ? data.leaderOrder.acks : [];
+          const mergedAcks = Array.from(new Set([...remoteAcks, ...localAcks]));
+          state.leaderOrder = { ...data.leaderOrder, acks: mergedAcks };
+          try { localStorage.setItem('vici_leader_order', JSON.stringify(state.leaderOrder)); } catch (e) {}
+          if (typeof renderLeaderOrder === 'function') renderLeaderOrder();
+          changed = true;
+        }
+        if (data.eventRsvps && typeof data.eventRsvps === 'object') {
+          state.eventRsvps = { ...(state.eventRsvps || {}), ...data.eventRsvps };
+          try { localStorage.setItem('vici_event_rsvps', JSON.stringify(state.eventRsvps)); } catch (e) {}
+          changed = true;
+        }
+        if (data.weeklyBaseline && typeof data.weeklyBaseline === 'object' && Object.keys(data.weeklyBaseline).length) {
+          state.weeklyBaseline = data.weeklyBaseline;
+          try { localStorage.setItem('vici_weekly_baseline', JSON.stringify(state.weeklyBaseline)); } catch (e) {}
+          if (typeof renderRisingStars === 'function') renderRisingStars();
+          changed = true;
+        }
+        if (Array.isArray(data.diplomacyList)) {
+          state.diplomacyList = data.diplomacyList;
+          try { localStorage.setItem('vici_diplomacy_list', JSON.stringify(state.diplomacyList)); } catch (e) {}
+          if (typeof renderDiplomacyList === 'function') renderDiplomacyList();
           changed = true;
         }
         if (Array.isArray(data.adminMessages)) {
@@ -4837,7 +5028,7 @@ ${d.summary}
       const notesBox = document.getElementById('prof-notes-box');
       if (notesBox) {
         if (m.notes) {
-          notesBox.textContent = `📌 ملاحظة مثبتة: ${m.notes}`;
+          notesBox.textContent = (getUiLang() === 'ar' ? '📌 ملاحظة مثبتة: ' : '📌 Pinned Note: ') + m.notes;
           notesBox.classList.remove('hidden');
         } else {
           notesBox.classList.add('hidden');
@@ -4852,13 +5043,13 @@ ${d.summary}
               <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-xs">
                 <div>
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${badgeCls}">${h.role}</span>
-                  <span class="text-slate-200 font-semibold ms-1.5">${h.reason || 'بدون تفاصيل'}</span>
+                  <span class="text-slate-200 font-semibold ms-1.5">${h.reason || (getUiLang() === 'ar' ? 'بدون تفاصيل' : 'No details')}</span>
                 </div>
                 <span class="font-mono text-[11px] text-slate-400 shrink-0">${h.date}</span>
               </div>
             `;
           }).join('')
-        : '<div class="text-xs text-slate-500 text-center py-4">لا توجد سجلات أو ملاحظات مسجلة لهذا العضو بعد.</div>';
+        : `<div class="text-xs text-slate-500 text-center py-4">${getUiLang() === 'ar' ? 'لا توجد سجلات أو ملاحظات مسجلة لهذا العضو بعد.' : 'No history or notes recorded for this member yet.'}</div>`;
 
       const idBadge = document.getElementById('prof-id-badge');
       const idWa = document.getElementById('prof-id-wa-label');
@@ -4866,15 +5057,15 @@ ${d.summary}
       const directWaBtn = document.getElementById('btn-prof-direct-wa');
       if (idBadge) idBadge.textContent = m.rank || 'VICI';
       if (idPow) idPow.textContent = `${m.power || 0}M • Lv ${m.level || 27}`;
-      if (idWa) idWa.textContent = m.whatsapp ? `📱 WhatsApp: ${m.whatsapp}` : '📱 WhatsApp: غير مسجل';
+      if (idWa) idWa.textContent = m.whatsapp ? `📱 WhatsApp: ${m.whatsapp}` : (getUiLang() === 'ar' ? '📱 WhatsApp: غير مسجل' : '📱 WhatsApp: Not registered');
       if (directWaBtn) {
         if (m.whatsapp) {
           directWaBtn.classList.remove('opacity-50');
-          directWaBtn.textContent = '💬 مراسلة واتساب';
+          directWaBtn.textContent = getUiLang() === 'ar' ? '💬 مراسلة واتساب' : '💬 WhatsApp Chat';
           directWaBtn.onclick = () => openDirectWhatsAppChat(m.whatsapp, m.name);
         } else {
           directWaBtn.classList.add('opacity-50');
-          directWaBtn.textContent = '💬 رقم غير مسجل';
+          directWaBtn.textContent = getUiLang() === 'ar' ? '💬 رقم غير مسجل' : '💬 No WhatsApp';
           directWaBtn.onclick = () => showToast('العضو لم يسجل رقم الواتساب بعد', 'warn');
         }
       }
@@ -5104,10 +5295,11 @@ ${d.summary}
 
       wrap.innerHTML = filtered.map(m => {
         const sm = statusMeta[m.status] || statusMeta.ready;
-        const onlineDot = m.lastSeen === 'متصل' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>' : '';
+        const actuallyOnline = isUserOnlineInSim(m.name);
+        const onlineDot = '';
         const trainLine = m.trainDate ? `<div class="text-[10px] text-amber-300 font-semibold mt-0.5">${isArRos ? '🚂 قطار:' : '🚂 Train:'} ${m.trainDate}${m.vips && m.vips.length ? ' • VIP: ' + m.vips.join(', ') : ''}</div>` : '';
         return `
-          <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
+          <div class="bg-slate-950/85 border ${actuallyOnline ? 'border-emerald-500/50 shadow-lg shadow-emerald-950/25' : 'border-slate-800'} rounded-xl p-3 flex flex-col gap-2 transition">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -5118,7 +5310,7 @@ ${d.summary}
                   ${m.role ? `<span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold">${m.role}</span>` : ''}
                   ${(m.strikes || 0) > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 text-[9px] font-black">⚠️ ${m.strikes}/3</span>` : ''}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${Number(m.power).toFixed(2).replace(/\.00$/, '')}M • Lv ${m.level || 27} • ${getActualSimLastSeen(m)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${Number(m.power).toFixed(2).replace(/\.00$/, '')}M ${getWeeklyPowerDeltaBadge(m)} • Lv ${m.level || 27} • ${getActualSimLastSeen(m)}</div>
                 ${trainLine}
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -5371,20 +5563,20 @@ ${d.summary}
       const lbl = document.getElementById('lbl-notif-btn');
       if (typeof Notification === 'undefined') {
         showToast('تنبيهات المتصفح الداخلية مفعلة ✓');
-        if (lbl) lbl.textContent = 'تنبيه داخلي مفعل ✓';
+        if (lbl) lbl.textContent = getUiLang() === 'ar' ? 'تنبيه داخلي مفعل ✓' : 'Internal Alerts On ✓';
         return;
       }
       try {
         const perm = await Notification.requestPermission();
         if (perm === 'granted') {
-          if (lbl) lbl.textContent = 'الإشعارات مفعلة ✓';
-          fireAlertNotification('Vici Alliance • Warline', 'تم تفعيل إشعارات الفعاليات والحشود بنجاح!');
+          if (lbl) lbl.textContent = getUiLang() === 'ar' ? 'الإشعارات مفعلة ✓' : 'Notifications On ✓';
+          fireAlertNotification('Vici Alliance • Warline', getUiLang() === 'ar' ? 'تم تفعيل إشعارات الفعاليات والحشود بنجاح!' : 'Event & Rally alerts enabled successfully!');
         } else {
-          if (lbl) lbl.textContent = 'تنبيه داخلي فقط';
+          if (lbl) lbl.textContent = getUiLang() === 'ar' ? 'تنبيه داخلي فقط' : 'In-Page Sound Only';
           showToast('تم تفعيل التنبيهات الصوتية داخل الصفحة ✓');
         }
       } catch (e) {
-        if (lbl) lbl.textContent = 'تنبيه داخلي مفعل ✓';
+        if (lbl) lbl.textContent = getUiLang() === 'ar' ? 'تنبيه داخلي مفعل ✓' : 'Internal Alerts On ✓';
         showToast('تم تفعيل التنبيهات الداخلية ✓');
       }
     });
@@ -5403,7 +5595,7 @@ ${d.summary}
           clearInterval(state.rallyInterval);
           state.rallyInterval = null;
           if (badge) badge.textContent = '00:00';
-          fireAlertNotification('⚔️ نداء حشد Vici Alliance!', 'حان موعد انطلاق الحشد / الفعالية الآن!');
+          fireAlertNotification(getUiLang() === 'ar' ? '⚔️ نداء حشد Vici Alliance!' : '⚔️ Vici Alliance Rally Call!', getUiLang() === 'ar' ? 'حان موعد انطلاق الحشد / الفعالية الآن!' : 'Rally / Event launch time is now!');
           return;
         }
         const mm = String(Math.floor(rem / 60000)).padStart(2, '0');
@@ -5578,10 +5770,11 @@ ${d.summary}
     function renderWarSquads() {
       const grid = document.getElementById('war-squads-grid');
       if (!grid) return;
+      const isArSq = getUiLang() === 'ar';
       const cols = [
-        { key: 'spearhead', title: '⚔️ فريق الاختراق (120M+)', sub: 'كسر الحصون وقيادة الحشود الكبرى', border: 'border-rose-500/40', text: 'text-rose-300' },
-        { key: 'defense', title: '🛡️ فريق الدفاع والحشود (80–119M)', sub: 'تغطية القواعد والانضمام للحشود', border: 'border-sky-500/40', text: 'text-sky-300' },
-        { key: 'support', title: '🔥 فريق الدعم وThermospires (<80M)', sub: 'تفعيل الأبراج والذخيرة المشتعلة', border: 'border-amber-500/40', text: 'text-amber-300' }
+        { key: 'spearhead', title: isArSq ? '⚔️ فريق الاختراق (120M+)' : '⚔️ Spearhead Squad (120M+)', sub: isArSq ? 'كسر الحصون وقيادة الحشود الكبرى' : 'Break fortresses & lead mega rallies', border: 'border-rose-500/40', text: 'text-rose-300' },
+        { key: 'defense', title: isArSq ? '🛡️ فريق الدفاع والحشود (80–119M)' : '🛡️ Defense & Rally Squad (80–119M)', sub: isArSq ? 'تغطية القواعد والانضمام للحشود' : 'Cover bases & reinforce rallies', border: 'border-sky-500/40', text: 'text-sky-300' },
+        { key: 'support', title: isArSq ? '🔥 فريق الدعم وThermospires (<80M)' : '🔥 Support & Thermospires (<80M)', sub: isArSq ? 'تفعيل الأبراج والذخيرة المشتعلة' : 'Activate towers & Flaming Ammo', border: 'border-amber-500/40', text: 'text-amber-300' }
       ];
       grid.innerHTML = cols.map(c => {
         const list = state.warSquads[c.key] || [];
@@ -5631,7 +5824,7 @@ ${d.summary}
       const listEl = document.getElementById('enemy-scout-list');
       if (!listEl) return;
       if (!state.enemyScouts.length) {
-        listEl.innerHTML = '<div class="col-span-full text-xs text-slate-500 text-center py-3">لا توجد سجلات رصد للخصم بعد — أضف نقاط اليوم أعلاه.</div>';
+        listEl.innerHTML = `<div class="col-span-full text-xs text-slate-500 text-center py-3">${getUiLang() === 'ar' ? 'لا توجد سجلات رصد للخصم بعد — أضف نقاط اليوم أعلاه.' : 'No enemy scout logs yet — add today\'s score above.'}</div>`;
         return;
       }
       listEl.innerHTML = state.enemyScouts.map(s => {
@@ -5642,8 +5835,8 @@ ${d.summary}
             <div>
               <div class="flex items-center gap-2">
                 <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black">${s.day}</span>
-                <strong class="text-white">ضد: ${s.enemy}</strong>
-                ${s.peak ? `<span class="text-[10px] text-slate-400">ذروة: ${s.peak}</span>` : ''}
+                <strong class="text-white">${getUiLang() === 'ar' ? 'ضد:' : 'vs:'} ${s.enemy}</strong>
+                ${s.peak ? `<span class="text-[10px] text-slate-400">${getUiLang() === 'ar' ? 'ذروة:' : 'Peak:'} ${s.peak}</span>` : ''}
               </div>
               <div class="mt-1 text-[11px]">
                 <span class="text-emerald-300 font-bold">Vici: ${s.viciPts}M</span> vs
@@ -5802,7 +5995,7 @@ ${d.summary}
       const pct = Math.min(100, Math.round(((ready + war) / (total * 2)) * 100));
       pctEl.textContent = `${pct}%`;
       barEl.style.width = `${pct}%`;
-      if (metaEl) metaEl.textContent = `${ready} جاهز للحشد • ${war} مشارك بالحرب من أصل ${total}`;
+      if (metaEl) metaEl.textContent = getUiLang() === 'ar' ? `${ready} جاهز للحشد • ${war} مشارك بالحرب من أصل ${total}` : `${ready} Rally Ready • ${war} in War out of ${total}`;
 
       const top5 = [...state.roster]
         .sort((a, b) => (Number(b.power || 0) + (b.trainCount || 0) * 15 + (b.vsPoints || 0) * 2) - (Number(a.power || 0) + (a.trainCount || 0) * 15 + (a.vsPoints || 0) * 2))
@@ -6561,14 +6754,14 @@ ${d.summary}
         ? (state.roster || []).filter(m => m.name.toLowerCase().includes(needle)).slice(0, 8)
         : [];
       let out = secMatches.map(s =>
-        `<button type="button" data-qj-tab="${s.tab}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-slate-200 flex items-center justify-between transition"><span>${s.icon} ${isArQj ? s.ar : s.label}</span><span class="text-[10px] text-amber-400">قسم ↗</span></button>`
+        `<button type="button" data-qj-tab="${s.tab}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-slate-200 flex items-center justify-between transition"><span>${s.icon} ${isArQj ? s.ar : s.label}</span><span class="text-[10px] text-amber-400">${isArQj ? 'قسم ↗' : 'Section ↗'}</span></button>`
       ).join('');
       if (memMatches.length) {
-        out += `<div class="text-[10px] font-black text-slate-400 px-3 pt-2 pb-1">الأعضاء المطابقون</div>` + memMatches.map(m =>
-          `<button type="button" data-qj-member="${m.name}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-emerald-300 flex items-center justify-between transition"><span>🎖️ ${m.name} <span class="text-slate-400 font-normal">(${m.rank} • Lv ${m.hqLevel})</span></span><span class="text-[10px] text-sky-400">ملف العضو ↗</span></button>`
+        out += `<div class="text-[10px] font-black text-slate-400 px-3 pt-2 pb-1">${isArQj ? 'الأعضاء المطابقون' : 'Matching Members'}</div>` + memMatches.map(m =>
+          `<button type="button" data-qj-member="${m.name}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-emerald-300 flex items-center justify-between transition"><span>🎖️ ${m.name} <span class="text-slate-400 font-normal">(${m.rank} • Lv ${m.hqLevel})</span></span><span class="text-[10px] text-sky-400">${isArQj ? 'ملف العضو ↗' : 'Profile ↗'}</span></button>`
         ).join('');
       }
-      if (!out) out = '<div class="text-xs text-slate-500 text-center py-4">لا توجد نتائج مطابقة</div>';
+      if (!out) out = `<div class="text-xs text-slate-500 text-center py-4">${isArQj ? 'لا توجد نتائج مطابقة' : 'No matching results'}</div>`;
       box.innerHTML = out;
       box.querySelectorAll('[data-qj-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -6618,10 +6811,505 @@ ${d.summary}
       }
     });
 
+    // --- 1. PWA Manifest & Install App Support ---
+    (function initPwaSupport() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f172a"/><path d="M96 22L162 52V98C162 138 134 166 96 178C58 166 30 138 30 98V52L96 22Z" stroke="#f59e0b" stroke-width="10" fill="rgba(245,158,11,0.15)"/><path d="M64 68L96 128L128 68" stroke="#34d399" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+        const manifest = {
+          name: 'Vici Alliance — Warline Command Hub',
+          short_name: 'Vici Command',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#020617',
+          theme_color: '#0f172a',
+          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(mBlob);
+        document.head.appendChild(link);
+      } catch (e) {}
+
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      document.getElementById('btn-install-pwa')?.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          showToast('To install: tap Browser Menu (⋮ or Share) → "Add to Home Screen" 📲');
+        }
+      });
+    })();
+
+    // --- 2. Pinned Leader Order & Acknowledge ---
+    state.leaderOrder = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('vici_leader_order') || 'null') || {
+          text: 'Focus Energy donations on Alliance Tech & stay shield-ready for Operation Ragnarok (Cryocore).',
+          time: 'Pinned by Leadership',
+          acks: []
+        };
+      } catch (e) {
+        return { text: 'Focus Energy donations on Alliance Tech & stay shield-ready for Operation Ragnarok (Cryocore).', time: 'Pinned by Leadership', acks: [] };
+      }
+    })();
+
+    function renderLeaderOrder() {
+      const txtEl = document.getElementById('leader-order-text');
+      const tmEl = document.getElementById('leader-order-time');
+      const cntEl = document.getElementById('leader-order-ack-count');
+      const ackBtn = document.getElementById('btn-ack-order');
+      if (txtEl) txtEl.textContent = state.leaderOrder.text;
+      if (tmEl) tmEl.textContent = state.leaderOrder.time || '';
+      const acks = Array.isArray(state.leaderOrder.acks) ? state.leaderOrder.acks : [];
+      if (cntEl) cntEl.textContent = acks.length;
+      const who = state.authUserName || 'Member';
+      if (ackBtn) {
+        const done = acks.includes(who);
+        ackBtn.classList.toggle('bg-emerald-500', done);
+        ackBtn.classList.toggle('text-slate-950', done);
+      }
+    }
+    renderLeaderOrder();
+
+    document.getElementById('btn-ack-order')?.addEventListener('click', () => {
+      const who = state.authUserName || 'Member';
+      if (!Array.isArray(state.leaderOrder.acks)) state.leaderOrder.acks = [];
+      if (!state.leaderOrder.acks.includes(who)) {
+        state.leaderOrder.acks.push(who);
+        try { localStorage.setItem('vici_leader_order', JSON.stringify(state.leaderOrder)); } catch (e) {}
+        renderLeaderOrder();
+        playTacticalSound('success');
+        showToast('Order acknowledged ✓');
+      }
+    });
+
+    document.getElementById('btn-edit-leader-order')?.addEventListener('click', () => {
+      const box = document.getElementById('leader-order-edit-box');
+      const inp = document.getElementById('leader-order-input');
+      if (box) box.classList.toggle('hidden');
+      if (inp) { inp.value = state.leaderOrder.text; inp.focus(); }
+    });
+
+    document.getElementById('btn-save-leader-order')?.addEventListener('click', () => {
+      const val = (document.getElementById('leader-order-input')?.value || '').trim();
+      if (!val) return;
+      state.leaderOrder = {
+        text: val,
+        time: new Date().toLocaleString('en-US', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        acks: []
+      };
+      try { localStorage.setItem('vici_leader_order', JSON.stringify(state.leaderOrder)); } catch (e) {}
+      document.getElementById('leader-order-edit-box')?.classList.add('hidden');
+      renderLeaderOrder();
+      pushRosterToGoogleSheet(true);
+      playTacticalSound('success');
+      showToast('Leader Order updated & synced to Cloud ✓');
+    });
+
+    // --- 3. Event RSVP (I'm In / Need Shield) ---
+    state.eventRsvps = (() => {
+      try { return JSON.parse(localStorage.getItem('vici_event_rsvps') || '{}') || {}; } catch (e) { return {}; }
+    })();
+
+    function toggleEventRsvp(evId, type) {
+      const who = state.authUserName || 'Guest';
+      if (!state.eventRsvps[evId]) state.eventRsvps[evId] = { in: [], shield: [] };
+      const bucket = state.eventRsvps[evId][type] || [];
+      const otherType = type === 'in' ? 'shield' : 'in';
+      state.eventRsvps[evId][otherType] = (state.eventRsvps[evId][otherType] || []).filter(n => n !== who);
+      if (bucket.includes(who)) {
+        state.eventRsvps[evId][type] = bucket.filter(n => n !== who);
+      } else {
+        bucket.push(who);
+        state.eventRsvps[evId][type] = bucket;
+      }
+      try { localStorage.setItem('vici_event_rsvps', JSON.stringify(state.eventRsvps)); } catch (e) {}
+      playTacticalSound('click');
+      renderGanttTimeline();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- 4. 1-Tap 15-Minute Local Reminder ---
+    function schedule15MinReminder(title, timeStr) {
+      const match = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
+      const utcH = match ? Number(match[1]) : 20;
+      const utcM = match ? Number(match[2]) : 0;
+      const now = new Date();
+      const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), utcH, utcM, 0));
+      if (target.getTime() <= now.getTime()) target.setUTCDate(target.getUTCDate() + 1);
+      const fireAt = target.getTime() - 15 * 60 * 1000;
+      const delayMs = fireAt - now.getTime();
+      const localFire = new Date(Math.max(now.getTime(), fireAt)).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try { Notification.requestPermission(); } catch (e) {}
+      }
+      if (delayMs <= 0) {
+        playTacticalSound('success');
+        fireAlertNotification(`🔔 15m Warning: ${title}`, `Starts within 15 minutes (${String(utcH).padStart(2, '0')}:${String(utcM).padStart(2, '0')} UTC)!`);
+        showToast(`🔔 ${title} starts within 15 minutes!`);
+      } else {
+        setTimeout(() => {
+          playTacticalSound('success');
+          fireAlertNotification(`🔔 15m Reminder: ${title}`, `Launching in 15 minutes!`);
+          showToast(`🔔 15m Reminder: ${title} launches soon!`);
+        }, Math.min(delayMs, 2147483000));
+        playTacticalSound('success');
+        showToast(`🔔 Reminder set for ${title} at ${localFire} Local (15m before) ✓`);
+      }
+    }
+
+    document.getElementById('btn-remind-train-15m')?.addEventListener('click', () => {
+      const todayIso = getUtcTodayIso();
+      const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
+      const tc = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
+      const title = tc ? `Train (${tc.name})` : "Today's Alliance Train";
+      schedule15MinReminder(title, (tc && tc.trainTime) || '20:00 UTC');
+    });
+
+    // --- 5. Weekly Growth Tracker & Top 5 Rising Stars ---
+    state.weeklyBaseline = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('vici_weekly_baseline') || 'null');
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      const init = {};
+      (state.roster || []).forEach(m => { init[m.id] = Number(m.power || 0); });
+      try { localStorage.setItem('vici_weekly_baseline', JSON.stringify(init)); } catch (e) {}
+      return init;
+    })();
+
+    function getWeeklyPowerDeltaBadge(m) {
+      const base = state.weeklyBaseline && state.weeklyBaseline[m.id] !== undefined ? Number(state.weeklyBaseline[m.id]) : Number(m.power || 0);
+      const delta = +(Number(m.power || 0) - base).toFixed(2);
+      if (delta <= 0) return '';
+      return `<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-black">+${delta}M</span>`;
+    }
+
+    function renderRisingStars() {
+      const box = document.getElementById('hub-rising-stars-list');
+      if (!box) return;
+      const ranked = (state.roster || []).map(m => {
+        const base = state.weeklyBaseline && state.weeklyBaseline[m.id] !== undefined ? Number(state.weeklyBaseline[m.id]) : Number(m.power || 0);
+        const delta = +(Number(m.power || 0) - base).toFixed(2);
+        return { m, delta, vs: Number(m.vsPoints || 0) };
+      }).sort((a, b) => (b.delta - a.delta) || (b.vs - a.vs) || (Number(b.m.power || 0) - Number(a.m.power || 0))).slice(0, 5);
+
+      box.innerHTML = ranked.map((r, i) => `
+        <button type="button" data-rs-prof="${r.m.id}" class="text-start rounded-xl p-2.5 bg-slate-950/90 border border-slate-800 hover:border-emerald-500/50 flex flex-col gap-1 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-black text-amber-300">#${i + 1} • ${r.m.rank}</span>
+            <span class="text-[10px] font-black ${r.delta > 0 ? 'text-emerald-300' : 'text-sky-300'}">${r.delta > 0 ? '+' + r.delta + 'M' : Number(r.m.power || 0).toFixed(1) + 'M'}</span>
+          </div>
+          <div class="text-xs font-extrabold text-white truncate">${r.m.name}</div>
+          <div class="text-[10px] text-slate-400">VS: ${Number(r.vs).toLocaleString('en-US')}</div>
+        </button>
+      `).join('');
+
+      box.querySelectorAll('[data-rs-prof]').forEach(btn => {
+        btn.addEventListener('click', () => openMemberProfileModal(btn.dataset.rsProf));
+      });
+    }
+    renderRisingStars();
+
+    document.getElementById('btn-reset-weekly-baseline')?.addEventListener('click', () => {
+      const next = {};
+      (state.roster || []).forEach(m => { next[m.id] = Number(m.power || 0); });
+      state.weeklyBaseline = next;
+      try { localStorage.setItem('vici_weekly_baseline', JSON.stringify(next)); } catch (e) {}
+      renderRisingStars();
+      renderRoster();
+      pushRosterToGoogleSheet(true);
+      playTacticalSound('success');
+      showToast('Weekly Power Baseline reset & synced ✓');
+    });
+
+
+    // --- 6. Diplomacy & Target Coordinates (NAP / KOS / Farms) ---
+    state.diplomacyFilter = 'all';
+    state.diplomacyList = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('vici_diplomacy_list') || 'null');
+        if (Array.isArray(saved)) return saved;
+      } catch (e) {}
+      return [
+        { id: 'dip-1', tag: '[VICI-ALLY]', status: 'NAP', coords: '450:512', notes: 'Full Non-Aggression Pact — Protected', updatedAt: '2026-12-10' },
+        { id: 'dip-2', tag: '[KOS-TARGET]', status: 'KOS', coords: '318:604', notes: 'Hostile Scout — Attack on sight during VS/Ragnarok', updatedAt: '2026-12-10' }
+      ];
+    })();
+
+    function renderDiplomacyList() {
+      const box = document.getElementById('diplomacy-list');
+      if (!box) return;
+      const q = (document.getElementById('diplomacy-search')?.value || '').trim().toLowerCase();
+      const flt = state.diplomacyFilter || 'all';
+      const filtered = (state.diplomacyList || []).filter(item => {
+        if (flt !== 'all' && item.status !== flt) return false;
+        if (q && !`${item.tag} ${item.coords} ${item.notes} ${item.status}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        box.innerHTML = '<div class="col-span-full text-xs text-slate-500 text-center py-4">No matching diplomacy or target entries.</div>';
+        return;
+      }
+      const badgeMap = {
+        NAP: { cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', label: '🤝 NAP' },
+        KOS: { cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40', label: '💀 KOS' },
+        FARM: { cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40', label: '🌾 FARM' },
+        WATCH: { cls: 'bg-sky-500/20 text-sky-300 border-sky-500/40', label: '👁️ WATCH' }
+      };
+      box.innerHTML = filtered.map(item => {
+        const b = badgeMap[item.status] || badgeMap.WATCH;
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex flex-col gap-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded border text-[10px] font-black ${b.cls}">${b.label}</span>
+                <strong class="text-white truncate">${item.tag}</strong>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.coords ? `<button type="button" data-copy-coords="${item.coords}" class="px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 font-mono text-[10px] font-bold transition">📍 ${item.coords}</button>` : ''}
+                ${state.authRole === 'admin' ? `<button type="button" data-del-dip="${item.id}" class="text-rose-400 hover:text-rose-300 font-bold px-1">✕</button>` : ''}
+              </div>
+            </div>
+            ${item.notes ? `<p class="text-[11px] text-slate-400 leading-relaxed">${item.notes}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-copy-coords]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyCoords, `Copied coordinates ${btn.dataset.copyCoords} ✓`));
+      });
+      box.querySelectorAll('[data-del-dip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.diplomacyList = state.diplomacyList.filter(d => d.id !== btn.dataset.delDip);
+          try { localStorage.setItem('vici_diplomacy_list', JSON.stringify(state.diplomacyList)); } catch (e) {}
+          renderDiplomacyList();
+          pushRosterToGoogleSheet(true);
+          showToast('Entry removed ✓');
+        });
+      });
+    }
+    renderDiplomacyList();
+
+    document.querySelectorAll('.dip-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.diplomacyFilter = btn.dataset.dipFilter;
+        document.querySelectorAll('.dip-filter-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-sky-500', active);
+          b.classList.toggle('text-slate-950', active);
+          b.classList.toggle('bg-slate-800', !active);
+        });
+        renderDiplomacyList();
+      });
+    });
+
+    document.getElementById('diplomacy-search')?.addEventListener('input', renderDiplomacyList);
+
+    document.getElementById('diplomacy-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.authRole !== 'admin') return;
+      const tag = (document.getElementById('dip-tag')?.value || '').trim();
+      const status = document.getElementById('dip-status')?.value || 'NAP';
+      const coords = (document.getElementById('dip-coords')?.value || '').trim();
+      const notes = (document.getElementById('dip-notes')?.value || '').trim();
+      if (!tag) return;
+      state.diplomacyList.unshift({
+        id: 'dip-' + Date.now(),
+        tag, status, coords, notes,
+        updatedAt: getUtcTodayIso()
+      });
+      try { localStorage.setItem('vici_diplomacy_list', JSON.stringify(state.diplomacyList)); } catch (e) {}
+      e.target.reset();
+      renderDiplomacyList();
+      pushRosterToGoogleSheet(true);
+      playTacticalSound('success');
+      showToast('Diplomacy target added & synced ✓');
+    });
+
+    document.getElementById('btn-share-diplomacy-wa')?.addEventListener('click', () => {
+      const list = state.diplomacyList || [];
+      const lines = list.slice(0, 20).map(d => `• *${d.status}* | ${d.tag}${d.coords ? ` (${d.coords})` : ''}${d.notes ? ` — ${d.notes}` : ''}`).join('\n');
+      openWhatsAppShare(`🗺️ *VICI ALLIANCE (#15) — Diplomacy & Targets*\n\n${lines || 'No entries logged.'}`);
+    });
+
+    // --- 7. Shareable PNG Card Generator (VIP & MVP) ---
+    let currentCardFilename = 'vici-card.png';
+
+    function drawTacticalCardBase(ctx, w, h, accentColor) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#020617');
+      grad.addColorStop(0.5, '#0f172a');
+      grad.addColorStop(1, '#020617');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(32, 32, w - 64, h - 64);
+
+      ctx.fillStyle = accentColor;
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('VICI ALLIANCE • SERVER #15 • WARLINE: SNIPER SQUAD', 56, 78);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText(getUtcTodayIso() + ' UTC', w - 210, 78);
+    }
+
+    function openShareCardModal(mode) {
+      const modal = document.getElementById('share-card-modal');
+      const canvas = document.getElementById('share-card-canvas');
+      const titleEl = document.getElementById('share-card-modal-title');
+      if (!modal || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      if (mode === 'vip') {
+        currentCardFilename = `vici-train-vip-${getUtcTodayIso()}.png`;
+        if (titleEl) titleEl.textContent = "🚂 Today's Train & VIP Card (PNG)";
+        drawTacticalCardBase(ctx, w, h, '#f59e0b');
+
+        const todayIso = getUtcTodayIso();
+        const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
+        const tc = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 38px sans-serif';
+        ctx.fillText("TODAY'S ALLIANCE TRAIN", 56, 145);
+
+        if (tc) {
+          const vipList = (tc.vips && tc.vips.length) ? tc.vips.join(', ') : 'Pending Selection';
+          const reason = toEnVipReason(tc.vipReason);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 46px sans-serif';
+          ctx.fillText(`🚂 Conductor: ${tc.name} (${tc.rank})`, 56, 230);
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillText(`⭐ VIP Seat: ${vipList}`, 56, 295);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText(`📝 Reason: ${reason}`, 56, 355);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 22px monospace';
+          ctx.fillText(`⏰ Launch: ${tc.trainTime || '20:00 UTC'}   •   📅 Date: ${tc.trainDate}`, 56, 420);
+        } else {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 30px sans-serif';
+          ctx.fillText('No Train Conductor scheduled yet.', 56, 250);
+        }
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('Generated by Vici Command Center', 56, 485);
+      } else {
+        currentCardFilename = `vici-rising-stars-${getUtcTodayIso()}.png`;
+        if (titleEl) titleEl.textContent = '📈 Weekly Top Rising Stars Card (PNG)';
+        drawTacticalCardBase(ctx, w, h, '#10b981');
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = '900 38px sans-serif';
+        ctx.fillText('WEEKLY TOP RISING STARS', 56, 145);
+
+        const ranked = (state.roster || []).map(m => {
+          const base = state.weeklyBaseline && state.weeklyBaseline[m.id] !== undefined ? Number(state.weeklyBaseline[m.id]) : Number(m.power || 0);
+          const delta = +(Number(m.power || 0) - base).toFixed(2);
+          return { m, delta };
+        }).sort((a, b) => (b.delta - a.delta) || (Number(b.m.power || 0) - Number(a.m.power || 0))).slice(0, 3);
+
+        ranked.forEach((r, idx) => {
+          const y = 225 + idx * 82;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.fillRect(56, y - 42, w - 112, 64);
+          ctx.strokeStyle = idx === 0 ? '#fbbf24' : '#334155';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(56, y - 42, w - 112, 64);
+
+          ctx.fillStyle = idx === 0 ? '#fbbf24' : '#e2e8f0';
+          ctx.font = '900 28px sans-serif';
+          ctx.fillText(`#${idx + 1}  ${r.m.name} (${r.m.rank})`, 80, y);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = '900 26px monospace';
+          const gainTxt = r.delta > 0 ? `+${r.delta}M Power` : `${Number(r.m.power || 0).toFixed(1)}M Power`;
+          ctx.fillText(gainTxt, w - 300, y);
+        });
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('Generated by Vici Command Center', 56, 485);
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-vip-card')?.addEventListener('click', () => openShareCardModal('vip'));
+    document.getElementById('btn-open-mvp-card')?.addEventListener('click', () => openShareCardModal('mvp'));
+    document.getElementById('btn-close-share-card')?.addEventListener('click', () => {
+      document.getElementById('share-card-modal')?.classList.add('hidden');
+    });
+
+    document.getElementById('btn-download-share-card')?.addEventListener('click', () => {
+      const canvas = document.getElementById('share-card-canvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = currentCardFilename;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('Card PNG downloaded ✓');
+    });
+
+    document.getElementById('btn-native-share-card')?.addEventListener('click', () => {
+      const canvas = document.getElementById('share-card-canvas');
+      if (!canvas) return;
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], currentCardFilename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ title: 'VICI Alliance Card', files: [file] });
+            return;
+          } catch (e) {}
+        }
+        document.getElementById('btn-download-share-card')?.click();
+      }, 'image/png');
+    });
+
     appendCrawlerLog('VICI Event Calendar (Gantt) + Season Guides initialized.');
     setAnnouncementTemplate('ragnarok');
     renderAll();
     startAutoSyncLoop();
   </script>
+
+  <!-- Shareable PNG Card Modal (VIP & MVP) -->
+  <div id="share-card-modal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card max-w-2xl w-full rounded-3xl border border-amber-500/40 p-5 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="share-card-modal-title" class="text-sm sm:text-base font-black text-amber-300">🖼️ VICI Shareable Tactical Card</h3>
+        <button id="btn-close-share-card" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕ Close</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center">
+        <canvas id="share-card-canvas" width="960" height="540" class="w-full h-auto block"></canvas>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="btn-download-share-card" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">⬇️ Download PNG</button>
+        <button id="btn-native-share-card" type="button" class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-black transition">📤 Share Image</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
