@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,6 +103,7 @@
     .magic-dock-show {
       animation: magicDockIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+    html, body { max-width: 100%; overflow-x: hidden; }
     input[type="date"], input[type="time"] {
       direction: ltr !important;
       unicode-bidi: isolate;
@@ -137,7 +138,7 @@
       <select id="landing-lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
         <option value="auto" class="bg-slate-900">🌐 Auto</option>
         <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
-        <option value="en" class="bg-slate-900">🇺🇸 English</option>
+        <option value="en" selected class="bg-slate-900">🇺🇸 English</option>
         <option value="bilingual" class="bg-slate-900">⚡ AR + EN</option>
         <option value="fr" class="bg-slate-900">🇫🇷 Français</option>
         <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
@@ -233,7 +234,7 @@
 
 <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <header id="main-header" class="bg-slate-950/95 border-b border-amber-500/20 relative md:sticky md:top-0 z-30 backdrop-blur-md transition-all duration-300">
+  <header id="main-header" class="bg-slate-950/95 border-b border-amber-500/20 relative z-30 backdrop-blur-md transition-all duration-300">
     <div class="w-full px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-emerald-600/20 border border-amber-400/40 flex items-center justify-center shadow-lg shrink-0">
@@ -273,7 +274,7 @@
           <select id="lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
             <option value="auto" class="bg-slate-900">🌐 Auto</option>
             <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
-            <option value="en" class="bg-slate-900">🇺🇸 English</option>
+            <option value="en" selected class="bg-slate-900">🇺🇸 English</option>
             <option value="bilingual" class="bg-slate-900">⚡ AR + EN</option>
             <option value="fr" class="bg-slate-900">🇫🇷 Français</option>
             <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
@@ -342,7 +343,7 @@
           <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-400"></i>
           <span id="lbl-tab-codes">أكواد الهدايا</span>
         </button>
-        <button id="tab-blueprint" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
+        <button id="tab-blueprint" data-admin-only="1" class="admin-only px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="terminal" class="w-3.5 h-3.5 text-purple-400"></i>
           <span id="lbl-tab-blue">بوت 24/7</span>
         </button>
@@ -402,7 +403,7 @@
   </header>
 
   <div class="flex-1 flex relative overflow-hidden">
-    <div class="flex-1 overflow-y-auto custom-scroll p-4 lg:p-6">
+    <div class="flex-1 overflow-y-auto custom-scroll p-4 lg:p-6 pb-24">
       <div class="max-w-7xl mx-auto flex flex-col gap-5">
         <!-- Persistent Auto-Save + Time-Travel Restore Bar -->
         <div id="global-history-bar" class="glass-card rounded-2xl px-4 py-2.5 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -586,7 +587,7 @@
                 <p class="text-[11px] text-slate-400">الأكواد النشطة وطريقة التفعيل.</p>
               </button>
 
-              <button type="button" data-hub-go="blueprint" class="hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-purple-500/30 hover:border-purple-400 flex flex-col gap-2 col-span-2 sm:col-span-1">
+              <button type="button" data-hub-go="blueprint" data-admin-only="1" class="admin-only hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-purple-500/30 hover:border-purple-400 flex flex-col gap-2 col-span-2 sm:col-span-1">
                 <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center"><i data-lucide="terminal" class="w-5 h-5"></i></div>
                 <h4 class="text-xs font-black text-white">بوت 24/7 (Python)</h4>
                 <p class="text-[11px] text-slate-400">أتمتة ديسكورد وواتساب.</p>
@@ -1206,7 +1207,7 @@
                 <input id="onb-recruit-name" type="text" placeholder="اسم العضو الجديد (اختياري)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white w-44" />
                 <select id="onb-lang" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-sky-300">
                   <option value="ar">العربية</option>
-                  <option value="en">English</option>
+                  <option value="en" selected>English</option>
                   <option value="bi">AR + EN</option>
                 </select>
               </div>
@@ -1350,7 +1351,7 @@
               </select>
               <input id="ros-power" type="number" step="0.1" min="0" placeholder="القوة (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
               <input id="ros-level" type="number" min="1" max="35" value="27" placeholder="المستوى" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-              <input id="ros-train" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="موعد القطار" / dir="ltr">
+              <input id="ros-train" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="موعد القطار" / dir="ltr">
               <button type="submit" class="py-1.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">+ إضافة عضو</button>
             </form>
 
@@ -1454,7 +1455,7 @@
               </div>
               <div class="md:col-span-2 flex flex-col gap-1">
                 <label class="text-[11px] font-bold text-slate-300">تاريخ القطار</label>
-                <input id="tr-date-input" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-200 font-bold" required / dir="ltr">
+                <input id="tr-date-input" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-200 font-bold" required / dir="ltr">
               </div>
               <div class="md:col-span-3 flex flex-col gap-1">
                 <label class="text-[11px] font-bold text-sky-300">وقت انطلاق القطار</label>
@@ -1462,7 +1463,7 @@
               </div>
               <div class="md:col-span-2 flex flex-col gap-1">
                 <label class="text-[11px] font-bold text-emerald-300">الجولة القادمة (+7 أيام)</label>
-                <input id="tr-next-input" type="date" class="bg-slate-900 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-xs text-emerald-300 font-bold" / dir="ltr">
+                <input id="tr-next-input" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-xs text-emerald-300 font-bold" / dir="ltr">
               </div>
               <div class="md:col-span-2 flex items-end">
                 <button type="submit" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">حفظ القطار ✓</button>
@@ -1545,11 +1546,11 @@
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">موعد القطار (Train Date)</label>
-                <input id="edit-m-train" type="date" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" / dir="ltr">
+                <input id="edit-m-train" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" / dir="ltr">
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">الجولة القادمة (Next Round)</label>
-                <input id="edit-m-next" type="date" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-emerald-200" / dir="ltr">
+                <input id="edit-m-next" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-emerald-200" / dir="ltr">
               </div>
               <div class="col-span-2 flex flex-col gap-1">
                 <label class="text-slate-400 text-[11px]">ركاب VIP في القطار (افصل بفاصلة، حتى 5 أسماء)</label>
@@ -1638,7 +1639,7 @@
 
             <form id="prof-add-log-form" data-admin-only="1" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs">
               <input type="hidden" id="prof-m-id" />
-              <input id="prof-log-date" type="date" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" required / dir="ltr">
+              <input id="prof-log-date" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" required / dir="ltr">
               <select id="prof-log-type" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-sky-300 font-bold">
                 <option value="ملاحظة">ملاحظة إدارية</option>
                 <option value="VIP">أخذ مقعد VIP</option>
@@ -1821,7 +1822,7 @@ function doGet(e) {
         </section>
 
         <!-- TAB 7: 24/7 Python Crawler -->
-        <section id="view-blueprint" class="hidden">
+        <section id="view-blueprint" data-admin-only="1" class="admin-only hidden">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
@@ -2423,6 +2424,9 @@ if __name__ == "__main__":
       { id: 'facebook', name: 'Facebook (@WarlineOfficial)', tier: 'official', icon: 'facebook', color: 'text-blue-400', bg: 'bg-blue-500/15 border-blue-500/30', enabled: true },
       { id: 'web', name: 'Google Play / App Store', tier: 'official', icon: 'globe', color: 'text-emerald-400', bg: 'bg-emerald-500/15 border-emerald-500/30', enabled: true },
       { id: 'creators', name: 'YouTube Creators', tier: 'unofficial', icon: 'video', color: 'text-amber-400', bg: 'bg-amber-500/15 border-amber-500/30', enabled: true },
+      { id: 'x', name: 'X / Twitter (@WarlineOfficial)', tier: 'official', icon: 'at-sign', color: 'text-sky-400', bg: 'bg-sky-500/15 border-sky-500/30', enabled: true },
+      { id: 'official_site', name: 'Warline Official Portal & Patch Notes', tier: 'official', icon: 'shield-check', color: 'text-amber-300', bg: 'bg-amber-500/15 border-amber-500/30', enabled: true },
+      { id: 'tiktok', name: 'TikTok (@WarlineSniperSquad)', tier: 'official', icon: 'film', color: 'text-pink-400', bg: 'bg-pink-500/15 border-pink-500/30', enabled: true },
       { id: 'community', name: 'AppMagic / SocialPeta', tier: 'unofficial', icon: 'radar', color: 'text-purple-400', bg: 'bg-purple-500/15 border-purple-500/30', enabled: true }
     ];
 
@@ -2469,6 +2473,33 @@ if __name__ == "__main__":
 
     const QUEUED_SIMULATED_ITEMS = [
       {
+        id: 'sim-official-codes-1', source: 'official_site', tier: 'official', credibility: 98, matchedSources: ['Warline Official Portal', 'Discord Official', 'Reddit Official'],
+        category: 'code', isSimulated: false, timestamp: 'Official Broadcast', codes: ['WARLINEOBT'], expiry: '2040-12-31',
+        sourceUrl: 'https://discord.gg/vzbAHgDfCD',
+        translations: {
+          ar: { title: 'تحديث الأكواد الرسمية وقناة Combat Outpost', summary: 'الكود الرسمي WARLINEOBT نشط حالياً. تحقق يومياً من تبويب Events ← Community ← Combat Outpost داخل اللعبة لأكواد المكافآت الفورية.' },
+          en: { title: 'Official Gift Code & Combat Outpost Broadcast', summary: 'Official code WARLINEOBT is active. Check Events → Community → Combat Outpost daily in-game for instant reward drops & milestone codes.' }
+        }
+      },
+      {
+        id: 'sim-official-patch-2', source: 'x', tier: 'official', credibility: 97, matchedSources: ['X (@WarlineOfficial)', 'Google Play', 'App Store'],
+        category: 'update', isSimulated: false, timestamp: 'Live Patch Intel', codes: [], expiry: null,
+        sourceUrl: 'https://www.reddit.com/r/WarlineOfficial/new/',
+        translations: {
+          ar: { title: 'تنبيه الموازنة وتحديث الأسلحة الحصرية (V1.5.02)', summary: 'تحديث رسمي: تحسينات أداء Motor Pool، توازن مهام War Elite، وتوافر أسلحة Signature Armaments لقادة النخبة.' },
+          en: { title: 'Official Balance & Signature Armaments Update (V1.5.02)', summary: 'Official update: Motor Pool tuning, War Elite threshold reductions, and Signature Armaments boosts for top-5 officers.' }
+        }
+      },
+      {
+        id: 'sim-official-rag-3', source: 'discord', tier: 'official', credibility: 99, matchedSources: ['Discord Official', 'Facebook Official', 'YouTube Official'],
+        category: 'event', isSimulated: false, timestamp: 'Operation Ragnarok', codes: [], expiry: null,
+        sourceUrl: 'https://discord.gg/vzbAHgDfCD',
+        translations: {
+          ar: { title: 'تذكير رسمي: جولة Cryocore وتنسيق Thermospires', summary: 'تأكد من تفعيل Thermospires قبل موجة الصقيع، وتجهيز Flaming Ammo لفك تجميد الحلفاء خلال معارك التحالف.' },
+          en: { title: 'Official Alert: Cryocore & Thermospires Coordination', summary: 'Activate Thermospires before frost waves hit and keep Flaming Ammo stocked to rescue frozen allies in Cryocore battles.' }
+        }
+      },
+      {
         id: 'sim-1', source: 'discord', tier: 'official', credibility: 92, matchedSources: ['Discord Official', 'Google Play'],
         category: 'event', isSimulated: true, timestamp: 'Matched', codes: [], expiry: null,
         sourceUrl: 'https://discord.gg/vzbAHgDfCD',
@@ -2507,8 +2538,8 @@ if __name__ == "__main__":
       communityPosts: [...COMMUNITY_POSTS],
       ganttCatFilter: 'all',
       ganttCollapsed: { discount: false, conquest: false, special: false },
-      langMode: 'auto',
-      resolvedLang: detectDeviceLang(),
+      langMode: 'en',
+      resolvedLang: 'en',
       tierFilter: 'all',
       minCredibility: 75,
       categoryFilter: 'all',
@@ -2545,7 +2576,7 @@ if __name__ == "__main__":
     };
 
     try {
-      const savedMode = localStorage.getItem('vici_warline_lang_mode');
+      const savedMode = localStorage.getItem('vici_warline_lang_mode_v2');
       if (savedMode && LANG_LABELS[savedMode]) {
         state.langMode = savedMode;
         state.resolvedLang = savedMode === 'auto' ? detectDeviceLang() : savedMode;
@@ -2586,6 +2617,16 @@ if __name__ == "__main__":
       return state.resolvedLang === 'bilingual' ? 'ar' : (UI_STRINGS[state.resolvedLang] ? state.resolvedLang : 'en');
     }
 
+    function toEnVipReason(r) {
+      const m = {
+        'أعلى نقاط VS الأسبوعية': 'Top Weekly VS Points',
+        'نشاط وتبرعات التحالف': 'Alliance Activity & Donations',
+        'بطل حشد Operation Ragnarok': 'Operation Ragnarok Rally MVP',
+        'مكافأة الالتزام والحضور': 'Loyalty & Attendance Reward',
+        'تقدير من القيادة': 'Leadership Recognition'
+      };
+      return m[r] || r || 'Leadership Recognition';
+    }
     function openWhatsAppShare(text) {
       if (state.authRole !== 'admin') { showToast('المشاركة متاحة للإدارة فقط', 'warn'); return; }
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
@@ -2773,12 +2814,62 @@ if __name__ == "__main__":
       updateScheduleTimers();
     }
 
+    function translateToastMessage(msg) {
+      if (typeof getUiLang === 'function' && getUiLang() === 'ar') return msg;
+      const exactMap = {
+        'المشاركة متاحة للإدارة فقط': 'Sharing is restricted to Admins only',
+        'وضع الاطلاع فقط — التعديل متاح للآدمن فقط': 'View-only mode — Editing is restricted to Admins',
+        'تمت إضافة ومزامنة الفعالية للجميع ✓': 'Event added and synced for everyone ✓',
+        'تم التلخيص والتوجيه مع المصدر ✓': 'Summarized and routed with source ✓',
+        'تمت المزامنة الفورية لجميع الأعضاء ✓': 'Instant sync completed for all members ✓',
+        'تعذر الاتصال برابط Google Sheet': 'Could not reach sync server',
+        'تم تحديث البيانات من مزامنة القيادة ✓': 'Data updated from Command Sync ✓',
+        'العضو لم يسجل رقم الواتساب بعد': 'Member has not registered a WhatsApp number yet',
+        'تم تحديث بيانات العضو والقطار ✓': 'Member & Train details updated ✓',
+        'تم تصدير كشف Excel/CSV المتطابق مع Drive ✓': 'Excel/CSV roster exported ✓',
+        'تمت إضافة العضو وحفظه ✓': 'Member added and saved ✓',
+        'تم تصدير النسخة الاحتياطية JSON ✓': 'JSON backup exported ✓',
+        'تم استيراد النسخة الاحتياطية بنجاح ✓': 'Backup imported successfully ✓',
+        'ملف JSON غير صالح': 'Invalid JSON file',
+        'تنبيهات المتصفح الداخلية مفعلة ✓': 'In-page browser alerts enabled ✓',
+        'تم تفعيل التنبيهات الصوتية داخل الصفحة ✓': 'In-page sound alerts enabled ✓',
+        'تم تفعيل التنبيهات الداخلية ✓': 'Internal alerts enabled ✓',
+        'لم يتم العثور على العضو — اختره من قائمة البحث': 'Member not found — select from search list',
+        'تم حفظ السجل في ملف العضو ✓': 'Log saved to member profile ✓',
+        'تم توزيع فرق الحرب بنجاح ✓': 'War squads assigned successfully ✓',
+        'تم حفظ رصد الخصم ✓': 'Enemy scout log saved ✓',
+        'رقم الواتساب غير صالح': 'Invalid WhatsApp number',
+        'تم تسجيل الدخول بصلاحية الآدمن ✓': 'Logged in as Admin ✓',
+        'تم حفظ نقطة استعادة جديدة ✓': 'New restore snapshot saved ✓',
+        'يرجى لصق رابط Apps Script أعلاه أولاً!': 'Please paste the Apps Script URL first!',
+        'تم تنزيل index.html مربوط بالرابط وجاهز لرفعه على GitHub ✓': 'Linked index.html downloaded and ready for GitHub ✓',
+        'تم إرسال رسالتك إلى صندوق الإدارة بنجاح ✓': 'Your message has been sent to Admin Inbox ✓',
+        'تم تفعيل المؤثرات الصوتية 🔊': 'Tactical sound effects enabled 🔊',
+        'تم كتم المؤثرات الصوتية 🔇': 'Tactical sound effects muted 🔇',
+        'تم تسجيل الخروج من التطبيق بنجاح ✓': 'Logged out of the app successfully ✓',
+        'تم حفظ التعديلات ✓': 'Changes saved ✓'
+      };
+      if (exactMap[msg]) return exactMap[msg];
+      let m = msg;
+      if (m.startsWith('تم تسجيل القطار في ملف ')) return m.replace('تم تسجيل القطار في ملف ', 'Train logged for ').replace(' وتدويره إلى ', ' and rotated to ');
+      if (m.startsWith('تم حفظ قطار ')) return m.replace('تم حفظ قطار ', 'Train saved for ');
+      if (m.startsWith('أهلاً ') && m.includes('وضع الاطلاع فقط')) return m.replace('أهلاً ', 'Welcome ').replace(' — وضع الاطلاع فقط ✓', ' — View-Only Mode ✓');
+      if (m.startsWith('تم حفظ رقم الواتساب والدخول — أهلاً ')) return m.replace('تم حفظ رقم الواتساب والدخول — أهلاً ', 'WhatsApp saved — Welcome ');
+      if (m.startsWith('🚂 قطار اليوم')) return m.replace('🚂 قطار اليوم', "🚂 Today's Train");
+      if (m.startsWith('بدأ مؤقت الحشد')) return m.replace('بدأ مؤقت الحشد', 'Rally timer started').replace('ثوانٍ', 'sec').replace('دقيقة', 'min');
+      if (m.startsWith('تم تدوير ')) return m.replace('تم تدوير ', 'Auto-rotated ').replace(' قطار منتهي تلقائياً (+7 أيام)', ' overdue train(s) (+7 days)');
+      if (m.startsWith('تم تسجيل إنذار للعضو ')) return m.replace('تم تسجيل إنذار للعضو ', 'Strike recorded for ');
+      if (m.startsWith('تم تصفير إنذارات ')) return m.replace('تم تصفير إنذارات ', 'Strikes cleared for ');
+      if (m.startsWith('تمت الاستعادة والمزامنة إلى: ')) return m.replace('تمت الاستعادة والمزامنة إلى: ', 'Restored and synced to: ');
+      return msg;
+    }
+
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const colors = type === 'success' ? 'bg-emerald-600 text-white border-emerald-400/40' : 'bg-amber-600 text-white border-amber-400/40';
       toast.className = `pointer-events-auto px-3.5 py-2 rounded-xl text-xs font-bold shadow-xl border ${colors} transition-all duration-300`;
-      toast.textContent = message;
+      toast.textContent = translateToastMessage(message);
       container.appendChild(toast);
       setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2400);
     }
@@ -3139,90 +3230,74 @@ if __name__ == "__main__":
 
     function renderGanttTimeline() {
       const container = document.getElementById('gantt-timeline-container');
+      if (!container) return;
       const lang = getUiLang() === 'ar' ? 'ar' : 'en';
       const days = getWeekDaysMeta();
 
-      const categories = [
-        { key: 'discount', ar: 'فعالية الخصومات', en: 'Discount & Pass Events', barClass: 'bg-emerald-500/25 border-emerald-500/50 text-emerald-200' },
-        { key: 'conquest', ar: 'فعاليات الغزو', en: 'Conquest Events', barClass: 'bg-sky-500/25 border-sky-500/50 text-sky-200' },
-        { key: 'special', ar: 'فعالية خاصة', en: 'Special Events', barClass: 'bg-amber-500/25 border-amber-500/50 text-amber-200' }
-      ];
-
-      const barStyles = {
-        purple: 'bg-gradient-to-r from-purple-900/90 to-indigo-950/90 border-purple-400/50 text-purple-100',
-        gold: 'bg-gradient-to-r from-amber-800/80 to-stone-900/90 border-amber-400/60 text-amber-100',
-        blue: 'bg-gradient-to-r from-sky-900/90 to-slate-900/90 border-sky-400/50 text-sky-100',
-        emerald: 'bg-gradient-to-r from-emerald-900/90 to-slate-900/90 border-emerald-400/50 text-emerald-100'
+      const categories = {
+        discount: { ar: 'فعالية الخصومات', en: 'Discount & Pass', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
+        conquest: { ar: 'فعاليات الغزو', en: 'Conquest', badge: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
+        special: { ar: 'فعالية خاصة', en: 'Special Event', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40' }
       };
 
-      // Header Row (7 Columns)
-      let html = `
-        <div class="grid grid-cols-7 gap-1 pb-2 border-b border-slate-700/70">
-          ${days.map(d => `
-            <div class="text-center py-1.5 rounded-lg ${d.isToday ? 'bg-amber-500/25 border border-amber-400 text-amber-200 font-black' : 'bg-slate-900/80 text-slate-300 font-bold'}">
-              <div class="text-[11px]">${d.name}</div>
-              <div class="text-[10px] opacity-85">${d.dateStr}</div>
-            </div>
-          `).join('')}
+      const rowsHtml = days.map((d, dayIdx) => {
+        const dayEvents = state.ganttEvents.filter(ev => {
+          if (state.ganttCatFilter !== 'all' && ev.cat !== state.ganttCatFilter) return false;
+          return dayIdx >= ev.start && dayIdx <= ev.end;
+        });
+
+        const eventsCell = dayEvents.length
+          ? `<div class="flex flex-col gap-2">` + dayEvents.map(ev => {
+              const catInfo = categories[ev.cat] || categories.conquest;
+              const title = ev[lang] || ev.en || ev.ar;
+              const timeBadge = ev.time ? `<span class="px-2 py-0.5 rounded bg-slate-900 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-bold">⏰ ${ev.time}</span>` : '';
+              const descHtml = ev.desc ? `<p class="text-[11px] text-slate-300 mt-1">${ev.desc}</p>` : '';
+              return `
+                <div class="rounded-xl p-2.5 bg-slate-900/90 border border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-md border text-[10px] font-black ${catInfo.badge}">${catInfo[lang]}</span>
+                      <span class="text-xs font-extrabold text-white">${title}</span>
+                      ${timeBadge}
+                    </div>
+                    ${descHtml}
+                  </div>
+                  <button data-share-gev="${ev.id}" class="share-gev-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/40 text-[#25D366] text-[10px] font-extrabold transition">${lang === 'ar' ? 'واتساب ↗' : 'WhatsApp ↗'}</button>
+                </div>
+              `;
+            }).join('') + `</div>`
+          : `<span class="text-xs text-slate-500 italic">${lang === 'ar' ? 'لا توجد فعاليات مجدولة لهذا اليوم' : 'No events scheduled for this day'}</span>`;
+
+        return `
+          <tr class="${d.isToday ? 'bg-amber-500/10' : 'hover:bg-slate-900/40'} border-b border-slate-800/80 transition">
+            <td class="p-3 align-top w-36 sm:w-44">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-black ${d.isToday ? 'text-amber-300' : 'text-white'}">${d.name}</span>
+                  ${d.isToday ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 text-[9px] font-black">${lang === 'ar' ? 'اليوم' : 'TODAY'}</span>` : ''}
+                </div>
+                <span class="text-[11px] font-mono text-slate-400" dir="ltr">${d.dateStr}</span>
+                <span class="text-[10px] font-bold text-slate-500">${dayEvents.length} ${lang === 'ar' ? 'فعالية' : (dayEvents.length === 1 ? 'Event' : 'Events')}</span>
+              </div>
+            </td>
+            <td class="p-3 align-top">${eventsCell}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-2xl border border-slate-700/80 bg-slate-950/70 shadow-xl">
+          <table class="w-full text-start border-collapse min-w-[540px]">
+            <thead>
+              <tr class="bg-slate-900/95 border-b border-slate-700 text-[11px] font-black uppercase tracking-wider text-amber-300">
+                <th class="p-3 text-start w-36 sm:w-44">${lang === 'ar' ? 'اليوم والتاريخ' : 'Day & Date'}</th>
+                <th class="p-3 text-start">${lang === 'ar' ? 'فعاليات اليوم بالتفصيل' : 'Scheduled Events by Day'}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
         </div>
       `;
-
-      categories.forEach(cat => {
-        if (state.ganttCatFilter !== 'all' && state.ganttCatFilter !== cat.key) return;
-        const catEvents = state.ganttEvents.filter(e => e.cat === cat.key);
-        const collapsed = !!state.ganttCollapsed[cat.key];
-
-        html += `
-          <button data-toggle-cat="${cat.key}" class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg border ${cat.barClass} text-xs font-extrabold transition">
-            <span>${cat[lang]} (${catEvents.length})</span>
-            <span>${collapsed ? '▸' : '▾'}</span>
-          </button>
-        `;
-
-        if (!collapsed) {
-          html += `<div class="flex flex-col gap-1.5 py-1">`;
-          catEvents.forEach(ev => {
-            const colStart = Math.max(1, ev.start + 1);
-            const colSpan = Math.max(1, Math.min(7 - ev.start, ev.end - ev.start + 1));
-            const title = ev[lang] || ev.ar || ev.en;
-            const bStyle = barStyles[ev.style] || barStyles.blue;
-            const rangeText = `${days[ev.start]?.dateStr || ''} – ${days[ev.end]?.dateStr || ''}`;
-
-            const timeBadge = ev.time ? `<span class="px-1.5 py-0.5 rounded bg-black/35 text-amber-200 text-[9px] font-bold">⏰ ${ev.time}</span>` : '';
-            const descLine = ev.desc ? `<div class="text-[10px] text-slate-200/85 truncate mt-0.5">${ev.desc}</div>` : '';
-            html += `
-              <div class="grid grid-cols-7 gap-1 items-center">
-                <div style="grid-column: ${colStart} / span ${colSpan};" class="rounded-xl px-3 py-2 border ${bStyle} flex items-center justify-between gap-2 shadow-md">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-6 h-6 rounded-lg bg-black/30 flex items-center justify-center shrink-0"><i data-lucide="${ev.icon || 'calendar'}" class="w-3.5 h-3.5"></i></span>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-xs font-extrabold truncate">${title}</span>
-                        ${timeBadge}
-                      </div>
-                      <div class="text-[10px] opacity-75">${rangeText}</div>
-                      ${descLine}
-                    </div>
-                  </div>
-                  <button data-share-gev="${ev.id}" class="share-gev-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/40 text-[#25D366] text-[10px] font-extrabold transition">مشاركة واتساب ↗</button>
-                </div>
-              </div>
-            `;
-          });
-          html += `</div>`;
-        }
-      });
-
-      container.innerHTML = html;
-
-      container.querySelectorAll('[data-toggle-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const k = btn.dataset.toggleCat;
-          state.ganttCollapsed[k] = !state.ganttCollapsed[k];
-          renderGanttTimeline();
-          if (window.lucide) lucide.createIcons();
-        });
-      });
 
       container.querySelectorAll('.share-gev-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -3230,10 +3305,10 @@ if __name__ == "__main__":
           const ev = state.ganttEvents.find(x => x.id === btn.dataset.shareGev);
           if (!ev) return;
           const rangeText = `${days[ev.start]?.dateStr || ''} – ${days[ev.end]?.dateStr || ''}`;
-          const evTitle = ev[lang] || ev.ar || ev.en;
-          const evTime = ev.time ? `\n⏰ *الوقت / Time:* ${ev.time}` : '';
-          const evDesc = ev.desc ? `\n📝 *التفاصيل / Details:* ${ev.desc}` : '';
-          openWhatsAppShare(`🔥🛡️ *VICI ALLIANCE (${state.serverId}) — إعلان فعالية* 🛡️🔥\n\n📌 *الفعالية:* ${evTitle}\n📅 *التاريخ:* ${rangeText}${evTime}${evDesc}\n\n⚔️ *Warline: Sniper Squad — كونوا على أتم الاستعداد!*`);
+          const evTitle = ev[lang] || ev.en || ev.ar;
+          const evTime = ev.time ? `\n⏰ *Time:* ${ev.time}` : '';
+          const evDesc = ev.desc ? `\n📝 *Details:* ${ev.desc}` : '';
+          openWhatsAppShare(`🔥🛡️ *VICI ALLIANCE (${state.serverId}) — Event Alert* 🛡️🔥\n\n📌 *Event:* ${evTitle}\n📅 *Date:* ${rangeText}${evTime}${evDesc}\n\n⚔️ *Warline: Sniper Squad — Stay Battle Ready!*`);
         });
       });
     }
@@ -3577,6 +3652,49 @@ ${d.summary}
       'قطار التحالف VIP': { en: 'Alliance Train VIP' },
       'موعد القطار': { en: 'Train Date' },
       'فحص ومطابقة الآن': { en: 'Scan & Match Now' },
+      '🚂 قطار اليوم: Fake': { en: "🚂 Today's Train: Fake" },
+      'تلخيص منشورات Discord وFacebook وInstagram وReddit مع إرفاق رابط المصدر أسفل كل منشور وتوجيهه لقسمه المعني.': { en: 'Summaries from Discord, Facebook, Instagram & Reddit with source links routed to each section.' },
+      'للقراءة الآلية الكاملة لقنوات Discord الخاصة: أضف Bot Token في تبويب بوت 24/7': { en: 'For full automated private Discord channel reading: add Bot Token in the 24/7 Bot tab.' },
+      'مطابق لتقويم اللعبة (فعالية الخصومات • فعاليات الغزو • فعالية خاصة) مع مزامنة مستمرة وأزرار مشاركة واتساب.': { en: 'Synced with the in-game calendar (Discounts • Conquest • Special Events) with WhatsApp sharing.' },
+      'من الإثنين (07/12)': { en: 'From Mon (12/07)' },
+      'من الثلاثاء (08/12)': { en: 'From Tue (12/08)' },
+      'من الأربعاء (09/12)': { en: 'From Wed (12/09)' },
+      'من الخميس (10/12)': { en: 'From Thu (12/10)' },
+      'من الجمعة (11/12)': { en: 'From Fri (12/11)' },
+      'من السبت (12/12)': { en: 'From Sat (12/12)' },
+      'من الأحد (13/12)': { en: 'From Sun (12/13)' },
+      'إلى الأربعاء (09/12)': { en: 'To Wed (12/09)' },
+      'إلى الخميس (10/12)': { en: 'To Thu (12/10)' },
+      'إلى الجمعة (11/12)': { en: 'To Fri (12/11)' },
+      'إلى السبت (12/12)': { en: 'To Sat (12/12)' },
+      'إلى الأحد (13/12)': { en: 'To Sun (12/13)' },
+      'أدخل مخزونك الحالي لتقدير نقاطك وتحديد اليوم الأمثل لصرف كل مورد دون هدر.': { en: 'Enter your current inventory to estimate VS points and pick the optimal spend day.' },
+      'تدوين نقاط التحالف المنافس وساعات ذروته (UTC) لتنسيق توقيت الحسم قبل 00:00 UTC.': { en: 'Log enemy alliance scores and peak UTC hours to coordinate the final push before 00:00 UTC.' },
+      'اضغط على أي موسم لفتح ملفه الكامل: الأحداث، الباتشات، الأسلحة، القادة، واستراتيجية تحالف Vici.': { en: 'Click any season to open its full dossier: events, patches, weapons, leaders, and Vici strategy.' },
+      'التأسيس، Unity Cache، Admin Guide، وبداية Tactical Rivalry.': { en: 'Foundation, Unity Cache, Admin Guide, and early Tactical Rivalry.' },
+      'Eye of the Storm، Frostfall 20v20، Ravenfall، وSpectral Front.': { en: 'Eye of the Storm, Frostfall 20v20, Ravenfall, and Spectral Front.' },
+      'Operation Ragnarok (Cryocore)، Thermospires، وArctic Reels.': { en: 'Operation Ragnarok (Cryocore), Thermospires, and Arctic Reels.' },
+      'مراقبة تسريبات وإعلانات ما بعد 25 ديسمبر وتجهيز موارد Vici.': { en: 'Tracking post-Dec 25 leaks & announcements and preparing Vici resources.' },
+      'دليل احترافي شامل يشرح آليات كل موسم، ماذا تحفظ ومتى تصرف، وتكتيكات السيطرة في الخريطة.': { en: 'Comprehensive tactical guide covering season mechanics, save/spend timing, and map control.' },
+      '❄️ شرح الموسم 2 (Operation Ragnarok — الحالي)': { en: '❄️ Season 2 Guide (Operation Ragnarok — Current)' },
+      '⚡ شرح الموسم 1 (Eye of the Storm & Ravenfall)': { en: '⚡ Season 1 Guide (Eye of the Storm & Ravenfall)' },
+      '🛡️ شرح ما قبل المواسم (التأسيس والـ 104)': { en: '🛡️ Pre-Season Guide (Foundation & 104)' },
+      '🔭 خطة الاستعداد للموسم 3': { en: '🔭 Season 3 Prep Plan' },
+      'أدوات قيادة التحالف، مخطط التشكيلة (5 خانات)، قائمة النمو اليومية، ومولد إعلانات الواتساب.': { en: 'Alliance leadership tools, 5-slot squad planner, daily growth checklist, and announcement generator.' },
+      'نظام المضادات: حجر-ورقة-مقص بين الدبابات والطائرات والمشاة — ركّز طاقتك على أعلى 5 ضباط فقط.': { en: 'Counter system: Rock-Paper-Scissors (Tanks / Aircraft / Infantry) — focus strictly on your top 5 officers.' },
+      'رسالة جاهزة تشرح للعضو الجديد قواعد التبرع بالطاقة، أولوية الـ 5 ضباط، ونظام القطار.': { en: 'Ready-to-send welcome brief covering Energy donations, Top 5 officers priority, and the Train system.' },
+      'ثنائيات الضباط الموثقة والأسلحة المميزة (Signature Armaments) حسب نوع المهمة.': { en: 'Verified officer duos and Signature Armaments by mission type.' },
+      'إدارة الأعضاء والرتب ومواعيد القطار وVIP (1–5) بمزامنة لحظية لجميع الأعضاء.': { en: 'Manage alliance members, ranks, Train schedule & VIP with live sync for everyone.' },
+      'توزيع الأعضاء المشاركين إلى 3 فرق قتالية (اختراق 120M+ • دفاع وحشود • دعم وThermospires) مع المشاركة المباشرة.': { en: 'Assign active members into 3 combat squads (Spearhead 120M+ • Defense • Support & Thermospires).' },
+      'حدّد قائد القطار، وقت الانطلاق، العضو المختار للـ VIP وسبب اختياره ليصل الإشعار متكاملاً للجميع.': { en: 'Set Train Conductor, launch time, selected VIP member & reason so everyone gets full details.' },
+      'جدول مواعيد القطار القادمة والجولة التالية (اضغط "تم الأخذ" للتدوير التلقائي +7 أيام)': { en: 'Upcoming Train schedule & next round (click Completed for auto +7d rotation).' },
+      '0 رسالة': { en: '0 messages' },
+      'الربط المباشر مع Google Sheet على Drive (تحديث تلقائي فوري)': { en: 'Live Google Sheet Sync (Instant Automatic Updates)' },
+      'رابط Google Apps Script Web App URL:': { en: 'Google Apps Script Web App URL:' },
+      'حفظ وتفعيل ✓': { en: 'Save & Activate ✓' },
+      'كود Google Apps Script (Code.gs) — يدعم القراءة والكتابة للجميع:': { en: 'Google Apps Script Code (Code.gs) — Full Read/Write Sync:' },
+      'الأكواد الموثقة والمستخرجة تلقائياً، مع زر نسخ ومشاركة فورية على واتساب. (الأكواد الإضافية داخل اللعبة: Events ← Community ← Combat Outpost)': { en: 'Verified & auto-extracted gift codes with 1-tap copy & share. (In-game: Events → Community → Combat Outpost)' },
+      'يبحث دون توقف في المصادر الرسمية وغير الرسمية لـ Warline: Sniper Squad، يطابق النتائج ويحسب المصداقية، وينشر تلقائياً لمجموعة Vici.': { en: 'Continuously scans official & community Warline sources, verifies credibility, and posts updates.' },
       'تفعيل الإشعارات': { en: 'Enable Alerts' },
       'مركز إدارة أعضاء تحالف Vici وجدول القطار': { en: 'Vici Alliance Members Management Hub' },
       'مزامنة فورية للجميع': { en: 'Sync Google Sheet Now' },
@@ -4057,7 +4175,7 @@ ${d.summary}
     document.getElementById('lang-select').addEventListener('change', (e) => {
       state.langMode = e.target.value;
       state.resolvedLang = state.langMode === 'auto' ? detectDeviceLang() : state.langMode;
-      try { localStorage.setItem('vici_warline_lang_mode', state.langMode); } catch (err) {}
+      try { localStorage.setItem('vici_warline_lang_mode_v2', state.langMode); } catch (err) {}
       setAnnouncementTemplate('ragnarok');
       renderAll();
     });
@@ -4148,7 +4266,7 @@ ${d.summary}
       const lines = state.ganttEvents
         .filter(e => state.ganttCatFilter === 'all' || e.cat === state.ganttCatFilter)
         .map(e => `• *${e[lang] || e.ar}* (${days[e.start]?.dateStr} – ${days[e.end]?.dateStr})`);
-      openWhatsAppShare(`🛡️ *VICI ALLIANCE (${state.serverId}) | تقويم الفعاليات الأسبوعي*\n\n${lines.join('\n')}`);
+      openWhatsAppShare(getUiLang() === 'ar' ? `🛡️ *VICI ALLIANCE (${state.serverId}) | تقويم الفعاليات الأسبوعي*\n\n${lines.join('\n')}` : `🛡️ *VICI ALLIANCE (${state.serverId}) | Weekly Event Calendar*\n\n${lines.join('\n')}`);
     });
 
     document.getElementById('btn-share-vs-today').addEventListener('click', () => {
@@ -4276,6 +4394,7 @@ ${d.summary}
           localStorage.setItem('vici_saved_login', JSON.stringify(savedLogin));
         }
       } catch (e) {}
+      if (tabName === 'blueprint' && state.authRole !== 'admin') { showToast('Admin access only', 'warn'); tabName = 'hub'; }
       const prevTab = state.activeTab;
       state.activeTab = tabName;
       if (!opts.fromPopState && tabName !== prevTab) {
@@ -4326,7 +4445,8 @@ ${d.summary}
       if (dockNav) dockNav.classList.toggle('hidden', !isHub);
       if (typeof playTacticalSound === 'function') playTacticalSound('click');
 
-      const secTitles = {
+      const isArSec = typeof getUiLang === 'function' && getUiLang() === 'ar';
+      const secTitles = isArSec ? {
         members: '👥 إدارة الأعضاء وفرق الحرب',
         train: '🚂 قطار التحالف ومقاعد VIP',
         schedule: '📅 تقويم الفعاليات وVS',
@@ -4337,6 +4457,17 @@ ${d.summary}
         guides: '📖 شروحات المواسم',
         codes: '🎁 أكواد الهدايا',
         blueprint: '🤖 بوت 24/7 (Python)'
+      } : {
+        members: '👥 Members & War Squads',
+        train: '🚂 Alliance Train & VIP',
+        schedule: '📅 Event Calendar & VS',
+        meta: '🛡️ Vici Growth & Meta',
+        simulator: '📡 Live Radar & Search',
+        community: '💬 Communities & Discord',
+        season: '🗂️ Sorted Seasons',
+        guides: '📖 Season Guides',
+        codes: '🎁 Gift Codes',
+        blueprint: '🤖 24/7 Bot (Python)'
       };
       const pill = document.getElementById('active-section-pill');
       if (pill) {
@@ -4371,7 +4502,7 @@ ${d.summary}
     });
     document.getElementById('btn-share-comm-wa').addEventListener('click', () => {
       const lang = getUiLang() === 'ar' ? 'ar' : 'en';
-      openWhatsAppShare(`🛡️ *VICI ALLIANCE | ملخص مجتمعات Warline: Sniper Squad*\n\n` + state.communityPosts.slice(0, 4).map(p => `• *${p[lang].title}* (${p.sourceLabel})\n${p.url}`).join('\n\n'));
+      openWhatsAppShare(getUiLang() === 'ar' ? `🛡️ *VICI ALLIANCE | ملخص مجتمعات Warline: Sniper Squad*\n\n` + state.communityPosts.slice(0, 4).map(p => `• *${p[lang].title}* (${p.sourceLabel})\n${p.url}`).join('\n\n') : `🛡️ *VICI ALLIANCE | Warline Community Intel*\n\n` + state.communityPosts.slice(0, 4).map(p => `• *${p[lang].title}* (${p.sourceLabel})\n${p.url}`).join('\n\n'));
     });
     document.getElementById('comm-import-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -4512,12 +4643,9 @@ ${d.summary}
 
     document.getElementById('btn-share-vscalc-wa')?.addEventListener('click', () => {
       const { pts, total } = renderVsCalculator();
-      const lines = pts.map(p => `• *${p.day}*: ${p.val.toLocaleString('en-US')} نقطة (${p.tip})`).join('\n');
-      openWhatsAppShare(`⚔️ *VICI ALLIANCE | خطة نقاط VS الأسبوعية (${state.serverId})*
-
-${lines}
-
-*الإجمالي المتوقع:* ${total.toLocaleString('en-US')} نقطة`);
+      const isArVs = getUiLang() === 'ar';
+      const lines = pts.map(p => `• *${p.day}*: ${p.val.toLocaleString('en-US')} ${isArVs ? 'نقطة' : 'pts'} (${p.tip})`).join('\n');
+      openWhatsAppShare(isArVs ? `⚔️ *VICI ALLIANCE | خطة نقاط VS الأسبوعية (${state.serverId})*\n\n${lines}\n\n*الإجمالي المتوقع:* ${total.toLocaleString('en-US')} نقطة` : `⚔️ *VICI ALLIANCE | Weekly VS Points Plan (${state.serverId})*\n\n${lines}\n\n🏆 *Projected Total:* ${total.toLocaleString('en-US')} pts`);
     });
 
     // --- Feature: Vici R4/R5 Roster & Rally Readiness + JSON Backup ---
@@ -4547,7 +4675,7 @@ ${lines}
         localStorage.setItem('vici_history_snapshots', JSON.stringify(snaps));
         renderSnapshotsDropdown();
         const stEl = document.getElementById('autosave-status-text');
-        if (stEl) stEl.textContent = `حفظ تلقائي (${stamp}) ✓`;
+        if (stEl) stEl.textContent = (typeof getUiLang === 'function' && getUiLang() === 'ar') ? `حفظ تلقائي (${stamp}) ✓` : `Auto-Saved (${stamp}) ✓`;
       } catch (e) {}
     }
 
@@ -4555,9 +4683,10 @@ ${lines}
       const sel = document.getElementById('history-snapshot-select');
       if (!sel) return;
       const snaps = getSnapshots();
+      const isArSnap = typeof getUiLang === 'function' && getUiLang() === 'ar';
       sel.innerHTML = snaps.length
-        ? snaps.map(s => `<option value="${s.id}">${s.label}</option>`).join('')
-        : '<option value="">لا توجد لقطات سابقة بعد</option>';
+        ? snaps.map(s => `<option value="${s.id}">${isArSnap ? s.label : s.label.replace('نقطة البداية الافتراضية', 'Default Baseline Snapshot').replace('حفظ يدوي من القائد', 'Manual Leader Snapshot').replace('تحديث بيانات الأعضاء/القطار', 'Roster / Train Update')}</option>`).join('')
+        : `<option value="">${isArSnap ? 'لا توجد لقطات سابقة بعد' : 'No snapshots saved yet'}</option>`;
     }
 
     async function pushRosterToGoogleSheet(silent = true) {
@@ -4565,7 +4694,7 @@ ${lines}
       const url = getGsWebhookUrl();
       const pill = document.getElementById('hub-gsheet-pill');
       if (!url) {
-        if (pill) pill.textContent = '🟢 مزامنة حية فورية ✓';
+        if (pill) pill.textContent = getUiLang() === 'ar' ? '🟢 مزامنة حية فورية ✓' : '🟢 Live Instant Sync ✓';
         if (!silent) document.getElementById('gsheet-sync-modal')?.classList.remove('hidden');
         return;
       }
@@ -4573,7 +4702,7 @@ ${lines}
       state.lastRemoteSyncAt = syncedAt;
       const customEvents = state.ganttEvents.filter(x => x.id.startsWith('custom-g-'));
       try {
-        if (pill) pill.textContent = '🔄 جاري المزامنة للجميع...';
+        if (pill) pill.textContent = getUiLang() === 'ar' ? '🔄 جاري المزامنة للجميع...' : '🔄 Syncing for everyone...';
         await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
@@ -4586,10 +4715,10 @@ ${lines}
             syncedAt
           })
         });
-        if (pill) pill.textContent = '🟢 متزامن لحظياً للجميع ✓';
+        if (pill) pill.textContent = getUiLang() === 'ar' ? '🟢 متزامن لحظياً للجميع ✓' : '🟢 Live Synced for Everyone ✓';
         if (!silent) showToast('تمت المزامنة الفورية لجميع الأعضاء ✓');
       } catch (err) {
-        if (pill) pill.textContent = '⚠️ Google Sheet: تعذر الإرسال';
+        if (pill) pill.textContent = getUiLang() === 'ar' ? '⚠️ تعذر الإرسال' : '⚠️ Sync: Send Failed';
         if (!silent) showToast('تعذر الاتصال برابط Google Sheet', 'warn');
       }
     }
@@ -4637,7 +4766,7 @@ ${lines}
           renderRoster();
         }
         if (data.syncedAt) state.lastRemoteSyncAt = data.syncedAt;
-        if (pill) pill.textContent = '🟢 متزامن مع تحديثات القيادة ✓';
+        if (pill) pill.textContent = getUiLang() === 'ar' ? '🟢 متزامن مع تحديثات القيادة ✓' : '🟢 Synced with Command Updates ✓';
         if (changed) {
           renderAll();
           if (!silent) showToast('تم تحديث البيانات من مزامنة القيادة ✓');
@@ -4645,7 +4774,7 @@ ${lines}
       } catch (e) {}
     }
 
-    function saveRoster(reason = 'تحديث بيانات الأعضاء/القطار') {
+    function saveRoster(reason = (typeof getUiLang === 'function' && getUiLang() === 'ar' ? 'تحديث بيانات الأعضاء/القطار' : 'Roster / Train Update')) {
       if (state.authRole !== 'admin') { showToast('وضع الاطلاع فقط — التعديل متاح للآدمن فقط', 'warn'); return; }
       try { localStorage.setItem('vici_alliance_roster_v4', JSON.stringify(state.roster)); } catch (e) {}
       recordAutoSnapshot(reason);
@@ -4806,11 +4935,20 @@ ${lines}
 
       const todayConductor = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
 
+      const isArTr = typeof getUiLang === 'function' && getUiLang() === 'ar';
+      const vipReasonMap = {
+        'أعلى نقاط VS الأسبوعية': 'Top Weekly VS Points',
+        'نشاط وتبرعات التحالف': 'Alliance Activity & Donations',
+        'بطل حشد Operation Ragnarok': 'Operation Ragnarok Rally MVP',
+        'مكافأة الالتزام والحضور': 'Loyalty & Attendance Reward'
+      };
+      const fmtVipReason = (r) => !r ? '' : (isArTr ? r : (vipReasonMap[r] || r));
+
       // Update top strip & Today's Train Notification Banner
       const stripName = document.getElementById('strip-train-conductor');
-      if (stripName) stripName.textContent = todayConductor ? `${todayConductor.name} (${todayConductor.trainDate})` : 'غير محدد';
+      if (stripName) stripName.textContent = todayConductor ? `${todayConductor.name} (${todayConductor.trainDate})` : (isArTr ? 'غير محدد' : 'Unassigned');
       const hubTr = document.getElementById('hub-train-stat');
-      if (hubTr && todayConductor) hubTr.textContent = `🚂 قطار اليوم: ${todayConductor.name} (${todayConductor.trainDate})`;
+      if (hubTr && todayConductor) hubTr.textContent = isArTr ? `🚂 قطار اليوم: ${todayConductor.name} (${todayConductor.trainDate})` : `🚂 Today's Train: ${todayConductor.name} (${todayConductor.trainDate})`;
       const landTr = document.getElementById('land-today-train');
       if (landTr && todayConductor) landTr.textContent = todayConductor.name;
 
@@ -4818,11 +4956,15 @@ ${lines}
       const bTitle = document.getElementById('today-train-title');
       const bVips = document.getElementById('today-train-vips');
       if (todayConductor) {
-        const tTime = todayConductor.trainTime ? ` • ⏰ الانطلاق: ${todayConductor.trainTime}` : '';
-        const tVip = (todayConductor.vips && todayConductor.vips[0]) ? todayConductor.vips[0] : 'لم يُحدد بعد';
-        const tReason = todayConductor.vipReason ? ` (${todayConductor.vipReason})` : '';
-        if (bDate) bDate.textContent = `📅 ${todayConductor.trainDate}${tTime} • 🔁 الجولة القادمة: ${todayConductor.nextRound || addDaysIso(todayConductor.trainDate, 7)}`;
-        if (bTitle) bTitle.textContent = `🚂 قائد القطار: ${todayConductor.name} (${todayConductor.rank} • Lv ${todayConductor.level})`;
+        const tTime = todayConductor.trainTime ? (isArTr ? ` • ⏰ الانطلاق: ${todayConductor.trainTime}` : ` • ⏰ Launch: ${todayConductor.trainTime}`) : '';
+        const tVip = (todayConductor.vips && todayConductor.vips[0]) ? todayConductor.vips[0] : (isArTr ? 'لم يُحدد بعد' : 'Not assigned yet');
+        const tReason = todayConductor.vipReason ? ` (${fmtVipReason(todayConductor.vipReason)})` : '';
+        if (bDate) bDate.textContent = isArTr
+          ? `📅 ${todayConductor.trainDate}${tTime} • 🔁 الجولة القادمة: ${todayConductor.nextRound || addDaysIso(todayConductor.trainDate, 7)}`
+          : `📅 ${todayConductor.trainDate}${tTime} • 🔁 Next Round: ${todayConductor.nextRound || addDaysIso(todayConductor.trainDate, 7)}`;
+        if (bTitle) bTitle.textContent = isArTr
+          ? `🚂 قائد القطار: ${todayConductor.name} (${todayConductor.rank} • Lv ${todayConductor.level})`
+          : `🚂 Conductor: ${todayConductor.name} (${todayConductor.rank} • Lv ${todayConductor.level})`;
         if (bVips) bVips.textContent = `⭐ VIP: ${tVip}${tReason}`;
       }
 
@@ -4834,22 +4976,22 @@ ${lines}
       board.innerHTML = list.map(m => {
         const isToday = m.trainDate === todayIso;
         const nextR = m.nextRound || addDaysIso(m.trainDate, 7);
-        const vipsText = (m.vips && m.vips[0]) ? m.vips[0] : 'لم يُحدد VIP بعد';
-        const timeLine = m.trainTime ? `<div class="text-[11px] text-amber-200 font-bold">⏰ وقت الانطلاق: ${m.trainTime}</div>` : '';
-        const reasonLine = m.vipReason ? `<div class="text-[10px] text-purple-300 mt-0.5">📝 السبب: ${m.vipReason}</div>` : '';
+        const vipsText = (m.vips && m.vips[0]) ? m.vips[0] : (isArTr ? 'لم يُحدد VIP بعد' : 'No VIP assigned yet');
+        const timeLine = m.trainTime ? `<div class="text-[11px] text-amber-200 font-bold">⏰ ${isArTr ? 'وقت الانطلاق' : 'Launch Time'}: ${m.trainTime}</div>` : '';
+        const reasonLine = m.vipReason ? `<div class="text-[10px] text-purple-300 mt-0.5">📝 ${isArTr ? 'السبب' : 'Reason'}: ${fmtVipReason(m.vipReason)}</div>` : '';
         return `
           <div class="rounded-xl p-3.5 border ${isToday ? 'bg-amber-500/15 border-amber-400 shadow-lg' : 'bg-slate-950/85 border-slate-800'} flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black ${isToday ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300'}">${isToday ? '🚂 قطار اليوم: ' + m.trainDate : '📅 ' + m.trainDate}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-black ${isToday ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300'}">${isToday ? (isArTr ? '🚂 قطار اليوم: ' : "🚂 Today's Train: ") + m.trainDate : '📅 ' + m.trainDate}</span>
               <span class="text-[10px] font-bold text-slate-400">${m.rank} • Lv ${m.level}</span>
             </div>
             <button type="button" data-ros-prof="${m.id}" class="text-sm font-extrabold text-white hover:text-amber-300 hover:underline text-start">${m.name}</button>
             ${timeLine}
-            <div class="text-[11px] text-emerald-300 font-semibold">الجولة القادمة (+7 أيام): ${nextR}</div>
+            <div class="text-[11px] text-emerald-300 font-semibold">${isArTr ? 'الجولة القادمة (+7 أيام): ' : 'Next Round (+7d): '}${nextR}</div>
             <div class="text-[11px] text-sky-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2 py-1.5">⭐ VIP: ${vipsText}${reasonLine}</div>
             <div class="flex items-center gap-1.5 pt-1">
-              <button data-tr-done="${m.id}" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition">✓ تم الأخذ (+7 أيام)</button>
-              <button data-tr-fill="${m.id}" class="py-1.5 px-2.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-500/40 text-sky-300 text-[11px] font-bold transition">تعبئة VIP</button>
+              <button data-tr-done="${m.id}" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition">${isArTr ? '✓ تم الأخذ (+7 أيام)' : '✓ Completed (+7d)'}</button>
+              <button data-tr-fill="${m.id}" class="py-1.5 px-2.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-500/40 text-sky-300 text-[11px] font-bold transition">${isArTr ? 'تعبئة VIP' : 'Assign VIP'}</button>
             </div>
           </div>
         `;
@@ -4874,17 +5016,18 @@ ${lines}
       const bar = document.getElementById('rank-dist-bar');
       if (!bar) return;
       const total = state.roster.length || 1;
+      const isArRk = typeof getUiLang === 'function' && getUiLang() === 'ar';
       const ranks = [
-        { k: 'L5', label: 'L5 قائد', color: 'bg-amber-500' },
-        { k: 'L4', label: 'L4 ضابط', color: 'bg-purple-500' },
-        { k: 'L3', label: 'L3 نخبة', color: 'bg-sky-500' },
-        { k: 'L2', label: 'L2 عضو', color: 'bg-emerald-500' },
-        { k: 'L1', label: 'L1 احتياط', color: 'bg-rose-500' }
+        { k: 'L5', label: isArRk ? 'L5 قائد' : 'L5 Leader', color: 'bg-amber-500' },
+        { k: 'L4', label: isArRk ? 'L4 ضابط' : 'L4 Officer', color: 'bg-purple-500' },
+        { k: 'L3', label: isArRk ? 'L3 نخبة' : 'L3 Elite', color: 'bg-sky-500' },
+        { k: 'L2', label: isArRk ? 'L2 عضو' : 'L2 Member', color: 'bg-emerald-500' },
+        { k: 'L1', label: isArRk ? 'L1 احتياط' : 'L1 Reserve', color: 'bg-rose-500' }
       ];
       const counts = ranks.map(r => ({ ...r, c: state.roster.filter(m => m.rank === r.k).length }));
       bar.innerHTML = `
-        <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
-          <span>توزيع الرتب في التحالف</span>
+        <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold flex-wrap gap-2">
+          <span>${isArRk ? 'توزيع الرتب في التحالف' : 'Alliance Rank Distribution'}</span>
           <div class="flex flex-wrap gap-2">${counts.map(x => `<span>${x.label}: <strong class="text-white">${x.c}</strong> (${Math.round((x.c / total) * 100)}%)</span>`).join('')}</div>
         </div>
         <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden flex">
@@ -4952,16 +5095,17 @@ ${lines}
       if (rEl) rEl.textContent = readyCount;
       if (iEl) iEl.textContent = inactiveCount;
 
+      const isArRos = typeof getUiLang === 'function' && getUiLang() === 'ar';
       const statusMeta = {
-        ready: { label: 'جاهز للحشد', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-        shield: { label: 'درع مفعل', cls: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
-        offline: { label: 'خامل / غير متصل', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40' }
+        ready: { label: isArRos ? 'جاهز للحشد' : 'Rally Ready', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
+        shield: { label: isArRos ? 'درع مفعل' : 'Shield Active', cls: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
+        offline: { label: isArRos ? 'خامل / غير متصل' : 'Inactive / Offline', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40' }
       };
 
       wrap.innerHTML = filtered.map(m => {
         const sm = statusMeta[m.status] || statusMeta.ready;
         const onlineDot = m.lastSeen === 'متصل' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>' : '';
-        const trainLine = m.trainDate ? `<div class="text-[10px] text-amber-300 font-semibold mt-0.5">🚂 قطار: ${m.trainDate}${m.vips && m.vips.length ? ' • VIP: ' + m.vips.join(', ') : ''}</div>` : '';
+        const trainLine = m.trainDate ? `<div class="text-[10px] text-amber-300 font-semibold mt-0.5">${isArRos ? '🚂 قطار:' : '🚂 Train:'} ${m.trainDate}${m.vips && m.vips.length ? ' • VIP: ' + m.vips.join(', ') : ''}</div>` : '';
         return `
           <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
@@ -4970,7 +5114,7 @@ ${lines}
                   <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black">${m.rank}</span>
                   ${onlineDot}
                   <button type="button" data-ros-prof="${m.id}" class="text-xs font-extrabold text-white hover:text-amber-300 hover:underline truncate text-start">${m.name}</button>
-                  ${isUserOnlineInSim(m.name) ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[9px] font-black"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>متصل بالمحاكي</span>' : ''}
+                  ${isUserOnlineInSim(m.name) ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[9px] font-black"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>${isArRos ? 'متصل بالمحاكي' : 'Online'}</span>` : ''}
                   ${m.role ? `<span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold">${m.role}</span>` : ''}
                   ${(m.strikes || 0) > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 text-[9px] font-black">⚠️ ${m.strikes}/3</span>` : ''}
                 </div>
@@ -4978,15 +5122,15 @@ ${lines}
                 ${trainLine}
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                ${m.whatsapp ? `<button data-ros-wa="${m.id}" class="px-1.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-[10px] font-bold" title="مراسلة واتساب">💬 واتساب</button>` : ''}
-                <button data-ros-prof="${m.id}" class="px-1.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 text-[10px] font-bold" title="ملف العضو">ملف (${(m.trainCount || 0) + (m.vipCount || 0)})</button>
-                <button data-ros-edit="${m.id}" class="px-1.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-[10px] font-bold" title="تعديل">تعديل</button>
+                ${m.whatsapp ? `<button data-ros-wa="${m.id}" class="px-1.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-[10px] font-bold" title="مراسلة واتساب">${isArRos ? '💬 واتساب' : '💬 WhatsApp'}</button>` : ''}
+                <button data-ros-prof="${m.id}" class="px-1.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 text-[10px] font-bold" title="ملف العضو">${isArRos ? 'ملف' : 'Profile'} (${(m.trainCount || 0) + (m.vipCount || 0)})</button>
+                <button data-ros-edit="${m.id}" class="px-1.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-[10px] font-bold" title="تعديل">${isArRos ? 'تعديل' : 'Edit'}</button>
                 <button data-ros-del="${m.id}" class="p-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs" title="حذف">✕</button>
               </div>
             </div>
             <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80 text-[10px]">
               <button data-ros-toggle="${m.id}" class="px-2 py-0.5 rounded border font-extrabold ${sm.cls}">${sm.label}</button>
-              <button data-ros-rag="${m.id}" class="px-2 py-0.5 rounded border font-bold ${m.ragnarok ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-slate-900 text-slate-500 border-slate-800'}">${m.ragnarok ? '❄️ حرب ✓' : 'غير مشارك'}</button>
+              <button data-ros-rag="${m.id}" class="px-2 py-0.5 rounded border font-bold ${m.ragnarok ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-slate-900 text-slate-500 border-slate-800'}">${m.ragnarok ? (isArRos ? '❄️ حرب ✓' : '❄️ War ✓') : (isArRos ? 'غير مشارك' : 'Not in War')}</button>
               <input data-ros-vs="${m.id}" type="number" min="0" value="${m.vsPoints || 0}" placeholder="VS" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-emerald-300 font-bold text-center" title="نقاط VS" />
             </div>
           </div>
@@ -5081,8 +5225,9 @@ ${lines}
 
     document.getElementById('btn-share-train-wa')?.addEventListener('click', () => {
       const scheduled = state.roster.filter(m => m.trainDate >= '2026-12-09').sort((a, b) => a.trainDate.localeCompare(b.trainDate));
-      const lines = scheduled.map(m => `• *${m.trainDate}*${m.trainTime ? ' ⏰ ' + m.trainTime : ''} — *${m.name}* (${m.rank})${m.vips && m.vips[0] ? ' | ⭐ VIP: ' + m.vips[0] + (m.vipReason ? ' (' + m.vipReason + ')' : '') : ''}`).join('\n');
-      openWhatsAppShare(`🚂 *VICI ALLIANCE | جدول القطار ومقاعد VIP*\n\n${lines}`);
+      const isArTs = getUiLang() === 'ar';
+      const lines = scheduled.map(m => `• *${m.trainDate}*${m.trainTime ? ' ⏰ ' + m.trainTime : ''} — *${m.name}* (${m.rank})${m.vips && m.vips[0] ? ' | ⭐ VIP: ' + m.vips[0] + (m.vipReason ? ' (' + (isArTs ? m.vipReason : toEnVipReason(m.vipReason)) + ')' : '') : ''}`).join('\n');
+      openWhatsAppShare(isArTs ? `🚂 *VICI ALLIANCE | جدول القطار ومقاعد VIP*\n\n${lines}` : `🚂 *VICI ALLIANCE | Train & VIP Schedule*\n\n${lines}`);
     });
 
     document.getElementById('btn-export-csv')?.addEventListener('click', () => {
@@ -5119,7 +5264,7 @@ ${lines}
 
     document.getElementById('btn-share-inactive-wa')?.addEventListener('click', () => {
       const inact = state.roster.filter(m => String(m.lastSeen || '').includes('ي') || m.status === 'offline');
-      openWhatsAppShare(`⚠️ *VICI ALLIANCE | تنبيه الخمول (+24 ساعة) — ${state.serverId}*\n` + inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M) — ${m.lastSeen}`).join('\n'));
+      openWhatsAppShare(getUiLang() === 'ar' ? `⚠️ *VICI ALLIANCE | تنبيه الخمول (+24 ساعة) — ${state.serverId}*\n` + inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M) — ${m.lastSeen}`).join('\n') : `⚠️ *VICI ALLIANCE | Inactivity Alert (+24h) — ${state.serverId}*\n` + inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M) — ${getActualSimLastSeen(m)}`).join('\n'));
     });
 
     document.getElementById('roster-add-form')?.addEventListener('submit', (e) => {
@@ -5143,10 +5288,9 @@ ${lines}
     document.getElementById('btn-share-roster-wa')?.addEventListener('click', () => {
       const ready = state.roster.filter(m => m.status === 'ready');
       const totalP = state.roster.reduce((s, m) => s + Number(m.power || 0), 0).toFixed(1);
-      openWhatsAppShare(`🛡️ *VICI ALLIANCE | تقرير جاهزية الحشد (${state.serverId})*
-• الأعضاء: ${state.roster.length} | القوة: ${totalP}M
-• جاهزون للحشد الآن (${ready.length}):
-` + ready.map(m => `- [${m.rank}] ${m.name} (${m.power}M - ${m.squad})`).join('\n'));
+      openWhatsAppShare(getUiLang() === 'ar'
+        ? `🛡️ *VICI ALLIANCE | تقرير جاهزية الحشد (${state.serverId})*\n• الأعضاء: ${state.roster.length} | القوة: ${totalP}M\n• جاهزون للحشد الآن (${ready.length}):\n` + ready.map(m => `- [${m.rank}] ${m.name} (${m.power}M - ${m.squad})`).join('\n')
+        : `🛡️ *VICI ALLIANCE | Rally Readiness Report (${state.serverId})*\n• Members: ${state.roster.length} | Total Power: ${totalP}M\n• Rally Ready Now (${ready.length}):\n` + ready.map(m => `- [${m.rank}] ${m.name} (${m.power}M - ${m.squad})`).join('\n'));
     });
 
     document.getElementById('btn-export-backup')?.addEventListener('click', () => {
@@ -5330,10 +5474,13 @@ ${lines}
       const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
       const tc = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
       if (!tc) return;
-      const vipName = (tc.vips && tc.vips[0]) ? tc.vips[0] : 'سيتم التحديد لاحقاً';
-      const tTime = tc.trainTime || 'غير محدد';
-      const vReason = tc.vipReason || 'تقدير من القيادة';
-      openWhatsAppShare(`🚂🔥 *VICI ALLIANCE (${state.serverId}) | إشعار قطار التحالف* 🔥🚂\n\n📅 *تاريخ القطار:* ${tc.trainDate}\n⏰ *وقت الانطلاق:* ${tTime}\n👑 *قائد القطار:* ${tc.name} (${tc.rank})\n⭐ *العضو المختار للـ VIP:* ${vipName}\n📝 *سبب اختيار الـ VIP:* ${vReason}\n🔁 *الجولة القادمة:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`);
+      const isArTa = getUiLang() === 'ar';
+      const vipName = (tc.vips && tc.vips[0]) ? tc.vips[0] : (isArTa ? 'سيتم التحديد لاحقاً' : 'TBD');
+      const tTime = tc.trainTime || (isArTa ? 'غير محدد' : 'TBD');
+      const vReason = isArTa ? (tc.vipReason || 'تقدير من القيادة') : toEnVipReason(tc.vipReason);
+      openWhatsAppShare(isArTa
+        ? `🚂🔥 *VICI ALLIANCE (${state.serverId}) | إشعار قطار التحالف* 🔥🚂\n\n📅 *تاريخ القطار:* ${tc.trainDate}\n⏰ *وقت الانطلاق:* ${tTime}\n👑 *قائد القطار:* ${tc.name} (${tc.rank})\n⭐ *العضو المختار للـ VIP:* ${vipName}\n📝 *سبب اختيار الـ VIP:* ${vReason}\n🔁 *الجولة القادمة:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`
+        : `🚂🔥 *VICI ALLIANCE (${state.serverId}) | Alliance Train Alert* 🔥🚂\n\n📅 *Train Date:* ${tc.trainDate}\n⏰ *Launch Time:* ${tTime}\n👑 *Conductor:* ${tc.name} (${tc.rank})\n⭐ *Selected VIP:* ${vipName}\n📝 *VIP Reason:* ${vReason}\n🔁 *Next Round:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`);
     });
 
     document.getElementById('btn-auto-rotate-overdue')?.addEventListener('click', () => {
@@ -5381,8 +5528,9 @@ ${lines}
       const id = document.getElementById('prof-m-id').value;
       const m = state.roster.find(x => x.id === id);
       if (!m) return;
-      const histLines = (m.trainHistory || []).slice(0, 6).map(h => `• ${h.date} | ${h.role}: ${h.reason}`).join('\n') || 'لا توجد سجلات بعد';
-      openWhatsAppShare(`📋 *ملف عضو تحالف Vici: ${m.name}* (${m.rank} • Lv ${m.level})\n• قيادة القطار: ${m.trainCount || 0} مرة\n• مقاعد VIP: ${m.vipCount || 0} مرة\n\n*السجل:*\n${histLines}`);
+      const isArMp = getUiLang() === 'ar';
+      const histLines = (m.trainHistory || []).slice(0, 6).map(h => `• ${h.date} | ${h.role}: ${h.reason}`).join('\n') || (isArMp ? 'لا توجد سجلات بعد' : 'No history records yet');
+      openWhatsAppShare(isArMp ? `📋 *ملف عضو تحالف Vici: ${m.name}* (${m.rank} • Lv ${m.level})\n• قيادة القطار: ${m.trainCount || 0} مرة\n• مقاعد VIP: ${m.vipCount || 0} مرة\n\n*السجل:*\n${histLines}` : `📋 *Vici Member Dossier: ${m.name}* (${m.rank} • Lv ${m.level})\n• Train Conductor: ${m.trainCount || 0}x\n• VIP Seats: ${m.vipCount || 0}x\n\n*History:*\n${histLines}`);
     });
 
     // --- Strikes Handlers ---
@@ -5455,15 +5603,15 @@ ${lines}
     document.getElementById('btn-share-warsquads-wa')?.addEventListener('click', () => {
       const sq = state.warSquads;
       if (!(sq.spearhead.length || sq.defense.length || sq.support.length)) autoAssignWarSquads();
-      openWhatsAppShare(`⚔️ *VICI ALLIANCE | تشكيلة فرق الحرب (${state.serverId})*\n\n*1. فريق الاختراق (120M+):*\n${(state.warSquads.spearhead || []).join('، ')}\n\n*2. فريق الدفاع (80–119M):*\n${(state.warSquads.defense || []).join('، ')}\n\n*3. فريق الدعم وThermospires:*\n${(state.warSquads.support || []).join('، ')}`);
+      openWhatsAppShare(getUiLang() === 'ar' ? `⚔️ *VICI ALLIANCE | تشكيلة فرق الحرب (${state.serverId})*\n\n*1. فريق الاختراق (120M+):*\n${(state.warSquads.spearhead || []).join('، ')}\n\n*2. فريق الدفاع (80–119M):*\n${(state.warSquads.defense || []).join('، ')}\n\n*3. فريق الدعم وThermospires:*\n${(state.warSquads.support || []).join('، ')}` : `⚔️ *VICI ALLIANCE | War Squads Lineup (${state.serverId})*\n\n*1. Spearhead Squad (120M+):*\n${(state.warSquads.spearhead || []).join(', ')}\n\n*2. Defense & Rally Squad (80–119M):*\n${(state.warSquads.defense || []).join(', ')}\n\n*3. Support & Thermospires:*\n${(state.warSquads.support || []).join(', ')}`);
     });
 
     // --- New Recruit Onboarding Card ---
     function updateOnboardingPreview() {
       const box = document.getElementById('onb-preview-text');
       if (!box) return;
-      const name = (document.getElementById('onb-recruit-name')?.value || '').trim() || 'البطل الجديد';
-      const lang = document.getElementById('onb-lang')?.value || 'ar';
+      const lang = document.getElementById('onb-lang')?.value || 'en';
+      const name = (document.getElementById('onb-recruit-name')?.value || '').trim() || (lang === 'ar' ? 'البطل الجديد' : 'New Recruit');
       if (lang === 'en') {
         box.value = `🛡️ Welcome to Vici Alliance (${state.serverId}), ${name}!\n1) Donate Energy only to Alliance Tech — NEVER spend Gold on donations.\n2) Focus resources on your Top 5 Officers (2 Front Tanks + 3 Back DPS).\n3) Shield up on VS Day 6 (Final Showdown) & follow Train/VIP schedules.`;
       } else if (lang === 'bi') {
@@ -5534,8 +5682,9 @@ ${lines}
 
     document.getElementById('btn-share-scout-wa')?.addEventListener('click', () => {
       if (!state.enemyScouts.length) return;
-      const lines = state.enemyScouts.slice(0, 5).map(s => `• *${s.day}* ضد *${s.enemy}*: Vici ${s.viciPts}M vs ${s.enemyPts}M ${s.peak ? '(ذروة ' + s.peak + ')' : ''}`).join('\n');
-      openWhatsAppShare(`🎯 *VICI ALLIANCE | تقرير رصد الخصم في VS*\n\n${lines}`);
+      const isArEs = getUiLang() === 'ar';
+      const lines = state.enemyScouts.slice(0, 5).map(s => `• *${s.day}* ${isArEs ? 'ضد' : 'vs'} *${s.enemy}*: Vici ${s.viciPts}M vs ${s.enemyPts}M ${s.peak ? '(' + (isArEs ? 'ذروة ' : 'Peak ') + s.peak + ')' : ''}`).join('\n');
+      openWhatsAppShare(isArEs ? `🎯 *VICI ALLIANCE | تقرير رصد الخصم في VS*\n\n${lines}` : `🎯 *VICI ALLIANCE | Enemy VS Scout Report*\n\n${lines}`);
     });
 
     // --- Dual Login (Admin vs Member Read-Only) & Role Guard ---
@@ -5580,7 +5729,7 @@ ${lines}
     function openDirectWhatsAppChat(phone, memberName) {
       const digits = String(phone || '').replace(/[^\d]/g, '');
       if (!digits) { showToast('رقم الواتساب غير صالح', 'warn'); return; }
-      const msg = `🛡️ مرحباً ${memberName || ''} — رسالة من قيادة تحالف Vici (${state.serverId})`;
+      const msg = getUiLang() === 'ar' ? `🛡️ مرحباً ${memberName || ''} — رسالة من قيادة تحالف Vici (${state.serverId})` : `🛡️ Hello ${memberName || ''} — Message from Vici Alliance Leadership (${state.serverId})`;
       window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -5843,7 +5992,7 @@ ${lines}
     document.getElementById('btn-sos-rally')?.addEventListener('click', () => {
       if (state.authRole !== 'admin') return;
       document.getElementById('sos-live-banner')?.classList.remove('hidden');
-      openWhatsAppShare(`🚨🔥 *نداء حشد طارئ — VICI ALLIANCE (${state.serverId})* 🔥🚨\n\n⚔️ جميع الأعضاء يرجى الدخول فوراً والتجمع عند نقطة الحشد وتفعيل الدرع أو الدعم!\n🎯 Warline: Sniper Squad`);
+      openWhatsAppShare(getUiLang() === 'ar' ? `🚨🔥 *نداء حشد طارئ — VICI ALLIANCE (${state.serverId})* 🔥🚨\n\n⚔️ جميع الأعضاء يرجى الدخول فوراً والتجمع عند نقطة الحشد وتفعيل الدرع أو الدعم!\n🎯 Warline: Sniper Squad` : `🚨🔥 *EMERGENCY RALLY CALL — VICI ALLIANCE (${state.serverId})* 🔥🚨\n\n⚔️ All members report immediately! Rally at the designated target & activate shields or reinforcements!\n🎯 Warline: Sniper Squad`);
     });
 
     document.getElementById('btn-dismiss-sos')?.addEventListener('click', () => {
@@ -5949,7 +6098,7 @@ ${lines}
     });
 
     document.getElementById('btn-save-manual-snap')?.addEventListener('click', () => {
-      recordAutoSnapshot('حفظ يدوي من القائد');
+      recordAutoSnapshot(getUiLang() === 'ar' ? 'حفظ يدوي من القائد' : 'Manual Leader Snapshot');
       showToast('تم حفظ نقطة استعادة جديدة ✓');
     });
 
@@ -5979,7 +6128,7 @@ ${lines}
       showToast(`تمت الاستعادة والمزامنة إلى: ${target.label} ↺`);
     });
 
-    if (!getSnapshots().length) recordAutoSnapshot('نقطة البداية الافتراضية');
+    if (!getSnapshots().length) recordAutoSnapshot(getUiLang() === 'ar' ? 'نقطة البداية الافتراضية' : 'Default Baseline Snapshot');
     else renderSnapshotsDropdown();
 
     const hubMemStat = document.getElementById('hub-members-stat');
@@ -6034,7 +6183,7 @@ ${lines}
       const countEl = document.getElementById('inbox-total-count');
       const badgeEl = document.getElementById('admin-inbox-badge');
       const msgs = state.adminMessages || [];
-      if (countEl) countEl.textContent = `${msgs.length} رسالة`;
+      if (countEl) countEl.textContent = getUiLang() === 'ar' ? `${msgs.length} رسالة` : `${msgs.length} messages`;
       if (badgeEl) {
         if (state.authRole === 'admin' && msgs.length > 0) {
           badgeEl.textContent = msgs.length;
@@ -6045,7 +6194,7 @@ ${lines}
       }
       if (!listEl) return;
       if (!msgs.length) {
-        listEl.innerHTML = '<div class="text-xs text-slate-500 text-center py-4">صندوق الإدارة فارغ حالياً.</div>';
+        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">${getUiLang() === 'ar' ? 'صندوق الإدارة فارغ حالياً.' : 'Admin Inbox is currently empty.'}</div>`;
         return;
       }
       listEl.innerHTML = msgs.map(msg => {
@@ -6241,7 +6390,7 @@ ${lines}
           ? (lang === 'en' ? '▼ Show Menu' : '▼ إظهار القائمة')
           : (lang === 'en' ? '▲ Hide Menu' : '▲ إخفاء القائمة');
       }
-      if (dockNav) dockNav.textContent = collapsed ? '▼ القائمة' : '▲ القائمة';
+      if (dockNav) dockNav.textContent = collapsed ? (lang === 'ar' ? '▼ القائمة' : '▼ Menu') : (lang === 'ar' ? '▲ القائمة' : '▲ Menu');
       try { localStorage.setItem('vici_nav_collapsed', collapsed ? '1' : '0'); } catch (e) {}
     }
     try {
@@ -6390,28 +6539,29 @@ ${lines}
 
     // --- Quick Jump Command Palette (Sections + Members) ---
     const QUICK_SECTIONS = [
-      { tab: 'hub', icon: '🎛️', label: 'شاشة الأقسام الرئيسية (Hub)' },
-      { tab: 'members', icon: '👥', label: 'إدارة الأعضاء وفرق الحرب' },
-      { tab: 'train', icon: '🚂', label: 'قطار التحالف VIP' },
-      { tab: 'schedule', icon: '📅', label: 'تقويم الفعاليات وVS' },
-      { tab: 'meta', icon: '🛡️', label: 'نمو Vici والميتا' },
-      { tab: 'simulator', icon: '📡', label: 'الرصد والبحث المباشر' },
-      { tab: 'community', icon: '💬', label: 'المجتمعات والديسكورد' },
-      { tab: 'season', icon: '🗂️', label: 'المواسم المفروزة' },
-      { tab: 'guides', icon: '📖', label: 'شروحات المواسم' },
-      { tab: 'codes', icon: '🎁', label: 'أكواد الهدايا' },
-      { tab: 'blueprint', icon: '🤖', label: 'بوت 24/7 (Python)' }
+      { tab: 'hub', icon: '🎛️', label: 'Command Hub', ar: 'شاشة الأقسام الرئيسية (Hub)' },
+      { tab: 'members', icon: '👥', label: 'Members & War Squads', ar: 'إدارة الأعضاء وفرق الحرب' },
+      { tab: 'train', icon: '🚂', label: 'Alliance Train & VIP', ar: 'قطار التحالف VIP' },
+      { tab: 'schedule', icon: '📅', label: 'Event Calendar & VS', ar: 'تقويم الفعاليات وVS' },
+      { tab: 'meta', icon: '🛡️', label: 'Vici Growth & Meta', ar: 'نمو Vici والميتا' },
+      { tab: 'simulator', icon: '📡', label: 'Live Radar & Search', ar: 'الرصد والبحث المباشر' },
+      { tab: 'community', icon: '💬', label: 'Communities & Discord', ar: 'المجتمعات والديسكورد' },
+      { tab: 'season', icon: '🗂️', label: 'Sorted Seasons', ar: 'المواسم المفروزة' },
+      { tab: 'guides', icon: '📖', label: 'Season Guides', ar: 'شروحات المواسم' },
+      { tab: 'codes', icon: '🎁', label: 'Gift Codes', ar: 'أكواد الهدايا' },
+      { tab: 'blueprint', icon: '🤖', label: '24/7 Bot (Python)', ar: 'بوت 24/7 (Python)' }
     ];
     function renderQuickJumpResults(q = '') {
       const box = document.getElementById('quick-jump-results');
       if (!box) return;
       const needle = q.trim().toLowerCase();
-      const secMatches = QUICK_SECTIONS.filter(s => !needle || s.label.toLowerCase().includes(needle) || s.tab.includes(needle));
+      const isArQj = typeof getUiLang === 'function' && getUiLang() === 'ar';
+      const secMatches = QUICK_SECTIONS.filter(s => (s.tab !== 'blueprint' || state.authRole === 'admin') && (!needle || s.label.toLowerCase().includes(needle) || s.ar.toLowerCase().includes(needle) || s.tab.includes(needle)));
       const memMatches = needle.length >= 1
         ? (state.roster || []).filter(m => m.name.toLowerCase().includes(needle)).slice(0, 8)
         : [];
       let out = secMatches.map(s =>
-        `<button type="button" data-qj-tab="${s.tab}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-slate-200 flex items-center justify-between transition"><span>${s.icon} ${s.label}</span><span class="text-[10px] text-amber-400">قسم ↗</span></button>`
+        `<button type="button" data-qj-tab="${s.tab}" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-slate-200 flex items-center justify-between transition"><span>${s.icon} ${isArQj ? s.ar : s.label}</span><span class="text-[10px] text-amber-400">قسم ↗</span></button>`
       ).join('');
       if (memMatches.length) {
         out += `<div class="text-[10px] font-black text-slate-400 px-3 pt-2 pb-1">الأعضاء المطابقون</div>` + memMatches.map(m =>
