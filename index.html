@@ -128,6 +128,9 @@
       pointer-events: none !important;
       opacity: 0.75;
     }
+    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame, iframe.goog-te-banner-frame { display: none !important; }
+    body { top: 0px !important; position: static !important; }
+    .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -140,14 +143,33 @@
     <div class="absolute top-4 end-4 z-20 flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-slate-700/80 backdrop-blur">
       <i data-lucide="globe-2" class="w-3.5 h-3.5 text-amber-400"></i>
       <select id="landing-lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
-        <option value="auto" class="bg-slate-900">🌐 Auto</option>
-        <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
-        <option value="en" selected class="bg-slate-900">🇺🇸 English</option>
-        <option value="bilingual" class="bg-slate-900">⚡ AR + EN</option>
-        <option value="fr" class="bg-slate-900">🇫🇷 Français</option>
-        <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
-        <option value="pt" class="bg-slate-900">🇧🇷 Português</option>
-        <option value="es" class="bg-slate-900">🇪🇸 Español</option>
+        <option value="en" selected class="bg-slate-900">🇺🇸 English (Default)</option>
+        <option value="ar" class="bg-slate-900">🇸🇦 العربية (Arabic)</option>
+        <option value="tr" class="bg-slate-900">🇹🇷 Türkçe (Turkish)</option>
+        <option value="fr" class="bg-slate-900">🇫🇷 Français (French)</option>
+        <option value="es" class="bg-slate-900">🇪🇸 Español (Spanish)</option>
+        <option value="pt" class="bg-slate-900">🇧🇷 Português (Portuguese)</option>
+        <option value="de" class="bg-slate-900">🇩🇪 Deutsch (German)</option>
+        <option value="ru" class="bg-slate-900">🇷🇺 Русский (Russian)</option>
+        <option value="uk" class="bg-slate-900">🇺🇦 Українська (Ukrainian)</option>
+        <option value="it" class="bg-slate-900">🇮🇹 Italiano (Italian)</option>
+        <option value="ja" class="bg-slate-900">🇯🇵 日本語 (Japanese)</option>
+        <option value="ko" class="bg-slate-900">🇰🇷 한국어 (Korean)</option>
+        <option value="zh-CN" class="bg-slate-900">🇨🇳 简体中文 (Chinese)</option>
+        <option value="zh-TW" class="bg-slate-900">🇹🇼 繁體中文 (Chinese Trad)</option>
+        <option value="id" class="bg-slate-900">🇮🇩 Bahasa Indonesia</option>
+        <option value="vi" class="bg-slate-900">🇻🇳 Tiếng Việt (Vietnamese)</option>
+        <option value="th" class="bg-slate-900">🇹🇭 ไทย (Thai)</option>
+        <option value="hi" class="bg-slate-900">🇮🇳 हिन्दी (Hindi)</option>
+        <option value="pl" class="bg-slate-900">🇵🇱 Polski (Polish)</option>
+        <option value="nl" class="bg-slate-900">🇳🇱 Nederlands (Dutch)</option>
+        <option value="sv" class="bg-slate-900">🇸🇪 Svenska (Swedish)</option>
+        <option value="ro" class="bg-slate-900">🇷🇴 Română (Romanian)</option>
+        <option value="cs" class="bg-slate-900">🇨🇿 Čeština (Czech)</option>
+        <option value="el" class="bg-slate-900">🇬🇷 Ελληνικά (Greek)</option>
+        <option value="ms" class="bg-slate-900">🇲🇾 Bahasa Melayu</option>
+        <option value="tl" class="bg-slate-900">🇵🇭 Filipino</option>
+        <option value="all_google" class="bg-slate-900">🌐 More Languages (Google)...</option>
       </select>
     </div>
     <div class="relative z-10 max-w-2xl w-full flex flex-col items-center gap-7">
@@ -163,13 +185,13 @@
 
       <div class="flex flex-col items-center gap-2.5">
         <span class="px-4 py-1 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-300 text-[11px] font-black tracking-[0.25em] uppercase">WARLINE: SNIPER SQUAD</span>
-        <h1 class="text-5xl sm:text-7xl font-black text-white tracking-tight drop-shadow">تحالف <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-rose-400">Vici</span></h1>
-        <p class="text-sm sm:text-base text-slate-300/90 max-w-md leading-relaxed">مركز القيادة التكتيكي وإدارة العمليات</p>
+        <h1 class="text-5xl sm:text-7xl font-black text-white tracking-tight drop-shadow">Alliance <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-rose-400">Vici</span></h1>
+        <p class="text-sm sm:text-base text-slate-300/90 max-w-md leading-relaxed">Tactical Command & Operations Hub</p>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
-        <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-amber-200 font-bold backdrop-blur">🚂 قطار اليوم: <strong id="land-today-train">Fake</strong></span>
-        <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-200 font-bold backdrop-blur">⚡ مزامنة وحفظ تلقائي</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-amber-200 font-bold backdrop-blur">🚂 Today Train: <strong id="land-today-train">Fake</strong></span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-200 font-bold backdrop-blur">⚡ Auto-Sync & Save</span>
       </div>
 
       <div class="w-full max-w-md flex flex-col gap-3">
@@ -178,19 +200,19 @@
           <div class="flex items-center justify-between">
             <span class="text-xs font-black text-sky-300 flex items-center gap-1.5">
               <i data-lucide="user" class="w-4 h-4"></i>
-              <span>دخول الأعضاء (اطلاع فقط)</span>
+              <span>Member Login (View Only)</span>
             </span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">بدون إيميل</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">No Email Needed</span>
           </div>
           <div class="flex gap-2">
             <input id="login-member-name" type="text" placeholder="Enter your in-game alliance name..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-            <button id="btn-login-member" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition shrink-0">دخول عضو ↗</button>
+            <button id="btn-login-member" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition shrink-0">Member Enter ↗</button>
           </div>
           <div id="member-wa-step" class="hidden flex-col gap-2 pt-2 border-t border-sky-500/25">
-            <p id="member-wa-prompt" class="text-[11px] font-bold text-emerald-300">📱 أدخل رقم الواتساب الخاص بك (مع رمز الدولة) لتصلك إشعارات التحالف:</p>
+            <p id="member-wa-prompt" class="text-[11px] font-bold text-emerald-300">📱 Enter your WhatsApp number (with country code) for alliance alerts:</p>
             <div class="flex gap-2">
               <input id="login-member-wa" type="tel" dir="ltr" placeholder="+96279xxxxxxx" class="flex-1 bg-slate-950 border border-emerald-500/40 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none" />
-              <button id="btn-confirm-member-wa" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition shrink-0">حفظ والدخول ✓</button>
+              <button id="btn-confirm-member-wa" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition shrink-0">Save & Enter ✓</button>
             </div>
           </div>
         </div>
@@ -199,17 +221,17 @@
         <div class="glass-card rounded-2xl p-4 border border-amber-500/40 bg-slate-900/85 flex flex-col gap-2.5 text-start shadow-xl">
           <button id="btn-show-admin-login" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-rose-500 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span>دخول آدمن (Admin)</span>
+            <span>Admin Login</span>
           </button>
           <div id="admin-login-box" class="hidden flex gap-2 pt-1">
             <input id="login-admin-pass" type="password" dir="ltr" placeholder="Admin password..." class="flex-1 bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-            <button id="btn-login-admin" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition shrink-0">تأكيد الدخول ✓</button>
+            <button id="btn-login-admin" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition shrink-0">Confirm Login ✓</button>
           </div>
         </div>
 
         <label class="flex items-center justify-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
           <input id="chk-remember-login" type="checkbox" class="w-4 h-4 rounded accent-amber-500" checked />
-          <span>حفظ تسجيل الدخول (بشرط الفتح من نفس الـ IP)</span>
+          <span>Remember Login (Same Network / IP Only)</span>
         </label>
         <p id="login-error-msg" class="hidden text-xs font-bold text-rose-400 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2"></p>
       </div>
@@ -230,10 +252,10 @@
 
   <!-- Floating Mobile Quick-Dock -->
   <div id="floating-quick-dock" class="hidden fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-slate-950/90 backdrop-blur-md border border-amber-500/40 rounded-full px-2.5 py-1.5 shadow-2xl">
-    <button id="btn-dock-top" type="button" class="px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[11px] font-extrabold transition">⬆️ للأعلى</button>
-    <button id="btn-dock-nav" type="button" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">▲ القائمة</button>
-    <button id="btn-dock-hub" type="button" class="hidden px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[11px] font-bold transition">🏠 الأقسام</button>
-    <button id="btn-dock-logout" type="button" class="px-2.5 py-1 rounded-full bg-rose-600/25 hover:bg-rose-600/45 text-rose-200 text-[11px] font-extrabold transition">🚪 خروج</button>
+    <button id="btn-dock-top" type="button" class="px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[11px] font-extrabold transition">⬆️ Top</button>
+    <button id="btn-dock-nav" type="button" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">▲ Menu</button>
+    <button id="btn-dock-hub" type="button" class="hidden px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[11px] font-bold transition">🏠 Hub</button>
+    <button id="btn-dock-logout" type="button" class="px-2.5 py-1 rounded-full bg-rose-600/25 hover:bg-rose-600/45 text-rose-200 text-[11px] font-extrabold transition">🚪 Logout</button>
   </div>
 
 <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -251,55 +273,74 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-[11px] font-black tracking-widest uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">VICI ALLIANCE</span>
-            <h1 id="ui-app-title" class="text-sm sm:text-base font-extrabold text-white tracking-tight">Warline: Sniper Squad — مركز القيادة</h1>
+            <h1 id="ui-app-title" class="text-sm sm:text-base font-extrabold text-white tracking-tight">Warline: Sniper Squad — Command Center</h1>
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
-              <span id="ui-live-badge">رصد آلي 24/7</span>
+              <span id="ui-live-badge">24/7 Live Radar</span>
             </span>
           </div>
-          <p id="ui-app-subtitle" class="text-[11px] text-slate-400 hidden sm:block">حصرياً للعبة Warline: Sniper Squad • تقويم الفعاليات الأسبوعي • شروحات المواسم • نمو تحالف Vici</p>
+          <p id="ui-app-subtitle" class="text-[11px] text-slate-400 hidden sm:block">Exclusively for Warline: Sniper Squad • Weekly Event Calendar • Season Guides • Vici Growth</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <button id="btn-toggle-wa-drawer" class="px-3 py-1.5 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#25D366] text-xs font-extrabold flex items-center gap-1.5 transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span id="ui-wa-drawer-btn">مجموعة Vici</span>
+          <span id="ui-wa-drawer-btn">Vici Group</span>
           <span id="wa-badge-count" class="px-1.5 py-0.5 rounded-full bg-[#25D366] text-slate-950 text-[10px] font-black">0</span>
         </button>
 
         <button id="btn-fullscreen" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition" title="Fullscreen">
           <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span id="ui-fs-btn" class="hidden md:inline">ملء الشاشة</span>
+          <span id="ui-fs-btn" class="hidden md:inline">Fullscreen</span>
         </button>
 
         <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700/80">
           <i data-lucide="globe-2" class="w-3.5 h-3.5 text-amber-400"></i>
           <select id="lang-select" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
-            <option value="auto" class="bg-slate-900">🌐 Auto</option>
-            <option value="ar" class="bg-slate-900">🇸🇦 العربية</option>
-            <option value="en" selected class="bg-slate-900">🇺🇸 English</option>
-            <option value="bilingual" class="bg-slate-900">⚡ AR + EN</option>
-            <option value="fr" class="bg-slate-900">🇫🇷 Français</option>
-            <option value="tr" class="bg-slate-900">🇹🇷 Türkçe</option>
-            <option value="pt" class="bg-slate-900">🇧🇷 Português</option>
-            <option value="es" class="bg-slate-900">🇪🇸 Español</option>
+        <option value="en" selected class="bg-slate-900">🇺🇸 English (Default)</option>
+        <option value="ar" class="bg-slate-900">🇸🇦 العربية (Arabic)</option>
+        <option value="tr" class="bg-slate-900">🇹🇷 Türkçe (Turkish)</option>
+        <option value="fr" class="bg-slate-900">🇫🇷 Français (French)</option>
+        <option value="es" class="bg-slate-900">🇪🇸 Español (Spanish)</option>
+        <option value="pt" class="bg-slate-900">🇧🇷 Português (Portuguese)</option>
+        <option value="de" class="bg-slate-900">🇩🇪 Deutsch (German)</option>
+        <option value="ru" class="bg-slate-900">🇷🇺 Русский (Russian)</option>
+        <option value="uk" class="bg-slate-900">🇺🇦 Українська (Ukrainian)</option>
+        <option value="it" class="bg-slate-900">🇮🇹 Italiano (Italian)</option>
+        <option value="ja" class="bg-slate-900">🇯🇵 日本語 (Japanese)</option>
+        <option value="ko" class="bg-slate-900">🇰🇷 한국어 (Korean)</option>
+        <option value="zh-CN" class="bg-slate-900">🇨🇳 简体中文 (Chinese)</option>
+        <option value="zh-TW" class="bg-slate-900">🇹🇼 繁體中文 (Chinese Trad)</option>
+        <option value="id" class="bg-slate-900">🇮🇩 Bahasa Indonesia</option>
+        <option value="vi" class="bg-slate-900">🇻🇳 Tiếng Việt (Vietnamese)</option>
+        <option value="th" class="bg-slate-900">🇹🇭 ไทย (Thai)</option>
+        <option value="hi" class="bg-slate-900">🇮🇳 हिन्दी (Hindi)</option>
+        <option value="pl" class="bg-slate-900">🇵🇱 Polski (Polish)</option>
+        <option value="nl" class="bg-slate-900">🇳🇱 Nederlands (Dutch)</option>
+        <option value="sv" class="bg-slate-900">🇸🇪 Svenska (Swedish)</option>
+        <option value="ro" class="bg-slate-900">🇷🇴 Română (Romanian)</option>
+        <option value="cs" class="bg-slate-900">🇨🇿 Čeština (Czech)</option>
+        <option value="el" class="bg-slate-900">🇬🇷 Ελληνικά (Greek)</option>
+        <option value="ms" class="bg-slate-900">🇲🇾 Bahasa Melayu</option>
+        <option value="tl" class="bg-slate-900">🇵🇭 Filipino</option>
+        <option value="all_google" class="bg-slate-900">🌐 More Languages (Google)...</option>
           </select>
         </div>
 
-        <button id="btn-toggle-top-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center gap-1 transition" title="إخفاء أو إظهار القائمة">
-          <span id="lbl-toggle-top-nav">▲ إخفاء القائمة</span>
+        <button id="btn-toggle-top-nav" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center gap-1 transition" title="Dismiss أو إظهار القائمة">
+          <span id="lbl-toggle-top-nav">▲ Hide Menu</span>
         </button>
 
-        <button id="btn-quick-jump" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1 transition" title="انتقال سريع للأقسام والأعضاء">
-          <span>⚡ انتقال سريع</span>
+        <button id="btn-quick-jump" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1 transition" title="Quick Jump to Modules & Members">
+          <span>⚡ Quick Jump</span>
         </button>
 
         <button id="btn-install-pwa" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition" title="Install App"><span>📲 Install</span></button>
-        <button id="btn-sound-toggle" type="button" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition" title="المؤثرات الصوتية">🔊</button>
+        <button id="btn-sound-toggle" type="button" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition" title="Sound Effects">🔊</button>
 
-        <button id="btn-logout-header" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 text-xs font-extrabold flex items-center gap-1 transition" title="خروج من التطبيق">
-          <span>🚪 خروج</span>
+        <button id="btn-logout-header" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 text-xs font-extrabold flex items-center gap-1 transition" title="Logout">
+          <span>🚪 Logout</span>
         </button>
       </div>
     </div>
@@ -310,58 +351,58 @@
       <nav class="flex flex-wrap items-center gap-1.5">
         <button id="tab-hub" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 flex items-center gap-1.5 transition">
           <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-          <span>شاشة الأقسام</span>
+          <span>Command Hub</span>
         </button>
         <button id="tab-simulator" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="radar" class="w-3.5 h-3.5"></i>
-          <span id="lbl-tab-sim">الرصد والبحث</span>
+          <span id="lbl-tab-sim">Intel & Radar</span>
         </button>
         <button id="tab-community" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="messages-square" class="w-3.5 h-3.5 text-indigo-400"></i>
-          <span id="lbl-tab-comm">المجتمعات والديسكورد</span>
+          <span id="lbl-tab-comm">Communities & Discord</span>
         </button>
         <button id="tab-schedule" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-rose-400"></i>
-          <span id="lbl-tab-schedule">تقويم الفعاليات</span>
+          <span id="lbl-tab-schedule">Event Calendar</span>
         </button>
         <button id="tab-season" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i>
-          <span id="lbl-tab-season">المواسم</span>
+          <span id="lbl-tab-season">Seasons</span>
         </button>
         <button id="tab-guides" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span id="lbl-tab-guides">شروحات المواسم</span>
+          <span id="lbl-tab-guides">Season Guides</span>
         </button>
         <button id="tab-meta" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span id="lbl-tab-meta">نمو Vici والميتا</span>
+          <span id="lbl-tab-meta">Vici Growth & Meta</span>
         </button>
         <button id="tab-members" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="users" class="w-3.5 h-3.5 text-purple-400"></i>
-          <span id="lbl-tab-members">إدارة الأعضاء</span>
+          <span id="lbl-tab-members">Members Manager</span>
         </button>
         <button id="tab-train" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="train-front" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span id="lbl-tab-train">قطار التحالف VIP</span>
+          <span id="lbl-tab-train">Alliance Train VIP</span>
         </button>
         <button id="tab-codes" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span id="lbl-tab-codes">أكواد الهدايا</span>
+          <span id="lbl-tab-codes">Gift Codes</span>
         </button>
         <button id="tab-blueprint" data-admin-only="1" class="admin-only px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 flex items-center gap-1.5 transition">
           <i data-lucide="terminal" class="w-3.5 h-3.5 text-purple-400"></i>
-          <span id="lbl-tab-blue">بوت 24/7</span>
+          <span id="lbl-tab-blue">24/7 Bot</span>
         </button>
       </nav>
 
       <div class="flex items-center gap-2">
         <button id="btn-auto-sync" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5 animate-spin"></i>
-          <span id="auto-sync-label">بحث آلي مستمر: 12ث</span>
+          <span id="auto-sync-label">Auto-Scan: 12s</span>
         </button>
         <button id="btn-fetch-now" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow transition">
           <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-          <span id="ui-scan-btn">فحص ومطابقة الآن</span>
+          <span id="ui-scan-btn">Scan & Match Now</span>
         </button>
       </div>
     </div>
@@ -370,7 +411,7 @@
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
         <span class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
           <i data-lucide="clock" class="w-3 h-3 text-amber-400"></i>
-          <span>تصفير اليومي (UTC):</span>
+          <span>Daily Reset (UTC):</span>
           <strong id="strip-daily-reset" dir="ltr" class="font-mono text-amber-300">--:--:--</strong>
         </span>
         <span class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
@@ -380,27 +421,27 @@
         </span>
         <span id="strip-vs-box" class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-900 border border-emerald-500/30 text-slate-300">
           <i data-lucide="flame" class="w-3 h-3 text-emerald-400"></i>
-          <span>إغلاق VS اليوم:</span>
+          <span>VS Day Close:</span>
           <strong id="strip-vs-close" dir="ltr" class="font-mono text-emerald-300">--:--:--</strong>
-          <span id="strip-vs-warn" class="hidden px-1.5 py-0.5 rounded bg-rose-500 text-white font-black animate-pulse">⚠️ أقل من ساعة!</span>
+          <span id="strip-vs-warn" class="hidden px-1.5 py-0.5 rounded bg-rose-500 text-white font-black animate-pulse">⚠️ Under 1 Hour!</span>
         </span>
         <button id="btn-strip-train-jump" class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 transition">
-          <span>🚂 قطار اليوم:</span>
+          <span>🚂 Today Train:</span>
           <strong id="strip-train-conductor" class="text-amber-300 font-black">--</strong>
         </button>
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
         <select id="rally-timer-select" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-200 focus:outline-none">
-          <option value="15">تذكير حشد: 15 دقيقة</option>
-          <option value="30">تذكير فعالية: 30 دقيقة</option>
-          <option value="60">تذكير حرب: 60 دقيقة</option>
-          <option value="0.083">اختبار تنبيه فوري (5ث)</option>
+          <option value="15">Rally Reminder: 15m</option>
+          <option value="30">Event Reminder: 30m</option>
+          <option value="60">War Reminder: 60m</option>
+          <option value="0.083">Test Alert (5s)</option>
         </select>
-        <button id="btn-start-rally-timer" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold transition">بدء المؤقت</button>
+        <button id="btn-start-rally-timer" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold transition">Start Timer</button>
         <span id="rally-timer-badge" dir="ltr" class="hidden px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-rose-300 font-black">00:00</span>
         <button id="btn-enable-notif" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold flex items-center gap-1 transition">
           <i data-lucide="bell-ring" class="w-3 h-3"></i>
-          <span id="lbl-notif-btn">تفعيل الإشعارات</span>
+          <span id="lbl-notif-btn">Enable Alerts</span>
         </button>
       </div>
     </div>
@@ -415,28 +456,28 @@
           <div class="flex items-center gap-2 flex-wrap">
             <button id="btn-back-to-hub" class="hidden px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black flex items-center gap-1.5 shadow transition">
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              <span>العودة لشاشة الأقسام</span>
+              <span>Back to Hub</span>
             </button>
             <span id="active-section-pill" class="hidden px-3 py-1 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-300 font-black text-xs"></span>
             <span class="flex items-center gap-1.5 text-emerald-300 font-bold">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="autosave-status-text">حفظ تلقائي نشط — كل تعديل محفوظ</span>
+              <span id="autosave-status-text">Auto-Save Active — Every edit saved</span>
             </span>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="auth-role-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300 text-[11px] font-black">🛡️ آدمن</span>
+            <span id="auth-role-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300 text-[11px] font-black">🛡️ Admin</span>
             <button id="btn-open-msg-admin" type="button" class="px-2.5 py-1 rounded-lg bg-purple-600/25 hover:bg-purple-600/45 border border-purple-500/40 text-purple-200 text-[11px] font-extrabold flex items-center gap-1 transition">
-              <span>📩 مراسلة الإدارة</span>
+              <span>📩 Message Admin</span>
               <span id="admin-inbox-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
             </button>
-            <button id="btn-switch-account" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">تبديل الحساب</button>
-            <button id="btn-logout-app" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-500/40 text-rose-200 text-[11px] font-extrabold transition">🚪 خروج</button>
+            <button id="btn-switch-account" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">Switch Account</button>
+            <button id="btn-logout-app" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-500/40 text-rose-200 text-[11px] font-extrabold transition">🚪 Logout</button>
             <div class="admin-only flex items-center gap-2 flex-wrap">
               <i data-lucide="history" class="w-3.5 h-3.5 text-sky-400"></i>
-              <label class="text-slate-400 text-[11px]">العودة إلى تاريخ:</label>
+              <label class="text-slate-400 text-[11px]">Restore to date:</label>
               <select id="history-snapshot-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] font-bold text-sky-200 max-w-xs"></select>
-              <button id="btn-restore-snapshot" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-extrabold transition">استعادة هذا التاريخ ↺</button>
-              <button id="btn-save-manual-snap" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold transition">+ لقطة الآن</button>
+              <button id="btn-restore-snapshot" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-extrabold transition">Restore Date ↺</button>
+              <button id="btn-save-manual-snap" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold transition">+ Snapshot</button>
             </div>
           </div>
         </div>
@@ -445,16 +486,16 @@
         <div id="sos-live-banner" class="hidden rounded-2xl px-4 py-3 border-2 border-rose-500 bg-gradient-to-r from-rose-950/90 via-rose-900/80 to-amber-950/90 flex flex-wrap items-center justify-between gap-2 shadow-xl shadow-rose-900/30 animate-pulse">
           <div class="flex items-center gap-2 text-xs font-black text-white">
             <span class="text-base">🚨</span>
-            <span id="sos-banner-text">نداء حشد طارئ من القيادة — جميع الأعضاء جاهزون للتجمع الآن!</span>
+            <span id="sos-banner-text">Emergency Rally Call from Command — All members ready up now!</span>
           </div>
-          <button id="btn-dismiss-sos" type="button" class="px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/60 text-rose-200 text-[11px] font-bold">إخفاء</button>
+          <button id="btn-dismiss-sos" type="button" class="px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/60 text-rose-200 text-[11px] font-bold">Dismiss</button>
         </div>
 
         <!-- Live Simulator Presence Bar (Connected Users with Green Dots) -->
         <div id="live-presence-bar" class="glass-card rounded-2xl px-4 py-2.5 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 shrink-0">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 online-glow-pill"></span>
-            <span class="font-extrabold text-emerald-300">المتصلون الآن في المحاكي:</span>
+            <span class="font-extrabold text-emerald-300">Online in Simulator:</span>
             <span id="sim-online-count" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-black">1</span>
           </div>
           <div id="sim-online-users" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
@@ -467,18 +508,18 @@
             <div class="flex flex-col gap-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black tracking-widest uppercase">VICI COMMAND DECK</span>
-                <span id="hub-gsheet-pill" class="px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-bold">🟢 مزامنة حية فورية ✓</span>
+                <span id="hub-gsheet-pill" class="px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-bold">📊 Google Sheet: Ready to Sync</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">غرفة عمليات تحالف <span class="text-amber-400">Vici</span></h2>
-              <p class="text-xs sm:text-sm text-slate-300">اختر أي وحدة قيادة للدخول بملء الشاشة — جميع التعديلات تُحفظ تلقائياً وتنعكس على جدول Google Sheet عند تفعيل الربط.</p>
+              <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Command Deck — <span class="text-amber-400">Vici</span></h2>
+              <p class="text-xs sm:text-sm text-slate-300">Select any module to open full-screen. All edits auto-save and sync to Google Sheet when linked.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-sos-rally" data-admin-only="1" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600/25 hover:bg-rose-600/45 border border-rose-500/50 text-rose-200 text-xs font-black flex items-center gap-1.5 transition shadow-lg shadow-rose-900/25">
                 <span>🚨</span>
-                <span>نداء حشد طارئ (SOS)</span>
+                <span>Emergency SOS Rally</span>
               </button>
 
-              <button id="btn-open-landing" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition">الواجهة الرئيسية</button>
+              <button id="btn-open-landing" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition">Welcome Screen</button>
             </div>
           </div>
 
@@ -520,17 +561,17 @@
           <div class="flex flex-col gap-2.5">
             <div class="flex items-center gap-2 text-xs font-black text-amber-300 tracking-wide">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span>الوحدات القيادية الأساسية</span>
+              <span>Core Command Modules</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button type="button" data-hub-go="members" class="hub-card group text-start rounded-3xl p-6 bg-gradient-to-br from-purple-950/60 via-slate-900 to-slate-950 border border-purple-500/40 hover:border-purple-400 flex items-center justify-between gap-4 shadow-xl">
                 <div class="flex flex-col gap-2">
                   <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-[10px] font-black">01 • شؤون التحالف والحرب</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-[10px] font-black">01 • Alliance & War Ops</span>
                   </div>
-                  <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-purple-200 transition">إدارة الأعضاء وفرق القتال</h3>
-                  <p class="text-xs text-slate-300 leading-relaxed">سجل الـ 94 عضواً، الملف التعريفي عند النقر، نظام الإنذارات، توزيع فرق Ragnarok، ومزامنة Google Sheet.</p>
-                  <span id="hub-members-stat" class="text-xs font-extrabold text-purple-300 mt-1 flex items-center gap-1.5">● 94 عضو • تحكم كامل</span>
+                  <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-purple-200 transition">Members & War Squads</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed">94-member roster, clickable profiles, Strike system, Ragnarok squads & Google Sheet sync.</p>
+                  <span id="hub-members-stat" class="text-xs font-extrabold text-purple-300 mt-1 flex items-center gap-1.5">● 94 Members • Full Control</span>
                 </div>
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                   <i data-lucide="users" class="w-9 h-9 text-purple-300"></i>
@@ -540,11 +581,11 @@
               <button type="button" data-hub-go="train" class="hub-card group text-start rounded-3xl p-6 bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-950 border border-amber-500/40 hover:border-amber-400 flex items-center justify-between gap-4 shadow-xl">
                 <div class="flex flex-col gap-2">
                   <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-black">02 • العمليات اللوجستية</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-black">02 • Train & VIP Logistics</span>
                   </div>
-                  <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-amber-200 transition">قطار التحالف ومقاعد VIP</h3>
-                  <p class="text-xs text-slate-300 leading-relaxed">إشعار قائد قطار اليوم، التدوير الأسبوعي الآلي (+7 أيام)، البحث التلقائي لـ VIP 1–5، وسجل الأسباب.</p>
-                  <span id="hub-train-stat" class="text-xs font-extrabold text-amber-300 mt-1">🚂 قطار اليوم: Fake</span>
+                  <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-amber-200 transition">Alliance Train & VIP</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed">Today’s conductor alert, auto +7d rotation, VIP 1–5 autocomplete search & reason logs.</p>
+                  <span id="hub-train-stat" class="text-xs font-extrabold text-amber-300 mt-1">🚂 Today Train: Fake</span>
                 </div>
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                   <i data-lucide="train-front" class="w-9 h-9 text-amber-300"></i>
@@ -557,39 +598,39 @@
           <div class="flex flex-col gap-2.5">
             <div class="flex items-center gap-2 text-xs font-black text-sky-300 tracking-wide">
               <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-              <span>العمليات التكتيكية والتخطيط</span>
+              <span>Tactical Operations & Planning</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <button type="button" data-hub-go="schedule" class="hub-card group text-start rounded-2xl p-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-rose-500/35 hover:border-rose-400 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
                   <div class="w-11 h-11 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center group-hover:scale-110 transition"><i data-lucide="calendar-clock" class="w-6 h-6"></i></div>
-                  <span class="text-[10px] font-black text-rose-300/80">03 • التوقيت والمنافسة</span>
+                  <span class="text-[10px] font-black text-rose-300/80">03 • Events & VS</span>
                 </div>
                 <div>
-                  <h4 class="text-base font-black text-white">تقويم الفعاليات وVS</h4>
-                  <p class="text-xs text-slate-400 mt-1">الجدول الأسبوعي، حاسبة نقاط VS، ودفتر رصد الخصوم.</p>
+                  <h4 class="text-base font-black text-white">Events & VS Calendar</h4>
+                  <p class="text-xs text-slate-400 mt-1">Weekly Gantt, VS ROI Calculator & Enemy Scouting.</p>
                 </div>
               </button>
 
               <button type="button" data-hub-go="meta" class="hub-card group text-start rounded-2xl p-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-emerald-500/35 hover:border-emerald-400 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
                   <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center group-hover:scale-110 transition"><i data-lucide="shield" class="w-6 h-6"></i></div>
-                  <span class="text-[10px] font-black text-emerald-300/80">04 • التطوير والقيادة</span>
+                  <span class="text-[10px] font-black text-emerald-300/80">04 • Growth & Meta</span>
                 </div>
                 <div>
-                  <h4 class="text-base font-black text-white">نمو Vici والميتا</h4>
-                  <p class="text-xs text-slate-400 mt-1">مصفوفة الضباط، الترحيب بالجدد، ومولد نداءات واتساب.</p>
+                  <h4 class="text-base font-black text-white">Vici Growth & Meta</h4>
+                  <p class="text-xs text-slate-400 mt-1">Officer Matrix, Recruit Onboarding & WhatsApp Alerts.</p>
                 </div>
               </button>
 
               <button type="button" data-hub-go="simulator" class="hub-card group text-start rounded-2xl p-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/35 hover:border-amber-400 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
                   <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center group-hover:scale-110 transition"><i data-lucide="radar" class="w-6 h-6"></i></div>
-                  <span class="text-[10px] font-black text-amber-300/80">05 • الاستخبارات الفورية</span>
+                  <span class="text-[10px] font-black text-amber-300/80">05 • Live Intel</span>
                 </div>
                 <div>
-                  <h4 class="text-base font-black text-white">الرصد والبحث المباشر</h4>
-                  <p class="text-xs text-slate-400 mt-1">مراقبة التحديثات، فلتر المصداقية، ودرج البث السريع.</p>
+                  <h4 class="text-base font-black text-white">Live Intel & Search</h4>
+                  <p class="text-xs text-slate-400 mt-1">Update radar, credibility filter & WhatsApp drawer.</p>
                 </div>
               </button>
             </div>
@@ -599,37 +640,37 @@
           <div class="flex flex-col gap-2.5">
             <div class="flex items-center gap-2 text-xs font-black text-slate-400 tracking-wide">
               <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-              <span>المجتمعات، الأرشيف، والأتمتة</span>
+              <span>Communities, Archive & Automation</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               <button type="button" data-hub-go="community" class="hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-indigo-500/30 hover:border-indigo-400 flex flex-col gap-2">
                 <div class="w-9 h-9 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center"><i data-lucide="messages-square" class="w-5 h-5"></i></div>
-                <h4 class="text-xs font-black text-white">المجتمعات والديسكورد</h4>
-                <p class="text-[11px] text-slate-400">ديسكورد، فيسبوك، وريديت.</p>
+                <h4 class="text-xs font-black text-white">Communities & Discord</h4>
+                <p class="text-[11px] text-slate-400">Discord, Facebook & Reddit.</p>
               </button>
 
               <button type="button" data-hub-go="season" class="hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-sky-500/30 hover:border-sky-400 flex flex-col gap-2">
                 <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5"></i></div>
-                <h4 class="text-xs font-black text-white">المواسم المفروزة</h4>
-                <p class="text-[11px] text-slate-400">Pre-Season إلى Season 3.</p>
+                <h4 class="text-xs font-black text-white">Sorted Seasons</h4>
+                <p class="text-[11px] text-slate-400">Pre-Season to Season 3.</p>
               </button>
 
               <button type="button" data-hub-go="guides" class="hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-amber-500/30 hover:border-amber-400 flex flex-col gap-2">
                 <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></div>
-                <h4 class="text-xs font-black text-white">شروحات المواسم</h4>
-                <p class="text-[11px] text-slate-400">تكتيكات Cryocore والقتال.</p>
+                <h4 class="text-xs font-black text-white">Season Guides</h4>
+                <p class="text-[11px] text-slate-400">Cryocore & combat tactics.</p>
               </button>
 
               <button type="button" data-hub-go="codes" class="hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-emerald-500/30 hover:border-emerald-400 flex flex-col gap-2">
                 <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center"><i data-lucide="gift" class="w-5 h-5"></i></div>
-                <h4 class="text-xs font-black text-white">أكواد الهدايا</h4>
-                <p class="text-[11px] text-slate-400">الأكواد النشطة وطريقة التفعيل.</p>
+                <h4 class="text-xs font-black text-white">Gift Codes</h4>
+                <p class="text-[11px] text-slate-400">Active codes & redemption.</p>
               </button>
 
               <button type="button" data-hub-go="blueprint" data-admin-only="1" class="admin-only hub-card group text-start rounded-2xl p-4 bg-slate-900/90 border border-purple-500/30 hover:border-purple-400 flex flex-col gap-2 col-span-2 sm:col-span-1">
                 <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center"><i data-lucide="terminal" class="w-5 h-5"></i></div>
-                <h4 class="text-xs font-black text-white">بوت 24/7 (Python)</h4>
-                <p class="text-[11px] text-slate-400">أتمتة ديسكورد وواتساب.</p>
+                <h4 class="text-xs font-black text-white">24/7 Bot (Python)</h4>
+                <p class="text-[11px] text-slate-400">Discord & WhatsApp automation.</p>
               </button>
             </div>
           </div>
@@ -640,28 +681,28 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="glass-card rounded-xl p-3.5 flex items-center justify-between">
               <div>
-                <div id="kpi-sources-label" class="text-[11px] text-slate-400">المصادر النشطة</div>
+                <div id="kpi-sources-label" class="text-[11px] text-slate-400">Active Sources</div>
                 <div id="kpi-sources-val" class="text-xl font-black text-white mt-0.5">0 / 0</div>
               </div>
               <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="radio" class="w-5 h-5"></i></div>
             </div>
             <div class="glass-card rounded-xl p-3.5 flex items-center justify-between">
               <div>
-                <div id="kpi-codes-label" class="text-[11px] text-slate-400">أكواد الهدايا</div>
+                <div id="kpi-codes-label" class="text-[11px] text-slate-400">Gift Codes</div>
                 <div id="kpi-codes-val" class="text-xl font-black vici-gold-text mt-0.5">0</div>
               </div>
               <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="gift" class="w-5 h-5"></i></div>
             </div>
             <div class="glass-card rounded-xl p-3.5 flex items-center justify-between">
               <div>
-                <div id="kpi-intel-label" class="text-[11px] text-slate-400">تقارير معتمدة</div>
+                <div id="kpi-intel-label" class="text-[11px] text-slate-400">Verified Reports</div>
                 <div id="kpi-intel-val" class="text-xl font-black text-sky-400 mt-0.5">0</div>
               </div>
               <div class="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
             </div>
             <div class="glass-card rounded-xl p-3.5 flex items-center justify-between">
               <div>
-                <div id="kpi-wa-label" class="text-[11px] text-slate-400">بث مجموعة Vici</div>
+                <div id="kpi-wa-label" class="text-[11px] text-slate-400">Vici Group Feed</div>
                 <div id="kpi-wa-val" class="text-xl font-black text-emerald-400 mt-0.5">0</div>
               </div>
               <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
@@ -675,21 +716,21 @@
                 <input id="deep-search-input" type="text" placeholder="Search all Warline: Sniper Squad news & updates..." class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl ps-9 pe-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
               </div>
               <select id="tier-filter" class="bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500">
-                <option value="all">كل المصادر (رسمي + غير رسمي)</option>
-                <option value="official">المصادر الرسمية فقط</option>
-                <option value="unofficial">غير رسمي ومجتمعي فقط</option>
+                <option value="all">All Sources (Official + Community)</option>
+                <option value="official">Official Sources Only</option>
+                <option value="unofficial">Community / Unofficial Only</option>
               </select>
               <select id="credibility-filter" class="bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 text-xs font-semibold text-amber-300 focus:outline-none focus:border-amber-500">
-                <option value="0">كل مستويات المصداقية</option>
-                <option value="75" selected>المصداقية ≥ 75% (الموصى به)</option>
-                <option value="90">موثق رسمياً ≥ 90%</option>
+                <option value="0">All Credibility Levels</option>
+                <option value="75" selected>Credibility ≥ 75% (Recommended)</option>
+                <option value="90">Officially Verified ≥ 90%</option>
               </select>
               <div id="category-filters" class="flex items-center gap-1 text-[11px] flex-wrap">
-                <button data-cat="all" class="cat-btn px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">الكل</button>
-                <button data-cat="code" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">أكواد</button>
-                <button data-cat="event" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">أحداث</button>
-                <button data-cat="update" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">تحديثات</button>
-                <button data-cat="leak" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">تسريبات</button>
+                <button data-cat="all" class="cat-btn px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">All</button>
+                <button data-cat="code" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Codes</button>
+                <button data-cat="event" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Events</button>
+                <button data-cat="update" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Updates</button>
+                <button data-cat="leak" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Leaks</button>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5" id="sources-bar"></div>
@@ -705,15 +746,15 @@
                 <div class="flex items-center justify-between mb-2">
                   <h2 id="ui-pipeline-title" class="text-sm font-bold text-white flex items-center gap-2">
                     <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
-                    سجل الزاحف والمطابقة
+                    Crawler & Match Log
                   </h2>
-                  <span id="pipeline-status" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">نشط</span>
+                  <span id="pipeline-status" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Active</span>
                 </div>
                 <div class="grid grid-cols-4 gap-1 text-center text-[10px] mb-2.5">
-                  <div id="step-1" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">1. زحف</div>
-                  <div id="step-2" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">2. مطابقة</div>
-                  <div id="step-3" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">3. تقييم</div>
-                  <div id="step-4" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">4. نشر</div>
+                  <div id="step-1" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">1. Crawl</div>
+                  <div id="step-2" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">2. Match</div>
+                  <div id="step-3" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">3. Score</div>
+                  <div id="step-4" class="p-1.5 rounded bg-slate-800/70 border border-slate-700/70">4. Publish</div>
                 </div>
                 <div id="crawler-log" dir="ltr" class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 h-28 overflow-y-auto custom-scroll font-mono text-[10px] text-emerald-400/90 space-y-1"></div>
               </div>
@@ -721,50 +762,50 @@
               <div class="glass-card rounded-2xl p-4">
                 <h2 id="ui-ingest-title" class="text-sm font-bold text-white flex items-center gap-2 mb-1.5">
                   <i data-lucide="terminal" class="w-4 h-4 text-sky-400"></i>
-                  فحص ومطابقة خبر يدوي
+                  Manual News Check & Match
                 </h2>
                 <form id="custom-ingest-form" data-admin-only="1" class="flex flex-col gap-2">
                   <div class="grid grid-cols-2 gap-2">
                     <select id="custom-source" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                      <option value="discord">Discord الرسمي</option>
-                      <option value="facebook">Facebook الرسمي</option>
-                      <option value="youtube">YouTube الرسمي</option>
-                      <option value="reddit">Reddit الرسمي</option>
-                      <option value="creators">يوتيوبرز (غير رسمي)</option>
+                      <option value="discord">Official Discord</option>
+                      <option value="facebook">Official Facebook</option>
+                      <option value="youtube">Official YouTube</option>
+                      <option value="reddit">Official Reddit</option>
+                      <option value="creators">YouTubers (Unofficial)</option>
                       <option value="community">AppMagic / SocialPeta</option>
                     </select>
                     <select id="custom-category" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                      <option value="code">كود هدية</option>
-                      <option value="event">حدث جديد</option>
-                      <option value="update">تحديث / باتش</option>
-                      <option value="leak">تسريب</option>
+                      <option value="code">Gift Code</option>
+                      <option value="event">New Event</option>
+                      <option value="update">Update / Patch</option>
+                      <option value="leak">Leak</option>
                     </select>
                   </div>
                   <textarea id="custom-raw-text" rows="3" placeholder="Paste any Warline: Sniper Squad post to verify & publish..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-500"></textarea>
-                  <button id="ui-ingest-btn" type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">مطابقة ونشر لمجموعة Vici</button>
+                  <button id="ui-ingest-btn" type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">Match & Publish to Vici</button>
                 </form>
               </div>
 
               <div class="glass-card rounded-2xl p-4">
                 <h2 id="ui-links-title" class="text-sm font-bold text-white flex items-center gap-2 mb-2">
                   <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
-                  القنوات الرسمية لـ Warline: Sniper Squad
+                  Official Warline: Sniper Squad Channels
                 </h2>
                 <div class="flex flex-col gap-1.5 text-xs">
                   <a href="https://discord.gg/vzbAHgDfCD" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60">
-                    <span>💬 Discord الرسمي</span><span class="text-indigo-400">فتح ↗</span>
+                    <span>💬 Official Discord</span><span class="text-indigo-400">Open ↗</span>
                   </a>
                   <a href="https://www.facebook.com/WarlineOfficial/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60">
-                    <span>📘 Facebook الرسمي</span><span class="text-blue-400">فتح ↗</span>
+                    <span>📘 Official Facebook</span><span class="text-blue-400">Open ↗</span>
                   </a>
                   <a href="https://www.youtube.com/@WarlineOfficial" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60">
-                    <span>▶️ YouTube (@WarlineOfficial)</span><span class="text-red-400">فتح ↗</span>
+                    <span>▶️ YouTube (@WarlineOfficial)</span><span class="text-red-400">Open ↗</span>
                   </a>
                   <a href="https://www.reddit.com/r/WarlineOfficial/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60">
-                    <span>🟠 Reddit (r/WarlineOfficial)</span><span class="text-orange-400">فتح ↗</span>
+                    <span>🟠 Reddit (r/WarlineOfficial)</span><span class="text-orange-400">Open ↗</span>
                   </a>
                   <a href="https://play.google.com/store/apps/eventdetails/4830744309769192076" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60">
-                    <span>❄️ Operation Ragnarok (Google Play)</span><span class="text-emerald-400">فتح ↗</span>
+                    <span>❄️ Operation Ragnarok (Google Play)</span><span class="text-emerald-400">Open ↗</span>
                   </a>
                 </div>
               </div>
@@ -777,14 +818,14 @@
           <div class="glass-card rounded-2xl p-5 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 id="comm-title" class="text-lg font-extrabold text-white">مركز المجتمعات والقنوات الرسمية — Warline: Sniper Squad</h2>
+                <h2 id="comm-title" class="text-lg font-extrabold text-white">Official Communities & Channels Hub — Warline: Sniper Squad</h2>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Discord • Facebook • Instagram • Reddit</span>
               </div>
-              <p id="comm-subtitle" class="text-xs text-slate-300 mt-1">تلخيص منشورات Discord وFacebook وInstagram وReddit مع إرفاق رابط المصدر أسفل كل منشور وتوجيهه لقسمه المعني.</p>
+              <p id="comm-subtitle" class="text-xs text-slate-300 mt-1">Summaries from Discord, Facebook, Instagram & Reddit with source links routed to each section.</p>
             </div>
             <button id="btn-share-comm-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              <span>مشاركة ملخص المجتمعات على واتساب</span>
+              <span>Share Community Summary on WA</span>
             </button>
           </div>
 
@@ -792,23 +833,23 @@
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             <a href="https://discord.gg/vzbAHgDfCD" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 border border-indigo-500/30 hover:border-indigo-400 transition flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0"><i data-lucide="hash" class="w-4 h-4"></i></div>
-              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Discord الرسمي</div><div class="text-[10px] text-indigo-300 truncate">vzbAHgDfCD ↗</div></div>
+              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Official Discord</div><div class="text-[10px] text-indigo-300 truncate">vzbAHgDfCD ↗</div></div>
             </a>
             <a href="https://www.facebook.com/WarlineOfficial/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 border border-blue-500/30 hover:border-blue-400 transition flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0"><i data-lucide="facebook" class="w-4 h-4"></i></div>
-              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Facebook الرسمي</div><div class="text-[10px] text-blue-300 truncate">@WarlineOfficial ↗</div></div>
+              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Official Facebook</div><div class="text-[10px] text-blue-300 truncate">@WarlineOfficial ↗</div></div>
             </a>
             <a href="https://www.reddit.com/r/WarlineOfficial/new/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 border border-orange-500/30 hover:border-orange-400 transition flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-300 flex items-center justify-center shrink-0"><i data-lucide="message-square" class="w-4 h-4"></i></div>
-              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Reddit الرسمي</div><div class="text-[10px] text-orange-300 truncate">r/WarlineOfficial ↗</div></div>
+              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Official Reddit</div><div class="text-[10px] text-orange-300 truncate">r/WarlineOfficial ↗</div></div>
             </a>
             <a href="https://www.youtube.com/@WarlineOfficial" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 border border-red-500/30 hover:border-red-400 transition flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center shrink-0"><i data-lucide="youtube" class="w-4 h-4"></i></div>
-              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">YouTube الرسمي</div><div class="text-[10px] text-red-300 truncate">@WarlineOfficial ↗</div></div>
+              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Official YouTube</div><div class="text-[10px] text-red-300 truncate">@WarlineOfficial ↗</div></div>
             </a>
             <a href="https://warline.powerfantasygames.com/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-3 border border-pink-500/30 hover:border-pink-400 transition flex items-center gap-2.5 col-span-2 sm:col-span-1">
               <div class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center shrink-0"><i data-lucide="instagram" class="w-4 h-4"></i></div>
-              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Instagram & الموقع</div><div class="text-[10px] text-pink-300 truncate">Socials Hub ↗</div></div>
+              <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">Instagram & Website</div><div class="text-[10px] text-pink-300 truncate">Socials Hub ↗</div></div>
             </a>
           </div>
 
@@ -817,9 +858,9 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                 <i data-lucide="hash" class="w-4 h-4 text-indigo-400"></i>
-                خريطة قنوات Discord الرسمية وتوجيهها لأقسام المحاكي
+                Discord Channels Routing Map
               </h3>
-              <span class="text-[11px] text-slate-400">للقراءة الآلية الكاملة لقنوات Discord الخاصة: أضف Bot Token في تبويب بوت 24/7</span>
+              <span class="text-[11px] text-slate-400">For full automated private Discord channel reading: add Bot Token in the 24/7 Bot tab.</span>
             </div>
             <div id="discord-channels-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
           </div>
@@ -827,14 +868,14 @@
           <!-- Community Feed Filter + Quick Importer -->
           <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button data-comm="all" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950">الكل</button>
+              <button data-comm="all" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950">All</button>
               <button data-comm="discord" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Discord</button>
               <button data-comm="facebook" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Facebook</button>
               <button data-comm="instagram" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Instagram</button>
               <button data-comm="reddit" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Reddit</button>
               <button data-comm="youtube" class="comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">YouTube</button>
             </div>
-            <button id="btn-toggle-comm-import" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-200 text-xs font-bold transition">+ تلخيص وتوجيه منشور من Discord / FB / IG</button>
+            <button id="btn-toggle-comm-import" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-200 text-xs font-bold transition">+ Summarize & Route Post from Discord / FB / IG</button>
           </div>
 
           <form id="comm-import-form" data-admin-only="1" class="hidden glass-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5 border border-indigo-500/30">
@@ -846,12 +887,12 @@
             </select>
             <input id="comm-imp-url" type="url" placeholder="Source URL..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
             <select id="comm-imp-route" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-              <option value="event">توجيه إلى: تقويم الفعاليات</option>
-              <option value="code">توجيه إلى: أكواد الهدايا</option>
-              <option value="update">توجيه إلى: شروحات المواسم</option>
-              <option value="guide">توجيه إلى: المجتمعات فقط</option>
+              <option value="event">Route to: Event Calendar</option>
+              <option value="code">Route to: Gift Codes</option>
+              <option value="update">Route to: Season Guides</option>
+              <option value="guide">Route to: Communities Only</option>
             </select>
-            <button type="submit" class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">تلخيص ونشر مع المصدر ✓</button>
+            <button type="submit" class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">Summarize & Publish ✓</button>
             <textarea id="comm-imp-text" rows="2" placeholder="Paste post text from Discord, Facebook, or Instagram here..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white" required></textarea>
           </form>
 
@@ -859,28 +900,28 @@
           <div id="community-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- TAB 2: Game-Accurate Weekly Event Calendar (تقويم الفعاليات) + Live Sync + VS -->
+        <!-- TAB 2: Game-Accurate Weekly Event Calendar (Event Calendar) + Live Sync + VS -->
         <section id="view-schedule" class="hidden flex flex-col gap-4">
           <!-- In-Game Event Timeline Header & Sync Bar -->
           <div class="glass-card rounded-2xl p-5 border border-amber-500/30 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div class="flex items-center gap-2.5 flex-wrap">
-                  <h2 id="sched-title" class="text-lg font-extrabold text-white">تقويم الفعاليات الأسبوعي — Warline: Sniper Squad</h2>
+                  <h2 id="sched-title" class="text-lg font-extrabold text-white">Weekly Event Calendar — Warline: Sniper Squad</h2>
                   <span id="live-utc-clock" dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-slate-950 border border-amber-500/40 font-mono text-xs font-black text-amber-300">UTC --:--:--</span>
                   <span id="sched-tz-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30"></span>
-                  <span id="gantt-last-sync" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">مزامنة تلقائية نشطة</span>
+                  <span id="gantt-last-sync" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Auto-Sync Active</span>
                 </div>
-                <p id="sched-subtitle" class="text-xs text-slate-300 mt-1">مطابق لتقويم اللعبة (فعالية الخصومات • فعاليات الغزو • فعالية خاصة) مع مزامنة مستمرة وأزرار مشاركة واتساب.</p>
+                <p id="sched-subtitle" class="text-xs text-slate-300 mt-1">Synced with the in-game calendar (Discounts • Conquest • Special Events) with WhatsApp sharing.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button id="btn-share-gantt-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
                   <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                  <span id="lbl-share-gantt">مشاركة جدول الفعاليات على واتساب</span>
+                  <span id="lbl-share-gantt">Share Event Calendar on WA</span>
                 </button>
                 <button id="btn-export-ics" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
                   <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
-                  <span id="lbl-export-ics">تصدير تقويم الهاتف (.ics)</span>
+                  <span id="lbl-export-ics">Export Phone Calendar (.ics)</span>
                 </button>
               </div>
             </div>
@@ -888,11 +929,11 @@
             <!-- Filter & Server Sync Controls -->
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <div class="flex flex-col gap-1">
-                <label class="text-[10px] text-slate-400 font-bold" id="lbl-sync-server">السيرفر</label>
+                <label class="text-[10px] text-slate-400 font-bold" id="lbl-sync-server">Server</label>
                 <input id="sync-server-input" type="text" value="#15" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-[10px] text-slate-400 font-bold" id="sched-reset-lbl">تصفير السيرفر (UTC)</label>
+                <label class="text-[10px] text-slate-400 font-bold" id="sched-reset-lbl">Server Reset (UTC)</label>
                 <select id="server-reset-select" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300 focus:outline-none">
                   <option value="0">00:00 UTC</option>
                   <option value="2">02:00 UTC</option>
@@ -900,9 +941,9 @@
                 </select>
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-[10px] text-slate-400 font-bold" id="sched-vsday-lbl">مزامنة يوم VS</label>
+                <label class="text-[10px] text-slate-400 font-bold" id="sched-vsday-lbl">Sync VS Day</label>
                 <select id="vs-day-select" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-emerald-300 focus:outline-none">
-                  <option value="auto">تلقائي (حسب اليوم)</option>
+                  <option value="auto">Auto (By Day)</option>
                   <option value="1">Day 1: Gather Intel</option>
                   <option value="2">Day 2: Base Expansion</option>
                   <option value="3">Day 3: Tech Advance</option>
@@ -913,16 +954,16 @@
                 </select>
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-[10px] text-slate-400 font-bold" id="lbl-gantt-filter">عامل تصفية الفعاليات</label>
+                <label class="text-[10px] text-slate-400 font-bold" id="lbl-gantt-filter">Event Filter</label>
                 <select id="gantt-cat-filter" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-sky-300 focus:outline-none">
-                  <option value="all">كل الفعاليات</option>
-                  <option value="discount">فعالية الخصومات</option>
-                  <option value="conquest">فعاليات الغزو</option>
-                  <option value="special">فعالية خاصة</option>
+                  <option value="all">All Events</option>
+                  <option value="discount">Discount & Pass Events</option>
+                  <option value="conquest">Conquest Events</option>
+                  <option value="special">Special Events</option>
                 </select>
               </div>
               <div class="flex flex-col gap-1 justify-end col-span-2 sm:col-span-1">
-                <button id="btn-toggle-add-event" data-admin-only="1" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">+ إضافة / مزامنة فعالية</button>
+                <button id="btn-toggle-add-event" data-admin-only="1" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">+ Add / Sync Event</button>
               </div>
             </div>
 
@@ -931,27 +972,27 @@
               <input id="new-ev-name" type="text" placeholder="New event name..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
               <input id="new-ev-time" type="text" placeholder="Event time (e.g. 20:00 UTC)..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               <select id="new-ev-cat" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                <option value="discount">فعالية الخصومات</option>
-                <option value="conquest">فعاليات الغزو</option>
-                <option value="special">فعالية خاصة</option>
+                <option value="discount">Discount & Pass Events</option>
+                <option value="conquest">Conquest Events</option>
+                <option value="special">Special Events</option>
               </select>
-              <button type="submit" class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">حفظ ومزامنة ✓</button>
+              <button type="submit" class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">Save & Sync ✓</button>
               <input id="new-ev-desc" type="text" placeholder="Event description & details for members..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               <select id="new-ev-start" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                <option value="0">من الإثنين (07/12)</option>
-                <option value="1">من الثلاثاء (08/12)</option>
-                <option value="2" selected>من الأربعاء (09/12)</option>
-                <option value="3">من الخميس (10/12)</option>
-                <option value="4">من الجمعة (11/12)</option>
-                <option value="5">من السبت (12/12)</option>
-                <option value="6">من الأحد (13/12)</option>
+                <option value="0">From Mon (12/07)</option>
+                <option value="1">From Tue (12/08)</option>
+                <option value="2" selected>From Wed (12/09)</option>
+                <option value="3">From Thu (12/10)</option>
+                <option value="4">From Fri (12/11)</option>
+                <option value="5">From Sat (12/12)</option>
+                <option value="6">From Sun (12/13)</option>
               </select>
               <select id="new-ev-end" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                <option value="2">إلى الأربعاء (09/12)</option>
-                <option value="3">إلى الخميس (10/12)</option>
-                <option value="4">إلى الجمعة (11/12)</option>
-                <option value="5">إلى السبت (12/12)</option>
-                <option value="6" selected>إلى الأحد (13/12)</option>
+                <option value="2">To Wed (12/09)</option>
+                <option value="3">To Thu (12/10)</option>
+                <option value="4">To Fri (12/11)</option>
+                <option value="5">To Sat (12/12)</option>
+                <option value="6" selected>To Sun (12/13)</option>
               </select>
             </form>
           </div>
@@ -967,7 +1008,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="glass-card rounded-2xl p-4 border border-amber-500/30 flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-slate-400" id="lbl-local-reset">موعد التصفير اليومي بتوقيتك</div>
+                <div class="text-[11px] text-slate-400" id="lbl-local-reset">Daily Reset in Your Local Time</div>
                 <div id="val-local-reset" class="text-lg font-black text-white mt-0.5">--:--</div>
                 <div id="val-reset-countdown" class="text-xs font-bold text-amber-300 mt-0.5">--:--:--</div>
               </div>
@@ -976,7 +1017,7 @@
 
             <div class="glass-card rounded-2xl p-4 border border-emerald-500/30 flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-slate-400" id="lbl-active-vs">مرحلة VS (Tactical Rivalry) الحالية</div>
+                <div class="text-[11px] text-slate-400" id="lbl-active-vs">Current VS (Tactical Rivalry) Stage</div>
                 <div id="val-active-vs-title" class="text-base font-black text-emerald-300 mt-0.5">--</div>
                 <div id="val-active-vs-sub" class="text-[11px] text-slate-300 mt-0.5">--</div>
               </div>
@@ -985,8 +1026,8 @@
 
             <div class="glass-card rounded-2xl p-4 border border-sky-500/30 flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-slate-400" id="lbl-weekly-reset">تصفير Legend Rankings الأسبوعي</div>
-                <div id="val-weekly-reset" class="text-base font-black text-sky-300 mt-0.5">الإثنين 00:00</div>
+                <div class="text-[11px] text-slate-400" id="lbl-weekly-reset">Weekly Legend Rankings Reset</div>
+                <div id="val-weekly-reset" class="text-base font-black text-sky-300 mt-0.5">Monday 00:00</div>
                 <div id="val-weekly-countdown" class="text-xs font-bold text-slate-300 mt-0.5">--</div>
               </div>
               <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="trophy" class="w-6 h-6"></i></div>
@@ -998,9 +1039,9 @@
             <div class="flex items-center justify-between flex-wrap gap-2">
               <h3 id="lbl-vs-7day-head" class="text-sm font-extrabold text-white flex items-center gap-2">
                 <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
-                جدول أيام Tactical Rivalry (VS) السبعة — دليل 7.2M+ نقطة
+                7-Day Tactical Rivalry (VS) Schedule — 7.2M+ Points Guide
               </h3>
-              <button id="btn-share-vs-today" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">مشاركة أوامر اليوم على واتساب ↗</button>
+              <button id="btn-share-vs-today" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">Share Today Orders on WA ↗</button>
             </div>
             <div id="vs-7day-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"></div>
           </div>
@@ -1011,37 +1052,37 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
-                  حاسبة نقاط VS وترشيد الموارد (Tactical Rivalry ROI)
+                  VS Points & Resource ROI Calculator
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">أدخل مخزونك الحالي لتقدير نقاطك وتحديد اليوم الأمثل لصرف كل مورد دون هدر.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Enter your current inventory to estimate VS points and pick the optimal spend day.</p>
               </div>
               <div class="flex items-center gap-2">
                 <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-xs">
-                  <span class="text-slate-400">النقاط المقدّرة: </span>
+                  <span class="text-slate-400">Estimated Points: </span>
                   <strong id="vs-calc-total" class="text-emerald-300 font-black">0</strong>
                 </div>
-                <button id="btn-share-vscalc-wa" class="px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">مشاركة خطتي على واتساب ↗</button>
+                <button id="btn-share-vscalc-wa" class="px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">Share My VS Plan WA ↗</button>
               </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-sky-300">مهام رادار / جمع (اليوم 1)</label>
+                <label class="text-[11px] font-bold text-sky-300">Radar / Gather Tasks (Day 1)</label>
                 <input id="calc-radar" type="number" min="0" value="15" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-amber-300">تسريع بناء - ساعات (اليوم 2)</label>
+                <label class="text-[11px] font-bold text-amber-300">Construction Speedups - Hrs (Day 2)</label>
                 <input id="calc-build" type="number" min="0" value="48" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-purple-300">تسريع أبحاث - ساعات (اليوم 3)</label>
+                <label class="text-[11px] font-bold text-purple-300">Research Speedups - Hrs (Day 3)</label>
                 <input id="calc-tech" type="number" min="0" value="60" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-rose-300">شظايا / شارات ضباط (اليوم 4)</label>
+                <label class="text-[11px] font-bold text-rose-300">Officer Shards / Badges (Day 4)</label>
                 <input id="calc-officer" type="number" min="0" value="40" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-emerald-300">تسريع تدريب - ساعات (اليوم 5)</label>
+                <label class="text-[11px] font-bold text-emerald-300">Training Speedups - Hrs (Day 5)</label>
                 <input id="calc-train" type="number" min="0" value="72" class="vs-calc-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
               </div>
             </div>
@@ -1069,11 +1110,11 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="crosshair" class="w-4 h-4 text-rose-400"></i>
-                  دفتر رصد الخصم في VS (Enemy Scouting Log)
+                  Enemy VS Scouting Log
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">تدوين نقاط التحالف المنافس وساعات ذروته (UTC) لتنسيق توقيت الحسم قبل 00:00 UTC.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Log enemy alliance scores and peak UTC hours to coordinate the final push before 00:00 UTC.</p>
               </div>
-              <button id="btn-share-scout-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">مشاركة رصد الخصم واتساب ↗</button>
+              <button id="btn-share-scout-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">Share Enemy Scout on WA ↗</button>
             </div>
             <form id="enemy-scout-form" data-admin-only="1" class="grid grid-cols-2 sm:grid-cols-6 gap-2 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
               <input id="sc-enemy-name" type="text" placeholder="Enemy alliance name..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
@@ -1084,7 +1125,7 @@
               <input id="sc-vici-pts" type="number" min="0" step="0.1" placeholder="Vici Score (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-emerald-300 font-bold" required />
               <input id="sc-enemy-pts" type="number" min="0" step="0.1" placeholder="Enemy Score (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-rose-300 font-bold" required />
               <input id="sc-peak-utc" type="text" placeholder="Enemy peak (e.g. 21:00 UTC)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              <button type="submit" class="py-1.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-extrabold transition">+ تسجيل رصد</button>
+              <button type="submit" class="py-1.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-extrabold transition">+ Log Scout</button>
             </form>
             <div id="enemy-scout-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
           </div>
@@ -1094,8 +1135,8 @@
         <section id="view-season" class="hidden flex flex-col gap-4">
           <div class="glass-card rounded-2xl p-5 border border-amber-500/30 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 id="s-guide-title" class="text-lg font-extrabold text-white">الأقسام المفروزة للمواسم — Warline: Sniper Squad</h2>
-              <p id="s-guide-subtitle" class="text-xs text-slate-300 mt-1">اضغط على أي موسم لفتح ملفه الكامل: الأحداث، الباتشات، الأسلحة، القادة، واستراتيجية تحالف Vici.</p>
+              <h2 id="s-guide-title" class="text-lg font-extrabold text-white">Season Archive — Warline: Sniper Squad</h2>
+              <p id="s-guide-subtitle" class="text-xs text-slate-300 mt-1">Click any season to open its full dossier: events, patches, weapons, leaders, and Vici strategy.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               <div class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-amber-500/30 flex items-center gap-2 text-xs">
@@ -1105,11 +1146,11 @@
               </div>
               <button id="btn-share-season-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                <span>مشاركة ملف الموسم على واتساب</span>
+                <span>Share Season File on WA</span>
               </button>
               <button id="btn-broadcast-season" data-admin-only="1" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                <span id="s-broadcast-btn-label">بث للمجموعة</span>
+                <span id="s-broadcast-btn-label">Broadcast to Group</span>
               </button>
             </div>
           </div>
@@ -1120,8 +1161,8 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">PRE-SEASON</span>
                 <span class="text-[11px] text-slate-400">Jul – Aug 2026</span>
               </div>
-              <h3 class="text-sm font-extrabold text-white">ما قبل المواسم (V1.1 – V1.2)</h3>
-              <p class="text-[11px] text-slate-400">التأسيس، Unity Cache، Admin Guide، وبداية Tactical Rivalry.</p>
+              <h3 class="text-sm font-extrabold text-white">Pre-Season (V1.1 – V1.2)</h3>
+              <p class="text-[11px] text-slate-400">Foundation, Unity Cache, Admin Guide, and early Tactical Rivalry.</p>
             </button>
 
             <button id="btn-select-s1" class="text-start glass-card rounded-2xl p-4 border transition flex flex-col gap-1.5">
@@ -1129,17 +1170,17 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">SEASON 1</span>
                 <span class="text-[11px] text-slate-400">Sep – Nov 2026</span>
               </div>
-              <h3 class="text-sm font-extrabold text-white">الموسم الأول (V1.3 – V1.4)</h3>
-              <p class="text-[11px] text-slate-400">Eye of the Storm، Frostfall 20v20، Ravenfall، وSpectral Front.</p>
+              <h3 class="text-sm font-extrabold text-white">Season 1 (V1.3 – V1.4)</h3>
+              <p class="text-[11px] text-slate-400">Eye of the Storm, Frostfall 20v20, Ravenfall, and Spectral Front.</p>
             </button>
 
             <button id="btn-select-s2" class="text-start glass-card rounded-2xl p-4 border-2 border-amber-400 bg-amber-500/10 transition flex flex-col gap-1.5">
               <div class="flex items-center justify-between w-full">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-slate-950">SEASON 2 (الحالي)</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-slate-950">SEASON 2 (Current)</span>
                 <span class="text-[11px] font-bold text-amber-300">27 Nov – 25 Dec</span>
               </div>
-              <h3 class="text-sm font-extrabold text-white">الموسم الثاني (V1.5.01–02)</h3>
-              <p class="text-[11px] text-slate-300">Operation Ragnarok (Cryocore)، Thermospires، وArctic Reels.</p>
+              <h3 class="text-sm font-extrabold text-white">Season 2 (V1.5.01–02)</h3>
+              <p class="text-[11px] text-slate-300">Operation Ragnarok (Cryocore), Thermospires, and Arctic Reels.</p>
             </button>
 
             <button id="btn-select-s3" class="text-start glass-card rounded-2xl p-4 border transition flex flex-col gap-1.5">
@@ -1147,8 +1188,8 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">SEASON 3 RADAR</span>
                 <span class="text-[11px] text-slate-400">Post-Dec 25</span>
               </div>
-              <h3 class="text-sm font-extrabold text-white">رادار الموسم الثالث (قيد الرصد)</h3>
-              <p class="text-[11px] text-slate-400">مراقبة تسريبات وإعلانات ما بعد 25 ديسمبر وتجهيز موارد Vici.</p>
+              <h3 class="text-sm font-extrabold text-white">Season 3 Radar (Monitoring)</h3>
+              <p class="text-[11px] text-slate-400">Tracking post-Dec 25 leaks & announcements and preparing Vici resources.</p>
             </button>
           </div>
 
@@ -1160,22 +1201,22 @@
           <div class="glass-card rounded-2xl p-5 border border-amber-500/30 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 id="guides-title" class="text-lg font-extrabold text-white">شروحات المواسم الموسّعة خطوة بخطوة — Warline: Sniper Squad</h2>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">تحديث أولاً بأول</span>
+                <h2 id="guides-title" class="text-lg font-extrabold text-white">Step-by-Step Season Walkthroughs — Warline: Sniper Squad</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Live Updated</span>
               </div>
-              <p id="guides-subtitle" class="text-xs text-slate-300 mt-1">دليل احترافي شامل يشرح آليات كل موسم، ماذا تحفظ ومتى تصرف، وتكتيكات السيطرة في الخريطة.</p>
+              <p id="guides-subtitle" class="text-xs text-slate-300 mt-1">Comprehensive tactical guide covering season mechanics, save/spend timing, and map control.</p>
             </div>
             <button id="btn-share-full-guide-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              <span>مشاركة الشرح الكامل على واتساب</span>
+              <span>Share Full Guide on WA</span>
             </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button data-gseason="s2" class="gseason-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition">❄️ شرح الموسم 2 (Operation Ragnarok — الحالي)</button>
-            <button data-gseason="s1" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">⚡ شرح الموسم 1 (Eye of the Storm & Ravenfall)</button>
-            <button data-gseason="s0" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🛡️ شرح ما قبل المواسم (التأسيس والـ 104)</button>
-            <button data-gseason="s3" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔭 خطة الاستعداد للموسم 3</button>
+            <button data-gseason="s2" class="gseason-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition">❄️ Season 2 Guide (Operation Ragnarok — Current)</button>
+            <button data-gseason="s1" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">⚡ Season 1 Guide (Eye of the Storm & Ravenfall)</button>
+            <button data-gseason="s0" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🛡️ Pre-Season Guide (Foundation & 104)</button>
+            <button data-gseason="s3" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔭 Season 3 Prep Plan</button>
           </div>
 
           <div id="guides-content-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -1185,12 +1226,12 @@
         <section id="view-meta" class="hidden flex flex-col gap-4">
           <div class="glass-card rounded-2xl p-5 border border-amber-500/30 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-lg font-extrabold text-white">مركز نمو تحالف Vici والتكتيك الاحترافي — Warline: Sniper Squad</h2>
-              <p class="text-xs text-slate-300 mt-1">أدوات قيادة التحالف، مخطط التشكيلة (5 خانات)، قائمة النمو اليومية، ومولد إعلانات الواتساب.</p>
+              <h2 class="text-lg font-extrabold text-white">Vici Alliance Growth & Tactics Center</h2>
+              <p class="text-xs text-slate-300 mt-1">Alliance leadership tools, 5-slot squad planner, daily growth checklist, and announcement generator.</p>
             </div>
             <button id="btn-share-meta-wa" class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              مشاركة النشرة الكاملة على واتساب
+              Share Full Brief on WA
             </button>
           </div>
 
@@ -1199,17 +1240,17 @@
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="crosshair" class="w-4 h-4 text-amber-400"></i>
-                  <span id="squad-sim-title">مخطط تشكيلة الـ 5 خانات ونظام المضادات</span>
+                  <span id="squad-sim-title">5-Slot Squad Formation & Counter System</span>
                 </h3>
                 <select id="squad-stage-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-amber-300">
-                  <option value="early">البداية (Early Game: دبابات)</option>
-                  <option value="mid">المتوسط (Mid/Late: تحوّل للطائرات)</option>
-                  <option value="ragnarok">الموسم 2 (Operation Ragnarok)</option>
+                  <option value="early">Early Game: Tanks</option>
+                  <option value="mid">Mid/Late: Aircraft Shift</option>
+                  <option value="ragnarok">Season 2 (Operation Ragnarok)</option>
                 </select>
               </div>
               <div id="squad-formation-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
               <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span id="squad-counter-note" class="text-slate-300">نظام المضادات: حجر-ورقة-مقص بين الدبابات والطائرات والمشاة — ركّز طاقتك على أعلى 5 ضباط فقط.</span>
+                <span id="squad-counter-note" class="text-slate-300">Counter system: Rock-Paper-Scissors (Tanks / Aircraft / Infantry) — focus strictly on your top 5 officers.</span>
                 <button id="btn-share-squad-wa" class="px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] font-bold transition">WhatsApp ↗</button>
               </div>
             </div>
@@ -1218,12 +1259,12 @@
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
-                  <span id="growth-check-title">قائمة نمو تحالف Vici (يومي)</span>
+                  <span id="growth-check-title">Vici Daily Growth Checklist</span>
                 </h3>
                 <span id="growth-progress-badge" class="text-xs font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">0/6</span>
               </div>
               <div id="alliance-checklist" class="flex flex-col gap-2"></div>
-              <button id="btn-share-growth-wa" class="w-full py-2 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/30 text-[#25D366] text-xs font-extrabold transition">مشاركة تذكير النمو لمجموعة Vici ↗</button>
+              <button id="btn-share-growth-wa" class="w-full py-2 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/30 text-[#25D366] text-xs font-extrabold transition">Share Growth Reminder to Vici ↗</button>
             </div>
           </div>
 
@@ -1231,19 +1272,19 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                 <i data-lucide="megaphone" class="w-4 h-4 text-amber-400"></i>
-                <span id="ann-gen-title">مولّد إعلانات تحالف Vici الجاهزة للواتساب</span>
+                <span id="ann-gen-title">Vici WhatsApp Announcement Generator</span>
               </h3>
               <div class="flex flex-wrap gap-1.5">
-                <button data-ann="ragnarok" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-bold">❄️ نداء Cryocore</button>
-                <button data-ann="donations" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">⚡ قاعدة التبرع والذهب</button>
-                <button data-ann="vs" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">⚔️ أوامر VS اليومية</button>
-                <button data-ann="recruit" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">🛡️ تجنيد Vici</button>
+                <button data-ann="ragnarok" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-bold">❄️ Cryocore Call</button>
+                <button data-ann="donations" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">⚡ Energy vs Gold Rule</button>
+                <button data-ann="vs" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">⚔️ Daily VS Orders</button>
+                <button data-ann="recruit" class="ann-tpl-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">🛡️ Vici Recruitment</button>
               </div>
             </div>
             <textarea id="ann-preview-text" rows="4" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed"></textarea>
             <div class="flex items-center justify-end gap-2">
-              <button id="btn-copy-ann" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">نسخ الإعلان</button>
-              <button id="btn-share-ann-wa" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">إرسال إلى واتساب ↗</button>
+              <button id="btn-copy-ann" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">Copy Announcement</button>
+              <button id="btn-share-ann-wa" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">Send to WhatsApp ↗</button>
             </div>
           </div>
 
@@ -1253,9 +1294,9 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="user-plus" class="w-4 h-4 text-sky-400"></i>
-                  بطاقة ترحيب وتوجيه الأعضاء الجدد (New Recruit Onboarding)
+                  New Recruit Onboarding Card
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">رسالة جاهزة تشرح للعضو الجديد قواعد التبرع بالطاقة، أولوية الـ 5 ضباط، ونظام القطار.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Ready-to-send welcome brief covering Energy donations, Top 5 officers priority, and the Train system.</p>
               </div>
               <div class="flex items-center gap-2">
                 <input id="onb-recruit-name" type="text" placeholder="New member name (optional)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white w-44" />
@@ -1268,8 +1309,8 @@
             </div>
             <textarea id="onb-preview-text" rows="4" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed"></textarea>
             <div class="flex items-center justify-end gap-2">
-              <button id="btn-copy-onb" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">نسخ الترحيب</button>
-              <button id="btn-share-onb-wa" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">إرسال الترحيب واتساب ↗</button>
+              <button id="btn-copy-onb" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">Copy Welcome</button>
+              <button id="btn-share-onb-wa" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">Send Welcome WA ↗</button>
             </div>
           </div>
 
@@ -1281,16 +1322,16 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="swords" class="w-4 h-4 text-sky-400"></i>
-                  مصفوفة الضباط والتشكيلات المضادة (Warline: Sniper Squad)
+                  Officer Pairings & Counter Matrix
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">ثنائيات الضباط الموثقة والأسلحة المميزة (Signature Armaments) حسب نوع المهمة.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Verified officer duos and Signature Armaments by mission type.</p>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button data-omf="all" class="omf-btn px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-xs font-extrabold">الكل</button>
-                <button data-omf="fortress" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">اقتحام الحصون</button>
-                <button data-omf="defense" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">الدفاع</button>
-                <button data-omf="arctic" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">الصيد القطبي / S2</button>
-                <button data-omf="coalition" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">حرب التحالفات VS</button>
+                <button data-omf="all" class="omf-btn px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-xs font-extrabold">All</button>
+                <button data-omf="fortress" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Stronghold Assault</button>
+                <button data-omf="defense" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Defense</button>
+                <button data-omf="arctic" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Arctic Hunt / S2</button>
+                <button data-omf="coalition" class="omf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Alliance VS War</button>
               </div>
             </div>
             <div id="officer-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -1302,22 +1343,22 @@
               <div class="flex items-center justify-between">
                 <h3 class="text-xs font-black text-emerald-300 flex items-center gap-1.5">
                   <i data-lucide="radar" class="w-4 h-4"></i>
-                  <span>رادار الجاهزية القتالية للتحالف</span>
+                  <span>Alliance Combat Readiness Radar</span>
                 </h3>
                 <span id="hub-readiness-pct" class="text-lg font-black text-white">0%</span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
                 <div id="hub-readiness-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-sky-400 transition-all duration-700" style="width: 0%"></div>
               </div>
-              <div id="hub-readiness-meta" class="text-[11px] text-slate-400">جاري حساب الجاهزية...</div>
+              <div id="hub-readiness-meta" class="text-[11px] text-slate-400">Calculating readiness...</div>
             </div>
             <div class="lg:col-span-2 glass-card rounded-2xl p-4 border border-amber-500/30 flex flex-col gap-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="text-xs font-black text-amber-300 flex items-center gap-1.5">
                   <i data-lucide="trophy" class="w-4 h-4"></i>
-                  <span>لوحة شرف النخبة (Top 5 MVP)</span>
+                  <span>Elite Hall of Fame (Top 5 MVP)</span>
                 </h3>
-                <span class="text-[10px] text-slate-400">حسب القوة + القطار + VS</span>
+                <span class="text-[10px] text-slate-400">By Power + Train + VS</span>
               </div>
               <div id="hub-mvp-list" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
             </div>
@@ -1332,31 +1373,31 @@
           <div class="glass-card rounded-2xl p-5 border border-purple-500/30 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-lg font-extrabold text-white">مركز إدارة أعضاء تحالف Vici وجدول القطار</h2>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">مزامنة سحابية فورية ✓</span>
+                <h2 class="text-lg font-extrabold text-white">Vici Alliance Members Management Hub</h2>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Instant Cloud Sync ✓</span>
               </div>
-              <p class="text-xs text-slate-300 mt-1">إدارة الأعضاء والرتب ومواعيد القطار وVIP (1–5) بمزامنة لحظية لجميع الأعضاء.</p>
+              <p class="text-xs text-slate-300 mt-1">Manage alliance members, ranks, Train schedule & VIP with live sync for everyone.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-members-gsheet-sync" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                مزامنة فورية للجميع
+                Sync Google Sheet Now
               </button>
 
               <button id="btn-export-csv" class="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 text-xs font-extrabold flex items-center gap-1 transition">
                 <i data-lucide="table" class="w-3.5 h-3.5"></i>
-                تصدير Excel (CSV)
+                Export Excel (CSV)
               </button>
               <button id="btn-export-backup" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1 transition">
                 <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
-                تصدير JSON
+                Export JSON
               </button>
               <label data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1 cursor-pointer transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-400"></i>
-                استيراد JSON
+                Import JSON
                 <input id="input-import-backup" type="file" accept=".json,application/json" class="hidden" />
               </label>
-              <button id="btn-share-roster-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">تقرير الجاهزية واتساب ↗</button>
+              <button id="btn-share-roster-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">WhatsApp Readiness ↗</button>
             </div>
           </div>
 
@@ -1364,28 +1405,28 @@
           <!-- Leadership Command Board & KPIs & Rank Distribution -->
           <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col gap-4">
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-3 rounded-xl bg-slate-950/80 border border-amber-500/25 text-xs">
-              <button type="button" data-prof-name="Fake" class="text-start p-2 rounded-lg bg-slate-900 hover:border-amber-400 border border-amber-500/40 transition"><div class="text-[10px] text-amber-300 font-bold">👑 القائد (L5)</div><strong class="text-white hover:underline">Fake</strong> <span class="text-[10px] text-slate-400">165M • Lv 30</span></button>
-              <button type="button" data-prof-name="CAMBO" class="text-start p-2 rounded-lg bg-slate-900 hover:border-sky-400 border border-slate-800 transition"><div class="text-[10px] text-sky-300 font-bold">🤝 الدبلوماسي (L4)</div><strong class="text-white hover:underline">CAMBO</strong> <span class="text-[10px] text-emerald-400">متصل</span></button>
-              <button type="button" data-prof-name="MRAK" class="text-start p-2 rounded-lg bg-slate-900 hover:border-purple-400 border border-slate-800 transition"><div class="text-[10px] text-purple-300 font-bold">🎖️ الخبير (L4)</div><strong class="text-white hover:underline">MRAK</strong> <span class="text-[10px] text-slate-400">136.3M • Lv 30</span></button>
-              <button type="button" data-prof-name="`sqr3byk" class="text-start p-2 rounded-lg bg-slate-900 hover:border-emerald-400 border border-slate-800 transition"><div class="text-[10px] text-emerald-300 font-bold">📦 اللوجستي (L4)</div><strong class="text-white hover:underline">`sqr3byk</strong> <span class="text-[10px] text-slate-400">87.11M</span></button>
-              <div class="p-2 rounded-lg bg-slate-900 border border-slate-800"><div class="text-[10px] text-rose-300 font-bold">🧠 الاستراتيجي</div><strong class="text-white">شاعر</strong> <span class="text-[10px] text-slate-400">تخطيط الحروب</span></div>
+              <button type="button" data-prof-name="Fake" class="text-start p-2 rounded-lg bg-slate-900 hover:border-amber-400 border border-amber-500/40 transition"><div class="text-[10px] text-amber-300 font-bold">👑 Leader (L5)</div><strong class="text-white hover:underline">Fake</strong> <span class="text-[10px] text-slate-400">165M • Lv 30</span></button>
+              <button type="button" data-prof-name="CAMBO" class="text-start p-2 rounded-lg bg-slate-900 hover:border-sky-400 border border-slate-800 transition"><div class="text-[10px] text-sky-300 font-bold">🤝 Diplomat (L4)</div><strong class="text-white hover:underline">CAMBO</strong> <span class="text-[10px] text-emerald-400">Online</span></button>
+              <button type="button" data-prof-name="MRAK" class="text-start p-2 rounded-lg bg-slate-900 hover:border-purple-400 border border-slate-800 transition"><div class="text-[10px] text-purple-300 font-bold">🎖️ Expert (L4)</div><strong class="text-white hover:underline">MRAK</strong> <span class="text-[10px] text-slate-400">136.3M • Lv 30</span></button>
+              <button type="button" data-prof-name="`sqr3byk" class="text-start p-2 rounded-lg bg-slate-900 hover:border-emerald-400 border border-slate-800 transition"><div class="text-[10px] text-emerald-300 font-bold">📦 Logistics (L4)</div><strong class="text-white hover:underline">`sqr3byk</strong> <span class="text-[10px] text-slate-400">87.11M</span></button>
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-800"><div class="text-[10px] text-rose-300 font-bold">🧠 Strategist</div><strong class="text-white">Poet</strong> <span class="text-[10px] text-slate-400">War Planner</span></div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">الأعضاء المسجلون</div>
+                <div class="text-[11px] text-slate-400">Registered Members</div>
                 <div id="roster-kpi-count" class="text-lg font-black text-white">0</div>
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">إجمالي القوة (M)</div>
+                <div class="text-[11px] text-slate-400">Total Power (M)</div>
                 <div id="roster-kpi-power" class="text-lg font-black text-amber-300">0 M</div>
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">جاهز للحشد / متصل</div>
+                <div class="text-[11px] text-slate-400">Rally Ready / Online</div>
                 <div id="roster-kpi-ready" class="text-lg font-black text-emerald-300">0</div>
               </div>
               <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">خامل (+24 ساعة)</div>
+                <div class="text-[11px] text-slate-400">Inactive (+24h)</div>
                 <div id="roster-kpi-inactive" class="text-lg font-black text-rose-400">0</div>
               </div>
             </div>
@@ -1397,41 +1438,41 @@
             <form id="roster-add-form" data-admin-only="1" class="grid grid-cols-2 sm:grid-cols-7 gap-2 bg-slate-950/70 border border-purple-500/30 rounded-xl p-3">
               <input id="ros-name" type="text" placeholder="New member name..." class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
               <select id="ros-rank" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-300 font-bold">
-                <option value="L5">L5 (قائد)</option>
-                <option value="L4">L4 (ضابط)</option>
-                <option value="L3" selected>L3 (نخبة)</option>
-                <option value="L2">L2 (عضو)</option>
-                <option value="L1">L1 (احتياط)</option>
+                <option value="L5">L5 (Leader)</option>
+                <option value="L4">L4 (Officer)</option>
+                <option value="L3" selected>L3 (Elite)</option>
+                <option value="L2">L2 (Member)</option>
+                <option value="L1">L1 (Reserve)</option>
               </select>
               <input id="ros-power" type="number" step="0.1" min="0" placeholder="Power (M)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" required />
               <input id="ros-level" type="number" min="1" max="35" value="27" placeholder="Level" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-              <input id="ros-train" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="موعد القطار" / dir="ltr">
-              <button type="submit" class="py-1.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">+ إضافة عضو</button>
+              <input id="ros-train" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200" title="Train Date" / dir="ltr">
+              <button type="submit" class="py-1.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">+ Add Member</button>
             </form>
 
             <!-- Filters & Sort -->
             <div class="flex flex-wrap items-center gap-1.5">
-              <button data-rf="all" class="rf-btn px-2.5 py-1 rounded-lg bg-purple-500 text-white text-xs font-extrabold">الكل</button>
-              <button data-rf="L5L4" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">القيادة L5/L4</button>
-              <button data-rf="L3" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">المستوى 3</button>
-              <button data-rf="L2" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">المستوى 2</button>
-              <button data-rf="L1" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">المستوى 1</button>
-              <button data-rf="train" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 text-xs font-bold">🚂 مجدول بالقطار</button>
-              <button data-rf="online" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 text-xs font-bold">متصل الآن</button>
-              <button data-rf="inactive" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-rose-300 text-xs font-bold">خامل (+24س)</button>
-              <button id="btn-share-inactive-wa" class="ms-auto px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">تنبيه الخاملين واتساب ↗</button>
+              <button data-rf="all" class="rf-btn px-2.5 py-1 rounded-lg bg-purple-500 text-white text-xs font-extrabold">All</button>
+              <button data-rf="L5L4" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Leaders L5/L4</button>
+              <button data-rf="L3" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Rank L3</button>
+              <button data-rf="L2" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Rank L2</button>
+              <button data-rf="L1" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Rank L1</button>
+              <button data-rf="train" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 text-xs font-bold">🚂 Train Scheduled</button>
+              <button data-rf="online" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 text-xs font-bold">Online Now</button>
+              <button data-rf="inactive" class="rf-btn px-2.5 py-1 rounded-lg bg-slate-800 text-rose-300 text-xs font-bold">Inactive (+24h)</button>
+              <button id="btn-share-inactive-wa" class="ms-auto px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">Inactive Alert WA ↗</button>
             </div>
 
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <input id="roster-search" type="text" placeholder="Search by name, rank, role, or Train VIP..." class="w-full sm:w-72 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white" />
               <div class="flex items-center gap-2">
-                <label class="text-[11px] text-slate-400">ترتيب حسب:</label>
+                <label class="text-[11px] text-slate-400">Sort by:</label>
                 <select id="roster-sort" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs font-bold text-amber-300">
-                  <option value="default">الترتيب الافتراضي (الرتبة)</option>
-                  <option value="power">القوة (الأعلى أولاً)</option>
-                  <option value="level">المستوى (الأعلى أولاً)</option>
-                  <option value="train">موعد القطار (الأقرب)</option>
-                  <option value="vs">نقاط VS (الأعلى أولاً)</option>
+                  <option value="default">Default Sort (Rank)</option>
+                  <option value="power">Power (Highest First)</option>
+                  <option value="level">Level (Highest First)</option>
+                  <option value="train">Train Date (Soonest)</option>
+                  <option value="vs">VS Points (Highest First)</option>
                 </select>
               </div>
             </div>
@@ -1445,13 +1486,13 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="swords" class="w-4 h-4 text-amber-400"></i>
-                  تقسيم فرق الحرب وOperation Ragnarok (War Squads)
+                  War Squads & Operation Ragnarok Division
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">توزيع الأعضاء المشاركين إلى 3 فرق قتالية (اختراق 120M+ • دفاع وحشود • دعم وThermospires) مع المشاركة المباشرة.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Assign active members into 3 combat squads (Spearhead 120M+ • Defense • Support & Thermospires).</p>
               </div>
               <div class="flex items-center gap-2">
-                <button id="btn-auto-war-squads" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">⚡ توزيع ذكي للأعضاء النشطين</button>
-                <button id="btn-share-warsquads-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">مشاركة الفرق واتساب ↗</button>
+                <button id="btn-auto-war-squads" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">⚡ Auto-Assign Active Squads</button>
+                <button id="btn-share-warsquads-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold transition">Share Squads WA ↗</button>
               </div>
             </div>
             <div id="war-squads-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
@@ -1502,22 +1543,22 @@
           <div id="today-train-banner" class="glass-card rounded-2xl p-5 border border-amber-400/50 bg-gradient-to-l from-amber-500/10 to-slate-900/90 flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-col gap-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black animate-pulse">🔔 إشعار قطار اليوم</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black animate-pulse">🔔 Today Train Alert</span>
                 <span id="today-train-date-badge" class="text-xs font-mono text-amber-300 font-bold"></span>
               </div>
-              <h2 id="today-train-title" class="text-lg font-extrabold text-white mt-0.5">جاري تحميل صاحب القطار...</h2>
+              <h2 id="today-train-title" class="text-lg font-extrabold text-white mt-0.5">Loading today conductor...</h2>
               <p id="today-train-vips" class="text-xs text-sky-300 font-semibold"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-complete-today-train" data-admin-only="1" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                تم أخذ القطار (تدوير +7 أيام)
+                Train Completed (+7 Days)
               </button>
               <button id="btn-remind-train-15m" type="button" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-500/40 text-sky-300 text-xs font-extrabold transition">🔔 Remind Me (15m)</button>
               <button id="btn-open-vip-card" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">🖼️ VIP Card</button>
               <button id="btn-share-today-train-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                إشعار واتساب لقطار اليوم ↗
+                Today Train WA Alert ↗
               </button>
             </div>
           </div>
@@ -1528,19 +1569,19 @@
               <div>
                 <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                   <i data-lucide="search" class="w-4 h-4 text-sky-400"></i>
-                  تعيين قائد القطار والعضو المختار للـ VIP (شخص واحد)
+                  Assign Conductor & VIP Member (1 Person)
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">حدّد قائد القطار، وقت الانطلاق، العضو المختار للـ VIP وسبب اختياره ليصل الإشعار متكاملاً للجميع.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Set Train Conductor, launch time, selected VIP member & reason so everyone gets full details.</p>
               </div>
               <div class="flex items-center gap-2">
-                <button id="btn-auto-rotate-overdue" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">تحديث المواعيد المنتهية (+7 أيام)</button>
-                <button id="btn-share-train-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">مشاركة الجدول الكامل واتساب ↗</button>
+                <button id="btn-auto-rotate-overdue" data-admin-only="1" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">Auto-Rotate Overdue (+7d)</button>
+                <button id="btn-share-train-wa" class="px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] text-xs font-extrabold transition">Share Full Schedule WA ↗</button>
               </div>
             </div>
 
             <form id="train-assign-form" data-admin-only="1" class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-slate-950/75 border border-slate-800 rounded-xl p-4">
               <div class="md:col-span-3 flex flex-col gap-1 relative">
-                <label class="text-[11px] font-bold text-amber-300">قائد القطار (Conductor)</label>
+                <label class="text-[11px] font-bold text-amber-300">Train Conductor</label>
                 <div class="relative">
                   <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
                   <input id="tr-conductor-input" type="text" autocomplete="off" placeholder="Search Train Conductor..." class="w-full bg-slate-900 border border-slate-700 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-amber-500" required />
@@ -1548,39 +1589,39 @@
                 <div id="tr-conductor-dd" class="hidden absolute top-full start-0 end-0 mt-1 z-30 bg-slate-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-44 overflow-y-auto custom-scroll"></div>
               </div>
               <div class="md:col-span-2 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-slate-300">تاريخ القطار</label>
+                <label class="text-[11px] font-bold text-slate-300">Train Date</label>
                 <input id="tr-date-input" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-200 font-bold" required / dir="ltr">
               </div>
               <div class="md:col-span-3 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-sky-300">وقت انطلاق القطار</label>
+                <label class="text-[11px] font-bold text-sky-300">Train Launch Time</label>
                 <input id="tr-launch-time" type="text" dir="ltr" placeholder="e.g. 20:00 UTC" class="bg-slate-900 border border-sky-500/40 rounded-lg px-2.5 py-2 text-xs text-sky-200 font-bold" />
               </div>
               <div class="md:col-span-2 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-emerald-300">الجولة القادمة (+7 أيام)</label>
+                <label class="text-[11px] font-bold text-emerald-300">Next Round (+7d)</label>
                 <input id="tr-next-input" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-xs text-emerald-300 font-bold" / dir="ltr">
               </div>
               <div class="md:col-span-2 flex items-end">
-                <button type="submit" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">حفظ القطار ✓</button>
+                <button type="submit" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Save Train ✓</button>
               </div>
 
               <div class="md:col-span-6 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-purple-300">سبب منح مقاعد الـ VIP (يُحفظ في ملف العضو)</label>
+                <label class="text-[11px] font-bold text-purple-300">VIP Seat Reason (Saved to Member Profile)</label>
                 <select id="tr-vip-reason" class="bg-slate-900 border border-purple-500/40 rounded-lg px-2.5 py-2 text-xs text-white font-bold">
-                  <option value="أعلى نقاط VS الأسبوعية">أعلى نقاط VS الأسبوعية</option>
-                  <option value="نشاط وتبرعات التحالف">نشاط وتبرعات التحالف</option>
-                  <option value="دعم الحشود وحروب التحالف">دعم الحشود وحروب التحالف</option>
-                  <option value="تدوير دوري / قيادة (L4/L5)">تدوير دوري / قيادة (L4/L5)</option>
-                  <option value="مكافأة Operation Ragnarok">مكافأة Operation Ragnarok</option>
+                  <option value="Top Weekly VS Points">Top Weekly VS Points</option>
+                  <option value="Alliance Activity & Tech">Alliance Activity & Tech</option>
+                  <option value="Rally & War Support">Rally & War Support</option>
+                  <option value="Periodic / Leadership Rotation">Periodic / Leadership Rotation</option>
+                  <option value="Operation Ragnarok Reward">Operation Ragnarok Reward</option>
                 </select>
               </div>
               <div class="md:col-span-6 flex flex-col gap-1">
-                <label class="text-[11px] font-bold text-slate-400">سبب مخصص (اختياري)</label>
+                <label class="text-[11px] font-bold text-slate-400">Custom Reason (Optional)</label>
                 <input id="tr-vip-custom-reason" type="text" placeholder="Or enter custom reason..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
               </div>
               <!-- Single VIP Searchable Autocomplete Slot (1 Person Only) -->
               <div class="md:col-span-12 pt-2 border-t border-slate-800/80">
                 <div class="flex flex-col gap-1 relative max-w-md">
-                  <label class="text-[11px] font-bold text-sky-300">العضو المختار للـ VIP (شخص واحد فقط)</label>
+                  <label class="text-[11px] font-bold text-sky-300">Selected VIP Member (1 Person Only)</label>
                   <div class="relative">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 absolute top-2.5 start-2.5 pointer-events-none"></i>
                     <input id="vip-slot-1" data-vip-slot="1" type="text" autocomplete="off" placeholder="Type first letters of member name..." class="vip-ac-input w-full bg-slate-900 border border-sky-500/40 rounded-lg ps-8 pe-2.5 py-2 text-xs text-white font-bold focus:outline-none focus:border-sky-400" />
@@ -1595,7 +1636,7 @@
           <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col gap-3">
             <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
               <i data-lucide="calendar-days" class="w-4 h-4 text-amber-400"></i>
-              جدول مواعيد القطار القادمة والجولة التالية (اضغط "تم الأخذ" للتدوير التلقائي +7 أيام)
+              Upcoming Train schedule & next round (click Completed for auto +7d rotation).
             </h3>
             <div id="train-board-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
@@ -1605,62 +1646,62 @@
         <div id="member-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div class="bg-slate-900 border border-purple-500/40 rounded-2xl max-w-lg w-full p-5 flex flex-col gap-3 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-              <h3 class="text-sm font-extrabold text-white">تعديل بيانات العضو والقطار</h3>
+              <h3 class="text-sm font-extrabold text-white">Edit Member & Train Details</h3>
               <button id="btn-close-edit-modal" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
             </div>
             <form id="member-edit-form" class="grid grid-cols-2 gap-2.5 text-xs">
               <input type="hidden" id="edit-m-id" />
               <div class="col-span-2 sm:col-span-1 flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">الاسم</label>
+                <label class="text-slate-400 text-[11px]">Name</label>
                 <input id="edit-m-name" type="text" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-bold" required />
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">الرتبة</label>
+                <label class="text-slate-400 text-[11px]">Rank</label>
                 <select id="edit-m-rank" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold">
                   <option value="L5">L5</option><option value="L4">L4</option><option value="L3">L3</option><option value="L2">L2</option><option value="L1">L1</option>
                 </select>
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">الدور القيادي</label>
+                <label class="text-slate-400 text-[11px]">Leadership Role</label>
                 <input id="edit-m-role" type="text" placeholder="e.g. Diplomat" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">القوة (M)</label>
+                <label class="text-slate-400 text-[11px]">Power (M)</label>
                 <input id="edit-m-power" type="number" step="0.01" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">المستوى (Lvl)</label>
+                <label class="text-slate-400 text-[11px]">Level (Lvl)</label>
                 <input id="edit-m-level" type="number" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">التشكيلة</label>
+                <label class="text-slate-400 text-[11px]">Squad</label>
                 <select id="edit-m-squad" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sky-300 font-bold">
                   <option value="Tanks">Tanks</option><option value="Aircraft">Aircraft</option><option value="Mixed">Mixed</option>
                 </select>
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">موعد القطار (Train Date)</label>
+                <label class="text-slate-400 text-[11px]">Train Date</label>
                 <input id="edit-m-train" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" / dir="ltr">
               </div>
               <div class="flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">الجولة القادمة (Next Round)</label>
+                <label class="text-slate-400 text-[11px]">Next Round</label>
                 <input id="edit-m-next" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-emerald-200" / dir="ltr">
               </div>
               <div class="col-span-2 flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">ركاب VIP في القطار (افصل بفاصلة، حتى 5 أسماء)</label>
+                <label class="text-slate-400 text-[11px]">Train VIPs (comma-separated, max 5)</label>
                 <input id="edit-m-vips" type="text" placeholder="e.g. HellShade, .com" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="col-span-2 sm:col-span-1 flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">رقم الواتساب (WhatsApp)</label>
+                <label class="text-slate-400 text-[11px]">WhatsApp Number</label>
                 <input id="edit-m-wa" type="tel" dir="ltr" placeholder="+96279..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-emerald-300 font-mono" />
               </div>
               <div class="col-span-2 sm:col-span-1 flex flex-col gap-1">
-                <label class="text-slate-400 text-[11px]">ملاحظات (Notes)</label>
+                <label class="text-slate-400 text-[11px]">Notes</label>
                 <input id="edit-m-notes" type="text" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
               </div>
               <div class="col-span-2 flex items-center justify-end gap-2 pt-2">
-                <button type="button" id="btn-cancel-edit-modal" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold">إلغاء</button>
-                <button type="submit" class="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-extrabold">حفظ التعديلات ✓</button>
+                <button type="button" id="btn-cancel-edit-modal" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold">Cancel</button>
+                <button type="submit" class="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-extrabold">Save Changes ✓</button>
               </div>
             </form>
           </div>
@@ -1679,8 +1720,8 @@
                 <p id="prof-meta" class="text-xs text-slate-400 mt-1"></p>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
-                <button id="btn-prof-direct-wa" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold">💬 مراسلة واتساب</button>
-                <button id="btn-share-prof-wa" class="px-2.5 py-1 rounded-lg bg-[#25D366] text-slate-950 text-[11px] font-extrabold">مشاركة الملف ↗</button>
+                <button id="btn-prof-direct-wa" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold">💬 WhatsApp Chat</button>
+                <button id="btn-share-prof-wa" class="px-2.5 py-1 rounded-lg bg-[#25D366] text-slate-950 text-[11px] font-extrabold">Share Profile ↗</button>
                 <button id="btn-close-prof-modal" class="text-slate-400 hover:text-white text-sm font-bold px-1">✕</button>
               </div>
             </div>
@@ -1691,7 +1732,7 @@
                 <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 font-black text-sm" id="prof-id-badge">VICI</div>
                 <div>
                   <div class="text-[10px] tracking-widest uppercase text-amber-300/90 font-black">VICI DIGITAL TACTICAL ID</div>
-                  <div id="prof-id-wa-label" class="text-[11px] text-slate-300 font-mono mt-0.5">📱 WhatsApp: غير مسجل</div>
+                  <div id="prof-id-wa-label" class="text-[11px] text-slate-300 font-mono mt-0.5">📱 WhatsApp: Not registered</div>
                 </div>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 border border-amber-500/30 text-amber-200 text-[10px] font-black" id="prof-id-power-pill">0M • Lv 27</span>
@@ -1699,15 +1740,15 @@
 
             <div class="grid grid-cols-3 gap-2.5 text-center">
               <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-2.5">
-                <div class="text-[10px] text-slate-400">مرات قيادة القطار</div>
+                <div class="text-[10px] text-slate-400">Train Conductor Count</div>
                 <div id="prof-train-count" class="text-lg font-black text-amber-300">0</div>
               </div>
               <div class="bg-slate-950 border border-sky-500/30 rounded-xl p-2.5">
-                <div class="text-[10px] text-slate-400">مرات أخذ VIP</div>
+                <div class="text-[10px] text-slate-400">VIP Seat Count</div>
                 <div id="prof-vip-count" class="text-lg font-black text-sky-300">0</div>
               </div>
               <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-2.5">
-                <div class="text-[10px] text-slate-400">إجمالي المشاركات</div>
+                <div class="text-[10px] text-slate-400">Total Participations</div>
                 <div id="prof-total-count" class="text-lg font-black text-emerald-300">0</div>
               </div>
             </div>
@@ -1715,19 +1756,19 @@
             <!-- Strike & Warning System (0..3) -->
             <div class="bg-slate-950/90 border border-rose-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2">
-                <span class="text-rose-300 font-extrabold">⚠️ نظام الإنذارات:</span>
+                <span class="text-rose-300 font-extrabold">⚠️ Strike System:</span>
                 <strong id="prof-strikes-badge" class="px-2 py-0.5 rounded bg-slate-800 text-white font-black">0 / 3</strong>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" id="btn-add-strike" data-admin-only="1" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-300 font-bold">+1 إنذار (درع/حرب)</button>
-                <button type="button" id="btn-clear-strikes" data-admin-only="1" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">تصفير</button>
+                <button type="button" id="btn-add-strike" data-admin-only="1" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-300 font-bold">+1 Strike (Shield/War)</button>
+                <button type="button" id="btn-clear-strikes" data-admin-only="1" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">Reset</button>
               </div>
             </div>
 
             <div id="prof-notes-box" class="hidden bg-purple-500/10 border border-purple-500/30 rounded-xl p-2.5 text-xs text-purple-200"></div>
 
             <div class="flex flex-col gap-2">
-              <h4 class="text-xs font-extrabold text-white">السجل الشامل للعضو (رحلات القطار، VIP، الملاحظات، والتعديلات)</h4>
+              <h4 class="text-xs font-extrabold text-white">Complete Member Timeline (Train, VIP, Notes & Updates)</h4>
               <div id="prof-history-list" class="flex flex-col gap-1.5 max-h-52 overflow-y-auto custom-scroll"></div>
             </div>
 
@@ -1735,13 +1776,13 @@
               <input type="hidden" id="prof-m-id" />
               <input id="prof-log-date" type="text" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-200" required / dir="ltr">
               <select id="prof-log-type" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-sky-300 font-bold">
-                <option value="ملاحظة">ملاحظة إدارية</option>
-                <option value="VIP">أخذ مقعد VIP</option>
-                <option value="قائد القطار">قاد القطار</option>
-                <option value="حرب / VS">حرب / نقاط VS</option>
+                <option value="ملاحظة">Admin Note</option>
+                <option value="VIP">Took VIP Seat</option>
+                <option value="قائد القطار">Led Train</option>
+                <option value="حرب / VS">War / VS Points</option>
               </select>
               <input id="prof-log-reason" type="text" placeholder="Enter note or VIP reason..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" required />
-              <button type="submit" class="py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">+ حفظ في الملف</button>
+              <button type="submit" class="py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">+ Save to Profile</button>
             </form>
           </div>
         </div>
@@ -1752,31 +1793,31 @@
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                 <span>📩</span>
-                <span>صندوق رسائل الإدارة (إرسال واستقبال المرفقات)</span>
+                <span>Admin Inbox (Send & Receive Attachments)</span>
               </h3>
               <button id="btn-close-inbox-modal" type="button" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
             </div>
 
             <!-- Send Message to Admin Form (Available to All Members & Admins) -->
             <form id="msg-admin-form" class="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3.5 flex flex-col gap-2.5 text-xs">
-              <div class="font-extrabold text-purple-300">إرسال رسالة جديدة إلى الإدارة:</div>
+              <div class="font-extrabold text-purple-300">Send a New Message to Admin:</div>
               <input id="msg-admin-subject" type="text" placeholder="Subject (e.g. VIP Request / Report / Suggestion)..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" required />
               <textarea id="msg-admin-body" rows="3" placeholder="Write your message here..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" required></textarea>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold cursor-pointer">
-                  <span>📎 إرفاق صورة أو وثيقة</span>
+                  <span>📎 Attach Image or Document</span>
                   <input id="msg-admin-file" type="file" accept="image/*,.pdf,.doc,.docx,.txt" class="hidden" />
                 </label>
                 <span id="msg-admin-file-name" class="text-[11px] text-slate-400 truncate max-w-[200px]"></span>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-extrabold transition">إرسال إلى صندوق الإدارة ↗</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-extrabold transition">Send to Admin Inbox ↗</button>
               </div>
             </form>
 
             <!-- Admin Inbox Reader (Visible Only to Admin) -->
             <div data-admin-only="1" class="flex flex-col gap-2.5 border-t border-slate-800 pt-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-amber-300">📥 الرسائل الواردة من الأعضاء (للآدمن فقط):</span>
-                <span id="inbox-total-count" class="text-[11px] text-slate-400">0 رسالة</span>
+                <span class="text-xs font-extrabold text-amber-300">📥 Incoming Member Messages (Admin Only):</span>
+                <span id="inbox-total-count" class="text-[11px] text-slate-400">0 messages</span>
               </div>
               <div id="admin-inbox-list" class="flex flex-col gap-2.5 max-h-72 overflow-y-auto custom-scroll"></div>
             </div>
@@ -1789,25 +1830,25 @@
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i>
-                الربط المباشر مع Google Sheet على Drive (تحديث تلقائي فوري)
+                Live Google Sheet Sync (Instant Automatic Updates)
               </h3>
               <button id="btn-close-gs-modal" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">لتنعكس جميع التعديلات فوراً على ملف <strong>Vici Alliance Members Management</strong> في جوجل درايف: افتح الملف ← <strong>Extensions → Apps Script</strong> ← الصق الكود أدناه ← اضغط <strong>Deploy → Web App (Anyone)</strong> ← الصق الرابط هنا مرة واحدة فقط.</p>
+            <p class="text-xs text-slate-300 leading-relaxed">لتنعكس جميع الEditات فوراً على ملف <strong>Vici Alliance Members Management</strong> في جوجل درايف: افتح الملف ← <strong>Extensions → Apps Script</strong> ← الصق الكود أدناه ← اضغط <strong>Deploy → Web App (Anyone)</strong> ← الصق الرابط هنا مرة واحدة فقط.</p>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[11px] font-bold text-emerald-300">رابط Google Apps Script Web App URL:</label>
+              <label class="text-[11px] font-bold text-emerald-300">Google Apps Script Web App URL:</label>
               <div class="flex gap-2">
                 <input id="gs-webhook-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono" />
-                <button id="btn-save-gs-url" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">حفظ وتفعيل ✓</button>
+                <button id="btn-save-gs-url" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">Save & Activate ✓</button>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/70 border border-amber-500/30 rounded-xl p-3">
-              <span class="text-[11px] text-amber-200 font-bold">للنشر على GitHub Pages مع مزامنة فورية للجميع:</span>
-              <button id="btn-download-linked-html" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black transition">تنزيل index.html مربوط بالرابط للرفع على GitHub ⬇</button>
+              <span class="text-[11px] text-amber-200 font-bold">For GitHub Pages with live sync for all:</span>
+              <button id="btn-download-linked-html" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black transition">Download Linked index.html for GitHub ⬇</button>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-300">كود Google Apps Script (Code.gs) — يدعم القراءة والكتابة للجميع:</span>
-              <button id="btn-copy-gs-code" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold">نسخ الكود</button>
+              <span class="text-[11px] font-bold text-amber-300">Google Apps Script Code (Code.gs) — Full Read/Write Sync:</span>
+              <button id="btn-copy-gs-code" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold">Copy Code</button>
             </div>
             <pre dir="ltr" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto custom-scroll leading-relaxed"><code id="gs-apps-script-code">function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -1907,8 +1948,8 @@ function doGet(e) {
         <section id="view-codes" class="hidden flex flex-col gap-4">
           <div class="glass-card rounded-2xl p-5 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-extrabold text-white">خزنة أكواد هدايا Warline: Sniper Squad</h2>
-              <p class="text-xs text-slate-300 mt-1">الأكواد الموثقة والمستخرجة تلقائياً، مع زر نسخ ومشاركة فورية على واتساب. (الأكواد الإضافية داخل اللعبة: Events ← Community ← Combat Outpost)</p>
+              <h2 class="text-lg font-extrabold text-white">Warline: Sniper Squad Gift Codes Vault</h2>
+              <p class="text-xs text-slate-300 mt-1">Verified & auto-extracted gift codes with 1-tap copy & share. (In-game: Events → Community → Combat Outpost)</p>
             </div>
             <span id="codes-count" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-black">0</span>
           </div>
@@ -1921,11 +1962,11 @@ function doGet(e) {
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 class="text-lg font-extrabold text-white">Vici 24/7 Credibility-Scored Crawler (Python + Gemini + WhatsApp)</h2>
-                <p class="text-xs text-slate-400 mt-1">يبحث دون توقف في المصادر الرسمية وغير الرسمية لـ Warline: Sniper Squad، يطابق النتائج ويحسب المصداقية، وينشر تلقائياً لمجموعة Vici.</p>
+                <p class="text-xs text-slate-400 mt-1">Continuously scans official & community Warline sources, verifies credibility, and posts updates.</p>
               </div>
               <button id="btn-copy-python" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
                 <i data-lucide="copy" class="w-4 h-4"></i>
-                نسخ الكود
+                Copy Code
               </button>
             </div>
             <pre dir="ltr" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-emerald-300 overflow-x-auto custom-scroll leading-relaxed"><code id="python-code-block">import os, json, time, requests, feedparser
@@ -1993,8 +2034,8 @@ if __name__ == "__main__":
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xs shrink-0">VICI</div>
           <div>
-            <h2 id="ui-wa-group-name" class="text-sm font-bold text-white leading-tight">تحالف Vici — Warline 🎖️</h2>
-            <p class="text-[11px] text-emerald-400"><span id="ui-wa-sub">بوت المصداقية</span> • <span id="wa-lang-badge">العربية</span></p>
+            <h2 id="ui-wa-group-name" class="text-sm font-bold text-white leading-tight">Vici Alliance — Warline 🎖️</h2>
+            <p class="text-[11px] text-emerald-400"><span id="ui-wa-sub">Credibility Bot</span> • <span id="wa-lang-badge">English</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1">
@@ -2008,11 +2049,11 @@ if __name__ == "__main__":
       <div class="bg-[#202c33] px-3 py-2.5 border-t border-slate-700/60 flex items-center justify-between gap-2">
         <button id="btn-share-latest-wa" class="flex-1 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-          <span id="ui-share-wa-btn">مشاركة عبر واتساب</span>
+          <span id="ui-share-wa-btn">Share via WhatsApp</span>
         </button>
         <button id="btn-copy-latest-wa" class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold flex items-center gap-1.5 transition">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span id="ui-copy-wa-btn">نسخ</span>
+          <span id="ui-copy-wa-btn">Copy</span>
         </button>
       </div>
     </aside>
@@ -2035,6 +2076,18 @@ if __name__ == "__main__":
     </div>
   </div>
 
+
+  <!-- Google Translate All-Languages Picker Modal -->
+  <div id="gt-picker-modal" class="hidden fixed inset-0 z-[96] bg-slate-950/90 backdrop-blur-md items-center justify-center p-4">
+    <div class="glass-card max-w-sm w-full rounded-2xl border border-amber-500/40 p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-amber-300">🌐 Google Translate — All Languages</h3>
+        <button id="btn-close-gt-modal" onclick="closeGtModal()" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Select any language supported by Google Translate:</p>
+      <div id="google_translate_element" class="bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></div>
+    </div>
+  </div>
   <script>
     function detectDeviceLang() {
       const supported = ['ar', 'en', 'fr', 'tr', 'pt', 'es'];
@@ -2687,7 +2740,7 @@ if __name__ == "__main__":
     };
 
     try {
-      const savedMode = localStorage.getItem('vici_warline_lang_mode_v2');
+      const savedMode = localStorage.getItem('vici_warline_lang_mode_v3');
       if (savedMode && LANG_LABELS[savedMode]) {
         state.langMode = savedMode;
         state.resolvedLang = savedMode === 'auto' ? detectDeviceLang() : savedMode;
@@ -4319,7 +4372,7 @@ ${d.summary}
     document.getElementById('lang-select').addEventListener('change', (e) => {
       state.langMode = e.target.value;
       state.resolvedLang = state.langMode === 'auto' ? detectDeviceLang() : state.langMode;
-      try { localStorage.setItem('vici_warline_lang_mode_v2', state.langMode); } catch (err) {}
+      try { localStorage.setItem('vici_warline_lang_mode_v3', state.langMode); } catch (err) {}
       setAnnouncementTemplate('ragnarok');
       renderAll();
     });
@@ -7334,7 +7387,106 @@ ${d.summary}
     setAnnouncementTemplate('ragnarok');
     renderAll();
     startAutoSyncLoop();
+
+    // --- Real Google Translate Integration (Default: English, Supports All Languages) ---
+    function googleTranslateElementInit() {
+      try {
+        if (window.google && google.translate && google.translate.TranslateElement) {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            autoDisplay: false
+          }, 'google_translate_element');
+        }
+      } catch (e) {}
+    }
+
+    function closeGtModal() {
+      const m = document.getElementById('gt-picker-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function setGoogTransCookie(lang) {
+      const val = (!lang || lang === 'en' || lang === 'auto') ? '/en/en' : `/en/${lang}`;
+      document.cookie = `googtrans=${val}; path=/`;
+      try {
+        const host = location.hostname;
+        if (host && host.includes('.')) {
+          document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+        }
+      } catch (e) {}
+    }
+
+    function applyGoogleTranslate(lang) {
+      if (lang === 'all_google') {
+        const m = document.getElementById('gt-picker-modal');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        return;
+      }
+      const target = (!lang || lang === 'auto') ? 'en' : lang;
+      state.langMode = target;
+      state.resolvedLang = (target === 'ar' || target === 'en' || target === 'fr' || target === 'tr' || target === 'pt' || target === 'es') ? target : 'en';
+      try { localStorage.setItem('vici_warline_lang_mode_v3', target); } catch (e) {}
+
+      const isRtl = ['ar', 'he', 'fa', 'ur'].includes(target);
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.documentElement.lang = target;
+      setGoogTransCookie(target);
+
+      const s1 = document.getElementById('lang-select');
+      const s2 = document.getElementById('landing-lang-select');
+      if (s1 && s1.value !== target) s1.value = target;
+      if (s2 && s2.value !== target) s2.value = target;
+
+      if (target === 'en') {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo && combo.value && combo.value !== 'en') {
+          combo.value = 'en';
+          combo.dispatchEvent(new Event('change'));
+          setTimeout(() => location.reload(), 150);
+          return;
+        }
+        return;
+      }
+
+      let tries = 0;
+      const triggerCombo = () => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = target;
+          combo.dispatchEvent(new Event('change'));
+        } else if (tries < 12) {
+          tries++;
+          setTimeout(triggerCombo, 350);
+        }
+      };
+      triggerCombo();
+    }
+
+    document.getElementById('landing-lang-select')?.addEventListener('change', (e) => applyGoogleTranslate(e.target.value));
+    document.getElementById('lang-select')?.addEventListener('change', (e) => applyGoogleTranslate(e.target.value));
+
+    // Apply saved language on boot (strictly 'en' by default unless user picked another language)
+    (function bootSavedLang() {
+      let saved = 'en';
+      try { saved = localStorage.getItem('vici_warline_lang_mode_v3') || 'en'; } catch (e) {}
+      if (!saved || saved === 'auto') saved = 'en';
+      const s1 = document.getElementById('lang-select');
+      const s2 = document.getElementById('landing-lang-select');
+      if (s1) s1.value = saved;
+      if (s2) s2.value = saved;
+      if (saved === 'en') {
+        setGoogTransCookie('en');
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = 'en';
+      } else {
+        applyGoogleTranslate(saved);
+      }
+    })();
+
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 
 </body>
 </html>
