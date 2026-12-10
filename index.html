@@ -190,7 +190,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
-        <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-amber-200 font-bold backdrop-blur">🚂 Today Train: <strong id="land-today-train">Fake</strong></span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-amber-200 font-bold backdrop-blur">🚂 Today Train: <strong id="land-today-train">Syncing...</strong></span>
         <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-200 font-bold backdrop-blur">⚡ Auto-Sync & Save</span>
       </div>
 
@@ -3752,6 +3752,7 @@ ${d.summary}
       renderRoster();
       renderPresenceBar();
       renderReadinessAndMvp();
+      if (typeof renderTrainBoard === 'function') renderTrainBoard();
       if (typeof renderRisingStars === 'function') renderRisingStars();
       renderWarSquads();
       renderEnemyScouts();
@@ -4937,7 +4938,10 @@ ${d.summary}
       if (!url) return;
       const pill = document.getElementById('hub-gsheet-pill');
       try {
-        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), ctrl ? { signal: ctrl.signal } : undefined);
+        if (tid) clearTimeout(tid);
         if (!res.ok) return;
         const data = await res.json();
         if (!data || data.empty) return;
@@ -5170,7 +5174,7 @@ ${d.summary}
       const timeEl = document.getElementById('tr-launch-time');
       if (timeEl) timeEl.value = m.trainTime || '';
       const custEl = document.getElementById('tr-vip-custom-reason');
-      if (custEl) custEl.value = m.vipReason || '';
+      if (custEl) custEl.value = toEnVipReason(m.vipReason || '');
       const el1 = document.getElementById('vip-slot-1');
       if (el1) el1.value = (m.vips && m.vips[0]) ? m.vips[0] : '';
     }
@@ -6139,7 +6143,7 @@ ${d.summary}
         }
         return;
       }
-      await pullFromGoogleSheet(true);
+      pullFromGoogleSheet(true);
       if (isAnotherAdminActive()) {
         if (errEl) {
           errEl.textContent = getUiLang() === 'ar'
@@ -6162,7 +6166,7 @@ ${d.summary}
     document.getElementById('btn-login-member')?.addEventListener('click', async () => {
       const rawName = (document.getElementById('login-member-name')?.value || '').trim();
       const errEl = document.getElementById('login-error-msg');
-      await pullFromGoogleSheet(true);
+      pullFromGoogleSheet(true);
       const matched = state.roster.find(m => m.name.trim().toLowerCase() === rawName.toLowerCase());
       if (!matched) {
         if (errEl) {
@@ -7376,6 +7380,7 @@ ${d.summary}
     appendCrawlerLog('VICI Event Calendar (Gantt) + Season Guides initialized.');
     setAnnouncementTemplate('ragnarok');
     renderAll();
+    pullFromGoogleSheet(true);
     startAutoSyncLoop();
 
     // --- Real Google Translate Integration (Default: English, Supports All Languages) ---
