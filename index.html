@@ -491,9 +491,10 @@
               <div class="flex items-center gap-2">
                 <button id="btn-ack-order" type="button" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition">Acknowledge ✓ (<span id="leader-order-ack-count">0</span>)</button>
                 <button id="btn-edit-leader-order" data-admin-only="1" type="button" class="admin-only px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold transition">✏️ Edit Order</button>
+                <button id="btn-share-leader-order" data-admin-only="1" type="button" class="admin-only px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/45 text-[#25D366] text-[11px] font-extrabold transition">WhatsApp ↗</button>
               </div>
             </div>
-            <p id="leader-order-text" class="text-xs sm:text-sm font-bold text-white leading-relaxed">Focus Energy donations on Alliance Tech & stay shield-ready for Operation Ragnarok (Cryocore).</p>
+            <p id="leader-order-text" class="text-xs sm:text-sm font-bold text-white leading-relaxed">Focus Energy donations on Alliance Tech & stay shield-ready for active Alliance events.</p>
             <div id="leader-order-edit-box" class="hidden admin-only flex items-center gap-2 pt-1">
               <input id="leader-order-input" type="text" placeholder="Enter new pinned alliance order..." class="flex-1 bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none" />
               <button id="btn-save-leader-order" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">Save ✓</button>
@@ -7146,6 +7147,15 @@ ${d.summary}
       if (inp) { inp.value = state.leaderOrder.text; inp.focus(); }
     });
 
+    document.getElementById('btn-share-leader-order')?.addEventListener('click', () => {
+      if (state.authRole !== 'admin') return;
+      const ordText = (state.leaderOrder?.text || document.getElementById('leader-order-text')?.textContent || '').trim();
+      const ackCount = Array.isArray(state.leaderOrder?.acks) ? state.leaderOrder.acks.length : 0;
+      const msg = getUiLang() === 'ar'
+        ? `📌 *أمر القيادة — تحالف Vici (${state.serverId})*\n\n${ordText}\n\n✅ تم تأكيد القراءة: ${ackCount} عضو`
+        : `📌 *LEADER ORDER — VICI ALLIANCE (${state.serverId})*\n\n${ordText}\n\n✅ Acknowledged: ${ackCount} member(s)`;
+      openWhatsAppShare(msg);
+    });
     document.getElementById('btn-save-leader-order')?.addEventListener('click', () => {
       const val = (document.getElementById('leader-order-input')?.value || '').trim();
       if (!val) return;
