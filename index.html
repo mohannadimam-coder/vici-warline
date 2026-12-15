@@ -1280,31 +1280,7 @@
           </div>
         </section>
 
-        <!-- TAB 4: Expanded Season Walkthroughs & Guides -->
-        <section id="view-guides" class="hidden flex flex-col gap-4">
-          <div class="glass-card rounded-2xl p-5 border border-amber-500/30 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 id="guides-title" class="text-lg font-extrabold text-white">Step-by-Step Season Walkthroughs — Warline: Sniper Squad</h2>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Live Updated</span>
-              </div>
-              <p id="guides-subtitle" class="text-xs text-slate-300 mt-1">Comprehensive tactical guide covering season mechanics, save/spend timing, and map control.</p>
-            </div>
-            <button id="btn-share-full-guide-wa" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
-              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              <span>Share Full Guide on WA</span>
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button data-gseason="s2" class="gseason-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition">❄️ Season 2 Guide (Operation Ragnarok — Current)</button>
-            <button data-gseason="s1" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">⚡ Season 1 Guide (Eye of the Storm & Ravenfall)</button>
-            <button data-gseason="s0" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🛡️ Pre-Season Guide (Foundation & 104)</button>
-            <button data-gseason="s3" class="gseason-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔭 Season 3 Prep Plan</button>
-          </div>
-
-          <div id="guides-content-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </section>
+        
 
         <!-- TAB 5: Vici Alliance Growth, Squad Planner & Tactical Meta -->
         <section id="view-meta" class="hidden flex flex-col gap-4">
@@ -4946,7 +4922,6 @@ ${d.summary}
         simulator: document.getElementById('view-simulator'),
         community: document.getElementById('view-community'),
         season: document.getElementById('view-season'),
-        guides: document.getElementById('view-guides'),
         schedule: document.getElementById('view-schedule'),
         meta: document.getElementById('view-meta'),
         members: document.getElementById('view-members'),
@@ -4960,7 +4935,6 @@ ${d.summary}
         simulator: document.getElementById('tab-simulator'),
         community: document.getElementById('tab-community'),
         season: document.getElementById('tab-season'),
-        guides: document.getElementById('tab-guides'),
         schedule: document.getElementById('tab-schedule'),
         meta: document.getElementById('tab-meta'),
         members: document.getElementById('tab-members'),
@@ -5014,7 +4988,7 @@ ${d.summary}
 
       Object.keys(views).forEach(k => {
         const show = k === tabName;
-        views[k].classList.toggle('hidden', !show);
+        views[k]?.classList.toggle('hidden', !show);
         if (show) {
           views[k].classList.remove('view-enter');
           void views[k].offsetWidth;
@@ -12298,7 +12272,6 @@ ${d.summary}
         simulator: document.getElementById('view-simulator'),
         community: document.getElementById('view-community'),
         season: document.getElementById('view-season'),
-        guides: document.getElementById('view-guides'),
         schedule: document.getElementById('view-schedule'),
         meta: document.getElementById('view-meta'),
         members: document.getElementById('view-members'),
@@ -12312,7 +12285,6 @@ ${d.summary}
         simulator: document.getElementById('tab-simulator'),
         community: document.getElementById('tab-community'),
         season: document.getElementById('tab-season'),
-        guides: document.getElementById('tab-guides'),
         schedule: document.getElementById('tab-schedule'),
         meta: document.getElementById('tab-meta'),
         members: document.getElementById('tab-members'),
@@ -12366,7 +12338,7 @@ ${d.summary}
 
       Object.keys(views).forEach(k => {
         const show = k === tabName;
-        views[k].classList.toggle('hidden', !show);
+        views[k]?.classList.toggle('hidden', !show);
         if (show) {
           views[k].classList.remove('view-enter');
           void views[k].offsetWidth;
