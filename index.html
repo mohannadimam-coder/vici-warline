@@ -1927,6 +1927,8 @@
               <div id="prof-frostfall-a" class="bg-slate-950/90 border border-sky-500/25 rounded-xl p-2.5 flex flex-col gap-1"></div>
               <div id="prof-frostfall-b" class="bg-slate-950/90 border border-emerald-500/30 rounded-xl p-2.5 flex flex-col gap-1"></div>
             </div>
+            <!-- Weekly VS Daily Points Log (Synced from ViciSyncJSON vd array) -->
+            <div id="prof-vs-daily-wrap" class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-2.5 flex flex-col gap-2 text-xs"></div>
             <div id="prof-notes-box" class="hidden bg-purple-500/10 border border-purple-500/30 rounded-xl p-2.5 text-xs text-purple-200"></div>
 
             <div class="flex flex-col gap-2">
@@ -5683,19 +5685,43 @@ ${d.summary}
         const fa = m.frostfallA;
         if (fa && fa.supplies != null) {
           const bStr = Array.isArray(fa.badges) && fa.badges.length ? `<div class="text-[10px] text-amber-300 font-bold mt-0.5">🏅 ${fa.badges.join(' • ')}</div>` : '';
-          ffAEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-sky-300">❄️ Frostfall Team A</span><span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 text-[10px] font-black">#${fa.rank || '-'} • ${fa.result || 'COMPLETED'}</span></div><div class="text-slate-200 font-bold">${Number(fa.supplies).toLocaleString('en-US')} supplies <span class="text-slate-400 font-normal">(${fa.date || ''})</span></div>${bStr}`;
+          ffAEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-sky-300">❄️ Frostfall Team A</span><span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 text-[10px] font-black">#${fa.rank || '-'} • ${fa.result || 'COMPLETED'}</span></div><div class="text-slate-200 font-bold">${Number(fa.supplies).toLocaleString('en-US')} supplies <span class="text-slate-400 font-normal">${(fa.date || (state.frostfallReports && state.frostfallReports.teamA && state.frostfallReports.teamA.date ? state.frostfallReports.teamA.date.slice(0,10) : '')) ? "(" + (fa.date || state.frostfallReports.teamA.date.slice(0,10)) + ")" : ""}</span></div>${bStr}`;
         } else {
           ffAEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-sky-300">❄️ Frostfall Team A</span><span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">Pending Video</span></div><div class="text-[11px] text-slate-500">Slot ready — awaiting Team A battle report.</div>`;
         }
       }
       if (ffBEl) {
         const fb = m.frostfallB;
+        const ffBDate = (state.frostfallReports && state.frostfallReports.teamB && state.frostfallReports.teamB.date ? state.frostfallReports.teamB.date.slice(0, 10) : '2026-12-18');
+        const ffBOpp = (fb && fb.opponent) || (state.frostfallReports && state.frostfallReports.teamB && state.frostfallReports.teamB.opponent) || 'INDC45 [GRDA]';
         if (fb && fb.supplies != null) {
           const bStr = Array.isArray(fb.badges) && fb.badges.length ? `<div class="text-[10px] text-amber-300 font-bold mt-0.5">🏅 ${fb.badges.join(' • ')}</div>` : '';
-          ffBEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-emerald-300">❄️ Frostfall Team B</span><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-black">#${fb.rank} • ${fb.result || 'VICTORY'}</span></div><div class="text-white font-bold">${Number(fb.supplies).toLocaleString('en-US')} supplies <span class="text-slate-400 font-normal">vs ${fb.opponent || '[SRI]'}</span></div>${bStr}`;
+          ffBEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-emerald-300">❄️ Frostfall Team B</span><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-black">#${fb.rank} • ${fb.result || 'VICTORY'}</span></div><div class="text-white font-bold">${Number(fb.supplies).toLocaleString('en-US')} supplies <span class="text-slate-400 font-normal">vs ${ffBOpp}</span></div>${bStr}`;
         } else {
-          ffBEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-emerald-300">❄️ Frostfall Team B</span><span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">Did Not Play</span></div><div class="text-[11px] text-slate-500">No Team B record for 2026-12-11.</div>`;
+          ffBEl.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-emerald-300">❄️ Frostfall Team B</span><span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">${getUiLang() === 'ar' ? 'لم يشارك' : 'Did Not Play'}</span></div><div class="text-[11px] text-slate-500">${getUiLang() === 'ar' ? 'لا يوجد سجل لفريق B بتاريخ ' + ffBDate + '.' : 'No Team B record for ' + ffBDate + '.'}</div>`;
         }
+      }
+
+      const vsWrap = document.getElementById('prof-vs-daily-wrap');
+      if (vsWrap) {
+        const isAr = (typeof getUiLang === 'function' && getUiLang() === 'ar');
+        const vd = Array.isArray(m.vd) ? m.vd : [];
+        const totalM = (m.vsPoints != null && m.vsPoints !== '') ? Number(m.vsPoints).toFixed(2) : vd.reduce((acc, v) => acc + (typeof v === 'number' ? v : 0), 0).toFixed(2);
+        const rankBadge = m.vsRank ? `#${m.vsRank} • ${totalM}M` : `${totalM}M`;
+        const dayLabels = isAr
+          ? ['ي1 (اثن)', 'ي2 (ثلا)', 'ي3 (أرب)', 'ي4 (خمي)', 'ي5 (جمع)', 'ي6 (سبت)', 'ي7 (أحد)']
+          : ['D1 Mon', 'D2 Tue', 'D3 Wed', 'D4 Thu', 'D5 Fri', 'D6 Sat', 'D7 Sun'];
+        const cells = dayLabels.map((lbl, idx) => {
+          if (idx < vd.length) {
+            const val = vd[idx];
+            if (typeof val === 'number' && !isNaN(val)) {
+              return `<div class="bg-slate-900/90 border border-amber-500/25 rounded-lg px-1.5 py-1.5 text-center"><div class="text-[9px] text-slate-400 font-bold leading-tight">${lbl}</div><div class="text-[11px] text-amber-300 font-black mt-0.5">${val.toFixed(2)}M</div></div>`;
+            }
+            return `<div class="bg-rose-950/30 border border-rose-500/25 rounded-lg px-1.5 py-1.5 text-center"><div class="text-[9px] text-slate-400 font-bold leading-tight">${lbl}</div><div class="text-[9px] text-rose-300 font-bold mt-0.5">${isAr ? 'لم يشارك' : 'Did not play'}</div></div>`;
+          }
+          return `<div class="bg-slate-900/40 border border-dashed border-slate-700/80 rounded-lg px-1.5 py-1.5 text-center"><div class="text-[9px] text-slate-500 font-bold leading-tight">${lbl}</div><div class="text-[9px] text-slate-500 font-semibold mt-0.5">${isAr ? 'قيد الانتظار' : 'Pending'}</div></div>`;
+        }).join('');
+        vsWrap.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-extrabold text-amber-300">⚔️ ${isAr ? 'سجل نقاط VS اليومية (الأسبوع الحالي)' : 'Weekly VS Daily Log (Current Week)'}</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black">${rankBadge}</span></div><div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">${cells}</div>`;
       }
 
       const notesBox = document.getElementById('prof-notes-box');
