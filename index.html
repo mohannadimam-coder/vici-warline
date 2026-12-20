@@ -6485,9 +6485,35 @@ ${d.summary}
       const vipName = (tc.vips && tc.vips[0]) ? tc.vips[0] : (isArTa ? 'سيتم التحديد لاحقاً' : 'TBD');
       const tTime = tc.trainTime || (isArTa ? 'غير محدد' : 'TBD');
       const vReason = isArTa ? (tc.vipReason || 'تقدير من القيادة') : toEnVipReason(tc.vipReason);
+      // Always prefer live Auto Train Rotation schedule row (exact match with Today Train Alert card)
+      let autoRow = null;
+      try {
+        if (typeof getAdminTrainVipRows === 'function') {
+          const rows = getAdminTrainVipRows() || [];
+          autoRow = rows.find(r => r.date === todayIso) || rows.find(r => r.date >= todayIso) || rows[0] || null;
+        }
+      } catch (e) {}
+      if (autoRow) {
+        const aDate = autoRow.date || todayIso;
+        const aDay = autoRow.day || '';
+        const aEvt = autoRow.eventType || autoRow.event || '';
+        const aCond = autoRow.conductor || tc.name;
+        const aCondReason = autoRow.conductorReason || '';
+        const aVip = autoRow.vip || 'Pending';
+        const aVipRole = autoRow.vipRole || 'VIP';
+        const aVipReason = autoRow.vipReason || '';
+        const aNext = addDaysIso(aDate, 7);
+        const aTime = '16:00 UTC';
+        const isGuard = /guard/i.test(aVipRole);
+        const vipIcon = isGuard ? '🛡️' : '⭐';
+        openWhatsAppShare(isArTa
+          ? `🚂 *VICI ALLIANCE (${state.serverId}) | تنبيه قطار اليوم*\n\n📅 *التاريخ:* ${aDay} ${aDate}\n🎯 *الحدث:* ${aEvt}\n⏰ *وقت الانطلاق:* ${aTime}\n👑 *سائق القطار:* ${aCond}${aCondReason ? '\n📝 *السبب:* ' + aCondReason : ''}\n${vipIcon} *${aVipRole}:* ${aVip}${aVipReason ? ' — ' + aVipReason : ''}\n🔁 *الجولة القادمة:* ${aNext}`
+          : `🚂 *VICI ALLIANCE (${state.serverId}) | Today Train Alert*\n\n📅 *Date:* ${aDay}, ${aDate}\n🎯 *Event:* ${aEvt}\n⏰ *Launch Time:* ${aTime}\n👑 *Conductor:* ${aCond}${aCondReason ? '\n📝 *Reason:* ' + aCondReason : ''}\n${vipIcon} *${aVipRole}:* ${aVip}${aVipReason ? ' — ' + aVipReason : ''}\n🔁 *Next Round:* ${aNext}`);
+        return;
+      }
       openWhatsAppShare(isArTa
-        ? `🚂🔥 *VICI ALLIANCE (${state.serverId}) | إشعار قطار التحالف* 🔥🚂\n\n📅 *تاريخ القطار:* ${tc.trainDate}\n⏰ *وقت الانطلاق:* ${tTime}\n👑 *Train Conductor:* ${tc.name} (${tc.rank})\n⭐ *العضو المختار للـ VIP:* ${vipName}\n📝 *سبب اختيار الـ VIP:* ${vReason}\n🔁 *الجولة القادمة:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`
-        : `🚂🔥 *VICI ALLIANCE (${state.serverId}) | Alliance Train Alert* 🔥🚂\n\n📅 *Train Date:* ${tc.trainDate}\n⏰ *Launch Time:* ${tTime}\n👑 *Conductor:* ${tc.name} (${tc.rank})\n⭐ *Selected VIP:* ${vipName}\n📝 *VIP Reason:* ${vReason}\n🔁 *Next Round:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`);
+        ? `🚂 *VICI ALLIANCE (${state.serverId}) | إشعار قطار التحالف*\n\n📅 *تاريخ القطار:* ${tc.trainDate}\n⏰ *وقت الانطلاق:* ${tTime}\n👑 *Conductor:* ${tc.name} (${tc.rank})\n⭐ *Selected VIP:* ${vipName}\n📝 *VIP Reason:* ${vReason}\n🔁 *Next Round:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`
+        : `🚂 *VICI ALLIANCE (${state.serverId}) | Alliance Train Alert*\n\n📅 *Date:* ${tc.trainDate}\n⏰ *Launch Time:* ${tTime}\n👑 *Conductor:* ${tc.name} (${tc.rank})\n⭐ *Selected VIP:* ${vipName}\n📝 *VIP Reason:* ${vReason}\n🔁 *Next Round:* ${tc.nextRound || addDaysIso(tc.trainDate, 7)}`);
     });
 
     document.getElementById('btn-auto-rotate-overdue')?.addEventListener('click', () => {
@@ -9634,6 +9660,15 @@ ${d.summary}
             + '<a href="https://www.reddit.com/search/?q=' + qEnc + '" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-orange-500/20 border border-orange-400/40 text-orange-300 text-[10px] font-bold hover:bg-orange-400 hover:text-slate-950 transition">👾 Reddit</a>'
             + '<a href="https://www.youtube.com/results?search_query=' + qEnc + '" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[10px] font-bold hover:bg-rose-400 hover:text-slate-950 transition">▶️ YouTube</a>';
           div.appendChild(links);
+        }
+
+                if (role === 'bot' && text && !text.startsWith('Hi Warrior!') && !text.startsWith('أهلاً أيها المحارب')) {
+          const waBar = document.createElement('div');
+          waBar.className = 'flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-slate-700/60';
+          waBar.dir = 'ltr';
+          const waEnc = encodeURIComponent(String(text));
+          waBar.innerHTML = '<a href="https://wa.me/?text=' + waEnc + '" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-[#25D366]/20 border border-[#25D366]/45 text-[#4ade80] text-[10px] font-extrabold hover:bg-[#25D366] hover:text-slate-950 transition">📲 Share on WhatsApp</a>';
+          div.appendChild(waBar);
         }
 
         box.appendChild(div);
