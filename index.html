@@ -6228,8 +6228,25 @@ ${d.summary}
     });
 
     document.getElementById('btn-share-train-wa')?.addEventListener('click', () => {
-      const scheduled = state.roster.filter(m => m.trainDate >= '2026-12-09').sort((a, b) => a.trainDate.localeCompare(b.trainDate));
       const isArTs = getUiLang() === 'ar';
+      const autoRows = Array.isArray(window.__viciAllTrainRows) && window.__viciAllTrainRows.length
+        ? window.__viciAllTrainRows
+        : null;
+      if (autoRows) {
+        const lines = autoRows.map(r => {
+          const isGuard = !!r.isGuardVip;
+          const vipLabel = isGuard ? '🛡️ Guard VIP' : '⭐ VIP';
+          const vipVal = r.vip || 'Pending';
+          const evTxt = r.source ? ` (${r.source})` : '';
+          const dayTxt = r.weekday ? `${r.weekday} ` : '';
+          return `• *${dayTxt}${r.date}* ⏰ 16:00 UTC — *${r.conductor}*${evTxt}\n  ${vipLabel}: *${vipVal}*${r.vipReason ? ' — ' + r.vipReason : ''}`;
+        }).join('\n\n');
+        openWhatsAppShare(isArTs
+          ? `🚂 *VICI ALLIANCE (${state.serverId}) | جدول القطار ومقاعد VIP الأسبوعي*\n\n${lines}`
+          : `🚂 *VICI ALLIANCE (${state.serverId}) | Weekly Train & VIP Schedule*\n\n${lines}`);
+        return;
+      }
+      const scheduled = state.roster.filter(m => m.trainDate >= '2026-12-09').sort((a, b) => a.trainDate.localeCompare(b.trainDate));
       const lines = scheduled.map(m => `• *${m.trainDate}*${m.trainTime ? ' ⏰ ' + m.trainTime : ''} — *${m.name}* (${m.rank})${m.vips && m.vips[0] ? ' | ⭐ VIP: ' + m.vips[0] + (m.vipReason ? ' (' + (isArTs ? m.vipReason : toEnVipReason(m.vipReason)) + ')' : '') : ''}`).join('\n');
       openWhatsAppShare(isArTs ? `🚂 *VICI ALLIANCE | جدول القطار ومقاعد VIP*\n\n${lines}` : `🚂 *VICI ALLIANCE | Train & VIP Schedule*\n\n${lines}`);
     });
@@ -6267,8 +6284,39 @@ ${d.summary}
     });
 
     document.getElementById('btn-share-inactive-wa')?.addEventListener('click', () => {
-      const inact = state.roster.filter(m => String(m.lastSeen || '').includes('ي') || m.status === 'offline');
-      openWhatsAppShare(getUiLang() === 'ar' ? `⚠️ *VICI ALLIANCE | تنبيه الخمول (+24 ساعة) — ${state.serverId}*\n` + inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M) — ${m.lastSeen}`).join('\n') : `⚠️ *VICI ALLIANCE | Inactivity Alert (+24h) — ${state.serverId}*\n` + inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M) — ${window.toEnDisplay ? window.toEnDisplay(getActualSimLastSeen(m)) : getActualSimLastSeen(m)}`).join('\n'));
+      const isArIn = getUiLang() === 'ar';
+      const maxDayIdx = (state.roster || []).reduce((mx, m) => {
+        if (!Array.isArray(m.vd)) return mx;
+        for (let i = m.vd.length - 1; i >= 0; i--) {
+          if (m.vd[i] !== null && m.vd[i] !== undefined) return Math.max(mx, i);
+        }
+        return mx;
+      }, -1);
+      const missedList = (state.roster || []).map(m => {
+        const missedDays = [];
+        if (maxDayIdx >= 0 && Array.isArray(m.vd)) {
+          for (let i = 0; i <= maxDayIdx; i++) {
+            if (m.vd[i] === null || m.vd[i] === undefined) missedDays.push(i + 1);
+          }
+        }
+        return { m, missedDays };
+      }).filter(x => x.missedDays.length > 0);
+      if (missedList.length) {
+        const lines = missedList.map(({ m, missedDays }) => {
+          const vsPts = Number(m.vsPoints || 0).toFixed(2) + 'M';
+          return isArIn
+            ? `• [${m.rank}] ${m.name} (${vsPts}) — لم يشارك: ${missedDays.map(d => 'اليوم ' + d).join('، ')}`
+            : `• [${m.rank}] ${m.name} (${vsPts}) — Did not play: ${missedDays.map(d => 'D' + d).join(', ')}`;
+        }).join('\n');
+        openWhatsAppShare(isArIn
+          ? `⚠️ *VICI ALLIANCE | تقرير عدم المشاركة في VS — ${state.serverId}*\n\n${lines}`
+          : `⚠️ *VICI ALLIANCE | VS Non-Participation Alert — ${state.serverId}*\n\n${lines}`);
+        return;
+      }
+      const inact = state.roster.filter(m => m.status === 'offline');
+      openWhatsAppShare(isArIn
+        ? `⚠️ *VICI ALLIANCE | تنبيه النشاط — ${state.serverId}*\n` + (inact.length ? inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M)`).join('\n') : '• لا يوجد أعضاء متغيبين مسجلين حالياً.')
+        : `⚠️ *VICI ALLIANCE | Activity Alert — ${state.serverId}*\n` + (inact.length ? inact.map(m => `• [${m.rank}] ${m.name} (${m.power}M)`).join('\n') : '• No inactive/missing VS members flagged right now.'));
     });
 
     document.getElementById('roster-add-form')?.addEventListener('submit', (e) => {
@@ -6471,6 +6519,20 @@ ${d.summary}
 
     document.getElementById('btn-complete-today-train')?.addEventListener('click', () => {
       const todayIso = getUtcTodayIso();
+      const autoRow = window.__viciActiveTrainRow
+        || (Array.isArray(window.__viciAllTrainRows) ? (window.__viciAllTrainRows.find(r => r.date === todayIso) || window.__viciAllTrainRows[0]) : null);
+      if (autoRow && autoRow.conductor) {
+        const norm = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const cName = autoRow.conductor;
+        const cNorm = norm(cName);
+        const match = state.roster.find(m => m.name === cName || norm(m.name) === cNorm || (cNorm.includes('wolff') && norm(m.name).includes('wolff')));
+        if (match) {
+          completeAndRotateTrain(match.id);
+          return;
+        }
+        showToast(`Train completed: ${cName} (${autoRow.date}) ✓`, 'success');
+        return;
+      }
       const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
       const todayConductor = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
       if (todayConductor) completeAndRotateTrain(todayConductor.id);
@@ -6485,30 +6547,25 @@ ${d.summary}
       const vipName = (tc.vips && tc.vips[0]) ? tc.vips[0] : (isArTa ? 'سيتم التحديد لاحقاً' : 'TBD');
       const tTime = tc.trainTime || (isArTa ? 'غير محدد' : 'TBD');
       const vReason = isArTa ? (tc.vipReason || 'تقدير من القيادة') : toEnVipReason(tc.vipReason);
-      // Always prefer live Auto Train Rotation schedule row (exact match with Today Train Alert card)
-      let autoRow = null;
-      try {
-        if (typeof getAdminTrainVipRows === 'function') {
-          const rows = getAdminTrainVipRows() || [];
-          autoRow = rows.find(r => r.date === todayIso) || rows.find(r => r.date >= todayIso) || rows[0] || null;
-        }
-      } catch (e) {}
+      // Exact live row from renderUnifiedTrainCards() — guaranteed 1:1 match with Today Train Alert card
+      const autoRow = window.__viciActiveTrainRow
+        || (Array.isArray(window.__viciAllTrainRows) ? (window.__viciAllTrainRows.find(r => r.date === todayIso) || window.__viciAllTrainRows[0]) : null);
       if (autoRow) {
         const aDate = autoRow.date || todayIso;
-        const aDay = autoRow.day || '';
-        const aEvt = autoRow.eventType || autoRow.event || '';
+        const aDay = autoRow.weekday || autoRow.day || '';
+        const aEvt = autoRow.source || autoRow.eventType || autoRow.event || '';
         const aCond = autoRow.conductor || tc.name;
-        const aCondReason = autoRow.conductorReason || '';
+        const aCondReason = autoRow.reason || autoRow.conductorReason || '';
         const aVip = autoRow.vip || 'Pending';
-        const aVipRole = autoRow.vipRole || 'VIP';
+        const isGuard = !!autoRow.isGuardVip || /guard/i.test(autoRow.vipRole || '');
+        const aVipRole = isGuard ? 'Guard VIP' : 'VIP';
         const aVipReason = autoRow.vipReason || '';
         const aNext = addDaysIso(aDate, 7);
         const aTime = '16:00 UTC';
-        const isGuard = /guard/i.test(aVipRole);
         const vipIcon = isGuard ? '🛡️' : '⭐';
         openWhatsAppShare(isArTa
-          ? `🚂 *VICI ALLIANCE (${state.serverId}) | تنبيه قطار اليوم*\n\n📅 *التاريخ:* ${aDay} ${aDate}\n🎯 *الحدث:* ${aEvt}\n⏰ *وقت الانطلاق:* ${aTime}\n👑 *سائق القطار:* ${aCond}${aCondReason ? '\n📝 *السبب:* ' + aCondReason : ''}\n${vipIcon} *${aVipRole}:* ${aVip}${aVipReason ? ' — ' + aVipReason : ''}\n🔁 *الجولة القادمة:* ${aNext}`
-          : `🚂 *VICI ALLIANCE (${state.serverId}) | Today Train Alert*\n\n📅 *Date:* ${aDay}, ${aDate}\n🎯 *Event:* ${aEvt}\n⏰ *Launch Time:* ${aTime}\n👑 *Conductor:* ${aCond}${aCondReason ? '\n📝 *Reason:* ' + aCondReason : ''}\n${vipIcon} *${aVipRole}:* ${aVip}${aVipReason ? ' — ' + aVipReason : ''}\n🔁 *Next Round:* ${aNext}`);
+          ? `🚂 *VICI ALLIANCE (${state.serverId}) | تنبيه قطار اليوم*\n\n📅 *التاريخ:* ${aDay ? aDay + '، ' : ''}${aDate}\n🎯 *الحدث:* ${aEvt}\n⏰ *وقت الانطلاق:* ${aTime}\n👑 *سائق القطار:* ${aCond}${aCondReason ? '\n📝 *السبب:* ' + aCondReason : ''}\n${vipIcon} *${aVipRole}:* ${aVip}${aVipReason ? ' — ' + aVipReason : ''}\n🔁 *الجولة القادمة:* ${aNext}`
+          : `🚂 *VICI ALLIANCE (${state.serverId}) | Today Train Alert*\n\n📅 *Date:* ${aDay ? aDay + ', ' : ''}${aDate}\n🎯 *Event:* ${aEvt}\n⏰ *Launch Time:* ${aTime}\n👑 *Conductor:* ${aCond}${aCondReason ? '\n📝 *Reason:* ' + aCondReason : ''}\n${vipIcon} *${aVipRole}:* ${aVip}${aVipReason ? ' — ' + aVipReason : ''}\n🔁 *Next Round:* ${aNext}`);
         return;
       }
       openWhatsAppShare(isArTa
@@ -6563,7 +6620,24 @@ ${d.summary}
       if (!m) return;
       const isArMp = getUiLang() === 'ar';
       const histLines = (m.trainHistory || []).slice(0, 6).map(h => `• ${h.date} | ${toEnRole(h.role)}: ${toEnVipReason(h.reason)}`).join('\n') || (isArMp ? 'لا توجد سجلات بعد' : 'No history records yet');
-      openWhatsAppShare(isArMp ? `📋 *ملف عضو تحالف Vici: ${m.name}* (${m.rank} • Lv ${m.level})\n• قيادة القطار: ${m.trainCount || 0} مرة\n• مقاعد VIP: ${m.vipCount || 0} مرة\n\n*السجل:*\n${histLines}` : `📋 *Vici Member Dossier: ${m.name}* (${m.rank} • Lv ${m.level})\n• Train Conductor: ${m.trainCount || 0}x\n• VIP Seats: ${m.vipCount || 0}x\n\n*History:*\n${histLines}`);
+      const vsTotal = (m.vsPoints !== undefined && m.vsPoints !== null && m.vsPoints !== '') ? `${Number(m.vsPoints).toFixed(2)}M` : (isArMp ? 'غير متوفر' : 'N/A');
+      const vsRank = m.vsRank ? ` (#${m.vsRank})` : '';
+      let vdBlock = '';
+      if (Array.isArray(m.vd) && m.vd.length) {
+        const vdLines = [];
+        for (let i = 0; i < 7; i++) {
+          const v = m.vd[i];
+          if (v === undefined) vdLines.push(isArMp ? `D${i + 1}: قيد الانتظار` : `D${i + 1}: Pending`);
+          else if (v === null) vdLines.push(isArMp ? `D${i + 1}: لم يشارك` : `D${i + 1}: Did not play`);
+          else vdLines.push(`D${i + 1}: ${Number(v).toFixed(2)}M`);
+        }
+        vdBlock = isArMp
+          ? `\n\n⚔️ *سجل VS الأسبوعي:*\n${vdLines.join(' | ')}`
+          : `\n\n⚔️ *Weekly VS Daily Log:*\n${vdLines.join(' | ')}`;
+      }
+      openWhatsAppShare(isArMp
+        ? `📋 *ملف عضو تحالف Vici: ${m.name}* (${m.rank} • Lv ${m.level})\n• نقاط VS: ${vsTotal}${vsRank}\n• قيادة القطار: ${m.trainCount || 0} مرة\n• مقاعد VIP: ${m.vipCount || 0} مرة${vdBlock}\n\n*السجل:*\n${histLines}`
+        : `📋 *Vici Member Dossier: ${m.name}* (${m.rank} • Lv ${m.level})\n• VS Points: ${vsTotal}${vsRank}\n• Train Conductor: ${m.trainCount || 0}x\n• VIP Seats: ${m.vipCount || 0}x${vdBlock}\n\n*History:*\n${histLines}`);
     });
 
     // --- Strikes Handlers ---
@@ -7837,10 +7911,17 @@ ${d.summary}
 
     document.getElementById('btn-remind-train-15m')?.addEventListener('click', () => {
       const todayIso = getUtcTodayIso();
+      const autoRow = window.__viciActiveTrainRow
+        || (Array.isArray(window.__viciAllTrainRows) ? (window.__viciAllTrainRows.find(r => r.date === todayIso) || window.__viciAllTrainRows[0]) : null);
+      if (autoRow) {
+        const title = `Train: ${autoRow.conductor} (${autoRow.weekday || autoRow.date})`;
+        schedule15MinReminder(title, '16:00 UTC');
+        return;
+      }
       const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
       const tc = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
       const title = tc ? `Train (${tc.name})` : "Today's Alliance Train";
-      schedule15MinReminder(title, (tc && tc.trainTime) || '20:00 UTC');
+      schedule15MinReminder(title, (tc && tc.trainTime) || '16:00 UTC');
     });
 
     // --- 5. Weekly Growth Tracker & Top 5 Rising Stars ---
@@ -8051,6 +8132,8 @@ ${d.summary}
         drawTacticalCardBase(ctx, w, h, '#f59e0b');
 
         const todayIso = getUtcTodayIso();
+        const autoRow = window.__viciActiveTrainRow
+          || (Array.isArray(window.__viciAllTrainRows) ? (window.__viciAllTrainRows.find(r => r.date === todayIso) || window.__viciAllTrainRows[0]) : null);
         const scheduled = state.roster.filter(m => m.trainDate).sort((a, b) => a.trainDate.localeCompare(b.trainDate));
         const tc = scheduled.find(m => m.trainDate === todayIso) || scheduled.find(m => m.trainDate >= todayIso) || scheduled[0];
 
@@ -8058,7 +8141,32 @@ ${d.summary}
         ctx.font = '900 38px sans-serif';
         ctx.fillText("TODAY'S ALLIANCE TRAIN", 56, 145);
 
-        if (tc) {
+        if (autoRow) {
+          const isGuard = !!autoRow.isGuardVip;
+          const vipLabel = isGuard ? '🛡️ Guard VIP' : '⭐ VIP Seat';
+          const vipName = autoRow.vip || 'Pending Selection';
+          const reason = autoRow.vipReason || autoRow.conductorReason || 'Weekly Rotation';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 44px sans-serif';
+          ctx.fillText(`🚂 Conductor: ${autoRow.conductor}`, 56, 225);
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText(`🎯 ${autoRow.weekday || ''} • ${autoRow.source || 'Alliance Train'}`, 56, 265);
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillText(`${vipLabel}: ${vipName}`, 56, 320);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 22px sans-serif';
+          const shortReason = String(reason).length > 58 ? String(reason).slice(0, 55) + '...' : String(reason);
+          ctx.fillText(`📝 ${shortReason}`, 56, 368);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 22px monospace';
+          ctx.fillText(`⏰ Launch: 16:00 UTC   •   📅 Date: ${autoRow.date}`, 56, 422);
+        } else if (tc) {
           const vipList = (tc.vips && tc.vips.length) ? tc.vips.join(', ') : 'Pending Selection';
           const reason = toEnVipReason(tc.vipReason);
           ctx.fillStyle = '#ffffff';
@@ -8075,7 +8183,7 @@ ${d.summary}
 
           ctx.fillStyle = '#cbd5e1';
           ctx.font = 'bold 22px monospace';
-          ctx.fillText(`⏰ Launch: ${tc.trainTime || '20:00 UTC'}   •   📅 Date: ${tc.trainDate}`, 56, 420);
+          ctx.fillText(`⏰ Launch: ${tc.trainTime || '16:00 UTC'}   •   📅 Date: ${tc.trainDate}`, 56, 420);
         } else {
           ctx.fillStyle = '#cbd5e1';
           ctx.font = 'bold 30px sans-serif';
@@ -9239,6 +9347,8 @@ ${d.summary}
         const rows = buildSchedule();
         const todayIso = (typeof getUtcTodayIso === 'function') ? getUtcTodayIso() : CYCLE_START_ISO;
         const activeRow = rows.find(r => r.date === todayIso) || rows[0];
+        window.__viciActiveTrainRow = activeRow;
+        window.__viciAllTrainRows = rows;
 
         // Sync top banners & hub counters cleanly to the NEW automated schedule
         const stripName = document.getElementById('strip-train-conductor');
