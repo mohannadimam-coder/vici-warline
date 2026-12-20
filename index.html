@@ -9663,6 +9663,157 @@ ${d.summary}
           };
         }
 
+        // 1.5 Persistent Memory Snapshot (remembers past syncs inside browser localStorage)
+        try {
+          if (typeof state !== 'undefined' && Array.isArray(state.roster) && state.roster.length) {
+            const memKey = 'vici_ai_memory_v1';
+            const mem = JSON.parse(localStorage.getItem(memKey) || '{}');
+            mem.lastSaved = state.syncedAt || new Date().toISOString();
+            mem.vsScore = (state.vsRivalry && state.vsRivalry.weeklyScore) || mem.vsScore || '0 - 13';
+            mem.memberCount = state.roster.length;
+            mem.absentByDay = {};
+            const maxDays = Math.max(0, ...state.roster.map(m => Array.isArray(m.vd) ? m.vd.length : 0));
+            for (let d = 0; d < maxDays; d++) {
+              mem.absentByDay['D' + (d + 1)] = state.roster.filter(m => Array.isArray(m.vd) && d < m.vd.length && m.vd[d] === null).map(m => m.name);
+            }
+            localStorage.setItem(memKey, JSON.stringify(mem));
+          }
+        } catch (e) {}
+
+        // Helper: extract day number 1..7 from Arabic or English query
+        function extractDayNum(txt) {
+          const t = txt.toLowerCase();
+          if (/اليوم\s*(الاول|الأول|1)|day\s*1|\bd1\b|monday|الاثنين|الإثنين/.test(t)) return 1;
+          if (/اليوم\s*(الثاني|2)|day\s*2|\bd2\b|tuesday|الثلاثاء/.test(t)) return 2;
+          if (/اليوم\s*(الثالث|3)|day\s*3|\bd3\b|wednesday|الاربعاء|الأربعاء/.test(t)) return 3;
+          if (/اليوم\s*(الرابع|4)|day\s*4|\bd4\b|thursday|الخميس/.test(t)) return 4;
+          if (/اليوم\s*(الخامس|5)|day\s*5|\bd5\b|friday|الجمعة/.test(t)) return 5;
+          if (/اليوم\s*(السادس|6)|day\s*6|\bd6\b|saturday|السبت/.test(t)) return 6;
+          if (/اليوم\s*(السابع|7)|day\s*7|\bd7\b|sunday|الاحد|الأحد/.test(t)) return 7;
+          return null;
+        }
+        const dayDates = {1:'2026-12-14',2:'2026-12-15',3:'2026-12-16',4:'2026-12-17',5:'2026-12-18',6:'2026-12-19',7:'2026-12-20'};
+        const maxVdLen = Math.max(0, ...roster.map(m => Array.isArray(m.vd) ? m.vd.length : 0));
+
+        // 1.6 Non-participation / Absent members query (any day 1..7 or full week summary)
+        if (/لم يشارك|غاب|غياب|غير مشارك|absent|did\s*not\s*(play|participate)|didn'?t\s*(play|participate)|missed|skip/i.test(ql)) {
+          const dn = extractDayNum(q);
+          if (dn && dn <= maxVdLen) {
+            const abs = roster.filter(m => Array.isArray(m.vd) && (dn - 1) < m.vd.length && m.vd[dn - 1] === null);
+            const names = abs.map(m => m.name + ' (' + (m.rank || '-') + ')').join(', ');
+            return {
+              lang: lang,
+              text: abs.length
+                ? (ar
+                    ? '📋 غير المشاركين في اليوم ' + dn + ' (' + (dayDates[dn] || '') + ') — العدد ' + abs.length + ':\n• ' + abs.map(m => m.name + ' (' + (m.rank || '-') + ')').join('\n• ')
+                    : '📋 Absent on VS Day ' + dn + ' (' + (dayDates[dn] || '') + ') — ' + abs.length + ' member(s):\n• ' + abs.map(m => m.name + ' (' + (m.rank || '-') + ')').join('\n• '))
+                : (ar
+                    ? '✅ جميع الأعضاء شاركوا في اليوم ' + dn + ' (' + (dayDates[dn] || '') + ')!'
+                    : '✅ All members participated on VS Day ' + dn + ' (' + (dayDates[dn] || '') + ')!'),
+              searchQuery: null
+            };
+          }
+          // Summary across ALL recorded days
+          const summaryLines = [];
+          for (let d = 1; d <= maxVdLen; d++) {
+            const abs = roster.filter(m => Array.isArray(m.vd) && (d - 1) < m.vd.length && m.vd[d - 1] === null);
+            summaryLines.push(
+              (ar ? '• اليوم ' + d + ' (' + (dayDates[d] || '') + '): ' : '• Day ' + d + ' (' + (dayDates[d] || '') + '): ') +
+              (abs.length ? abs.map(m => m.name).join(', ') + ' (' + abs.length + ')' : (ar ? 'مشاركة كاملة ✅' : 'Full participation ✅'))
+            );
+          }
+          return {
+            lang: lang,
+            text: (ar ? '📋 سجل عدم المشاركة لكل أيام الـ VS المسجّلة:\n' : '📋 VS Non-Participation Log (All Recorded Days):\n') + (summaryLines.join('\n') || (ar ? 'لا توجد بيانات يومية بعد.' : 'No daily VS data synced yet.')),
+            searchQuery: null
+          };
+        }
+
+        // 1.7 Train Conductor / VIP count query ("كم مرة اخذ فلان القطار" / "how many times did X drive the train")
+        if (/كم\s*(مرة|عدد)|how\s*many\s*(times|trains?|vips?)|train\s*count|vip\s*count|اخذ.*قطار|قاد.*قطار|drove\s*the\s*train/i.test(ql)) {
+          const named = roster.find(m => { const mn = norm(m.name); return mn.length >= 3 && norm(q).includes(mn); });
+          if (named) {
+            const hist = Array.isArray(named.trainHistory) ? named.trainHistory : [];
+            const condHist = hist.filter(e => /conductor|train/i.test(e.role || ''));
+            const vipHist = hist.filter(e => /vip/i.test(e.role || ''));
+            const condCount = Math.max(Number(named.trainCount || 0), condHist.length);
+            const vipCount = Math.max(Number(named.vipCount || 0), vipHist.length);
+            const dates = condHist.map(e => e.date).filter(Boolean).join(', ');
+            const vipDates = vipHist.map(e => e.date).filter(Boolean).join(', ');
+            return {
+              lang: lang,
+              text: ar
+                ? '🚂 سجل القطار والـ VIP للاعب ' + named.name + ':\n• عدد مرات قيادة القطار: ' + condCount + (dates ? ' (' + dates + ')' : '') + '\n• عدد مرات مقعد VIP: ' + vipCount + (vipDates ? ' (' + vipDates + ')' : '') + (named.trainDate ? '\n• الموعد المسجّل القادم: ' + named.trainDate : '')
+                : '🚂 Train & VIP Record for ' + named.name + ':\n• Train Conductor: ' + condCount + ' time(s)' + (dates ? ' (' + dates + ')' : '') + '\n• VIP Seat: ' + vipCount + ' time(s)' + (vipDates ? ' (' + vipDates + ')' : '') + (named.trainDate ? '\n• Next Scheduled Date: ' + named.trainDate : ''),
+              searchQuery: null
+            };
+          }
+          // Top conductors overall
+          const topCond = roster.map(m => ({
+            name: m.name,
+            c: Math.max(Number(m.trainCount || 0), (m.trainHistory || []).filter(e => /conductor|train/i.test(e.role || '')).length),
+            v: Math.max(Number(m.vipCount || 0), (m.trainHistory || []).filter(e => /vip/i.test(e.role || '')).length)
+          })).filter(x => x.c > 0 || x.v > 0).sort((a, b) => (b.c - a.c) || (b.v - a.v)).slice(0, 12);
+          return {
+            lang: lang,
+            text: (ar ? '🚂 أكثر الأعضاء حصولًا على القطار والـ VIP:\n' : '🚂 Top Train Conductor & VIP Counts:\n') + topCond.map((x, i) => (i + 1) + '. ' + x.name + ' — Train: ' + x.c + ' | VIP: ' + x.v).join('\n'),
+            searchQuery: null
+          };
+        }
+
+        // 1.8 Dynamic numeric threshold filter ("تقل نقاطهم عن X" / "below X" / "above X" / "over X" / "أكثر من X")
+        const isBelow = /تقل|أقل\s*من|اقل\s*من|دون|تحت|below|under|less\s*than|fewer\s*than|<\s*\d/i.test(ql);
+        const isAbove = /تزيد|أكثر\s*من|اكثر\s*من|فوق|أعلى\s*من|اعلى\s*من|above|over|more\s*than|greater\s*than|>\s*\d/i.test(ql);
+        if (isBelow || isAbove) {
+          const numMatch = q.match(/(\d+(?:[.,]\d+)?)\s*(m|million|مليون|ملايين|k|thousand|ألف|الف)?/i);
+          if (numMatch) {
+            let threshold = parseFloat(numMatch[1].replace(',', '.'));
+            const unit = (numMatch[2] || '').toLowerCase();
+            if (/k|thousand|ألف|الف/.test(unit)) threshold = threshold / 1000;
+            const usePower = /قوة|power/i.test(ql);
+            const dn = (!usePower) ? extractDayNum(q) : null;
+            const rows = roster.map(m => {
+              let val = 0;
+              if (usePower) val = Number(m.power || 0);
+              else if (dn && Array.isArray(m.vd) && (dn - 1) < m.vd.length) val = m.vd[dn - 1] === null ? 0 : Number(m.vd[dn - 1]);
+              else val = Number(m.vsPoints || 0);
+              return { name: m.name, rank: m.rank || '-', val: val, absent: (dn && Array.isArray(m.vd) && m.vd[dn - 1] === null) };
+            }).filter(x => isBelow ? x.val < threshold : x.val > threshold)
+              .sort((a, b) => isBelow ? (a.val - b.val) : (b.val - a.val));
+            const metricLabel = usePower
+              ? (ar ? 'القوة' : 'Power')
+              : (dn ? (ar ? 'نقاط VS اليوم ' + dn : 'VS Day ' + dn) : (ar ? 'مجموع VS التراكمي' : 'Cumulative VS'));
+            const condLabel = isBelow ? (ar ? 'أقل من' : 'below') : (ar ? 'أكثر من' : 'above');
+            const shown = rows.slice(0, 25);
+            return {
+              lang: lang,
+              text: (ar
+                ? '📊 الأعضاء الذين ' + metricLabel + ' لديهم ' + condLabel + ' ' + threshold + 'M — العدد ' + rows.length + ':\n'
+                : '📊 Members with ' + metricLabel + ' ' + condLabel + ' ' + threshold + 'M (' + rows.length + ' found):\n') +
+                (shown.length
+                  ? shown.map((x, i) => (i + 1) + '. ' + x.name + ' (' + x.rank + ') — ' + (x.absent ? (ar ? 'لم يشارك' : 'Did not play') : x.val.toFixed(2) + 'M')).join('\n') +
+                    (rows.length > 25 ? (ar ? '\n... و' + (rows.length - 25) + ' أعضاء آخرين' : '\n... and ' + (rows.length - 25) + ' more') : '')
+                  : (ar ? 'لا يوجد أعضاء مطابقون لهذا الشرط.' : 'No members match that threshold.')),
+              searchQuery: null
+            };
+          }
+        }
+
+        // 1.9 Live Day X Top-10 leaderboard ("ترتيب اليوم 6" / "top day 6" / "من الأول في اليوم 4")
+        if (/ترتيب|أعلى|اعلى|متصدر|top\s*\d*|leader|mvp|ranking/i.test(ql) && extractDayNum(q)) {
+          const dn = extractDayNum(q);
+          if (dn <= maxVdLen) {
+            const top = roster.filter(m => Array.isArray(m.vd) && typeof m.vd[dn - 1] === 'number')
+              .sort((a, b) => b.vd[dn - 1] - a.vd[dn - 1]).slice(0, 10);
+            return {
+              lang: lang,
+              text: (ar ? '🏆 أعلى 10 لاعبين في VS اليوم ' + dn + ' (' + (dayDates[dn] || '') + '):\n' : '🏆 Top 10 on VS Day ' + dn + ' (' + (dayDates[dn] || '') + '):\n') +
+                top.map((m, i) => (i + 1) + '. ' + m.name + ' (' + (m.rank || '-') + ') — ' + m.vd[dn - 1].toFixed(2) + 'M').join('\n'),
+              searchQuery: null
+            };
+          }
+        }
+
         // 2. Member lookup by name
         const matchedMember = roster.find(m => {
           const mn = norm(m.name);
@@ -9817,15 +9968,73 @@ ${d.summary}
         };
       }
 
+      const CHAT_MEM_KEY = 'vici_ai_chat_mem_v1';
+
+      function buildViCiAiFullContext() {
+        try {
+          const st = (typeof state !== 'undefined' && state) ? state : {};
+          const roster = Array.isArray(st.roster) ? st.roster : [];
+          const compactRoster = roster.map(m => ({
+            n: m.name,
+            r: m.rank,
+            p: m.power,
+            sq: m.squad,
+            vs: m.vsPoints,
+            vsRk: m.vsRank,
+            vd: m.vd || [],
+            tc: Math.max(Number(m.trainCount || 0), (m.trainHistory || []).filter(e => /conductor|train/i.test(e.role || '')).length),
+            vc: Math.max(Number(m.vipCount || 0), (m.trainHistory || []).filter(e => /vip/i.test(e.role || '')).length),
+            td: m.trainDate || '',
+            ffa: m.frostfallA ? (m.frostfallA.rank + ':' + m.frostfallA.supplies) : null,
+            ffb: m.frostfallB ? (m.frostfallB.rank + ':' + m.frostfallB.supplies) : null,
+            h: (m.trainHistory || []).slice(0, 6).map(e => (e.date || '') + '|' + (e.role || '') + '|' + (e.reason || ''))
+          }));
+          let savedMem = {};
+          try { savedMem = JSON.parse(localStorage.getItem('vici_ai_memory_v1') || '{}'); } catch (e) {}
+          return JSON.stringify({
+            syncedAt: st.syncedAt || '',
+            rules: {
+              r4Skip: 'Dynamic MVPs (Frostfall B/A, Weekly VS, Daily VS D1-D4) skip R4/L4 officers to next highest non-R4 scorer.',
+              schedule: 'Sat=Frostfall B (Guard VIP Fake), Sun=Frostfall A (Guard VIP MRAK), Mon=Weekly VS cumulative MVP updated daily (Guard VIP TurkishAttacker), Tue=CAMBO+VS D1 MVP, Wed=sqr3byk`+VS D2 MVP, Thu=CanTodMe+VS D3 MVP, Fri=General-Ash+VS D4 MVP.',
+              nextDayVsRule: 'Daily VS VIP rides on the day after the event day. Never place opponent [LUN] MVPs in [ViCi] slots.',
+              noInGamePresence: 'Never reference in-game online/last seen status.'
+            },
+            vsRivalry: st.vsRivalry || {},
+            frostfallReports: st.frostfallReports || {},
+            eventHistory: (st.eventHistory || []).slice(0, 12),
+            diplomacy: st.diplomacyList || [],
+            seasonalRoadmap: st.seasonalRoadmap || [],
+            absentMemory: savedMem.absentByDay || {},
+            rosterCount: roster.length,
+            roster: compactRoster
+          });
+        } catch (e) {
+          return '{}';
+        }
+      }
+
       async function askLiveGeminiIfConfigured(userText) {
         const apiKey = (localStorage.getItem(KEY_STORE) || '').trim();
         if (!apiKey) return null;
         try {
+          const liveCtx = buildViCiAiFullContext();
           const sysPrompt =
-            'You are ViCi AI, a fierce, super-smart veteran pro player and tactical analyst for Warline: Sniper Squad, Alliance [ViCi] VeniVidiVici (Server #15). '
-            + 'Respond ONLY about Warline: Sniper Squad and Alliance [ViCi]. Politely refuse off-topic questions. '
-            + 'Real troop types in Warline are ONLY Tank, Artillery, and Infantry. Never invent stats or alliance data. '
-            + 'Default language is English. ALWAYS reply in the exact same language the user writes in (English, Arabic, Turkish, Spanish, Russian, French, German, etc.). Be crisp, smart, and actionable.';
+            'You are ViCi AI, an elite tactical analyst and veteran commander for Warline: Sniper Squad, Alliance [ViCi] VeniVidiVici (Server #15). '
+            + 'You have BOTH (1) complete live internal alliance data below AND (2) live Google Search grounding for external Warline news, patches, heroes, gift codes, guides, and meta. '
+            + 'Cross-check numbers carefully from the JSON before answering ANY question about members, non-participants (null in vd array = did not play that day), train/VIP counts (tc/vc/h), Frostfall A/B (ffa/ffb), VS cumulative (vs/vsRk) or daily scores (vd = [D1..D7] in millions), thresholds, comparisons, or strategy. '
+            + 'Real troop types in Warline are ONLY Tank, Artillery, and Infantry. Never invent alliance stats. '
+            + 'Respond ONLY about Warline: Sniper Squad and Alliance [ViCi] (refuse off-topic questions politely). '
+            + 'Default language is English; ALWAYS reply in the exact same language the user writes in (Arabic, English, Turkish, Russian, French, Spanish, German, etc.). '
+            + '\n\nLIVE ALLIANCE DATA (JSON):\n' + liveCtx;
+
+          let chatMem = [];
+          try { chatMem = JSON.parse(localStorage.getItem(CHAT_MEM_KEY) || '[]'); } catch (e) { chatMem = []; }
+          const recentTurns = chatMem.slice(-10).map(t => ({
+            role: t.role === 'user' ? 'user' : 'model',
+            parts: [{ text: String(t.text || '') }]
+          }));
+          recentTurns.push({ role: 'user', parts: [{ text: userText }] });
+
           const res = await fetch(
             'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey),
             {
@@ -9833,15 +10042,39 @@ ${d.summary}
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 system_instruction: { parts: [{ text: sysPrompt }] },
-                contents: [{ role: 'user', parts: [{ text: userText }] }],
+                contents: recentTurns,
                 tools: [{ google_search: {} }]
               })
             }
           );
           if (!res.ok) return null;
           const data = await res.json();
-          const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-          return out || null;
+          const cand = data?.candidates?.[0];
+          let out = cand?.content?.parts?.map(p => p.text || '').join('').trim();
+          if (!out) return null;
+
+          // Append verified external web sources if google_search returned citations
+          const chunks = cand?.groundingMetadata?.groundingChunks || [];
+          const links = [];
+          const seenUrl = new Set();
+          chunks.forEach(c => {
+            const w = c && c.web;
+            if (w && w.uri && !seenUrl.has(w.uri)) {
+              seenUrl.add(w.uri);
+              links.push('• ' + (w.title || w.uri) + ' — ' + w.uri);
+            }
+          });
+          if (links.length) {
+            out += '\n\n🌐 Sources:\n' + links.slice(0, 4).join('\n');
+          }
+
+          // Save multi-turn conversation memory
+          try {
+            chatMem.push({ role: 'user', text: userText }, { role: 'model', text: out.slice(0, 2000) });
+            localStorage.setItem(CHAT_MEM_KEY, JSON.stringify(chatMem.slice(-14)));
+          } catch (e) {}
+
+          return out;
         } catch (e) {
           return null;
         }
