@@ -10050,15 +10050,21 @@ ${d.summary}
 
         // 6. VS Rivalry & Weekly Top VS
         if (/\bvs\b|منافسة|اسبوعي|يومي|rivalry|lun/.test(ql)) {
-          const topVs = roster.slice().sort((a, b) => Number(b.vsPoints || 0) - Number(a.vsPoints || 0)).slice(0, 5);
+          const vsRanked = roster.slice().sort((a, b) => Number(b.vsPoints || 0) - Number(a.vsPoints || 0));
+          const topVs = vsRanked.slice(0, 5);
           const vsList = topVs.map((m, i) => (i + 1) + '. ' + m.name + ' (' + m.rank + ') — ' + (m.vsPoints || 0) + 'M').join('\n');
+          const isR4Rank = m => /4/.test(String(m && m.rank || ''));
+          const topNonR4 = vsRanked.find(m => Number(m.vsPoints || 0) > 0 && !isR4Rank(m));
+          const monRow = Array.isArray(window.__viciAllTrainRows) ? window.__viciAllTrainRows.find(r => /monday/i.test(r.weekday || '')) : null;
+          const monCond = monRow ? monRow.conductor : (topNonR4 ? topNonR4.name : 'Pending');
+          const monScore = topNonR4 ? (' (' + Number(topNonR4.vsPoints || 0).toFixed(2) + 'M)') : '';
           const txt = ar
             ? '⚔️ وضع VS الأسبوعي الحالي (ضد [LUN] LuminUnboundNexus #7):\n'
               + 'أعلى 5 لاعبين في [ViCi]:\n' + vsList + '\n\n'
-              + '💡 نصيحة محترف: اربط صرف التسريعات والطاقة والترقيات بنافذة Arms Race (كل 4 ساعات UTC) لتضاعف الصناديق والمكافآت. سائق الاثنين القادم: Rudiarius مع Guard VIP: TurkishAttacker.'
+              + '💡 نصيحة محترف: اربط صرف التسريعات والطاقة والترقيات بنافذة Arms Race (كل 4 ساعات UTC) لتضاعف الصناديق والمكافآت. سائق الاثنين القادم: ' + monCond + (monRow ? '' : monScore) + ' مع Guard VIP: TurkishAttacker.'
             : '⚔️ Current Weekly VS Intel (vs [LUN] LuminUnboundNexus #7):\n'
               + 'Top 5 [ViCi] contributors:\n' + vsList + '\n\n'
-              + '💡 Pro Tip: Stack speedups, stamina, and upgrades during matching 4-hour UTC Arms Race windows for double rewards. Monday Train goes to top non-R4 Weekly VS scorer (currently Rudiarius, Guard VIP: TurkishAttacker).';
+              + '💡 Pro Tip: Stack speedups, stamina, and upgrades during matching 4-hour UTC Arms Race windows for double rewards. Monday Train goes to top non-R4 Weekly VS scorer (currently ' + monCond + (monRow ? '' : monScore) + ', Guard VIP: TurkishAttacker).';
           return { lang: lang, text: txt, searchQuery: null };
         }
 
