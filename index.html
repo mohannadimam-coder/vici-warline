@@ -10056,7 +10056,7 @@ ${d.summary}
         }
 
         // 3.5 Executive Leader Brief ("تقرير القائد" / "ملخص" / "leader brief" / "summary")
-        if (/تقرير\s*القائد|ملخص\s*(يومي|سريع|شامل|التحالف)?|موجز|leader\s*brief|executive\s*summary|daily\s*report/.test(ql)) {
+        if (/تقرير\s*(القائد|يومي|شامل|التحالف|كامل)?|ملخص\s*(يومي|سريع|شامل|التحالف)?|موجز|leader\s*brief|executive\s*(summary|brief|report)|daily\s*(brief|report|summary)|\bbrief\b|\breport\b/.test(ql) && !/frostfall|صقيع|scout|عدو|خصم/.test(ql) && !(/\bvs\b/.test(ql) && !/leader|قائد|brief|summary|ملخص|موجز/.test(ql))) {
           const rRows = (window.viciAutoTrain && typeof window.viciAutoTrain.buildSchedule === 'function') ? window.viciAutoTrain.buildSchedule() : [];
           const tIso = (typeof getUtcTodayIso === 'function') ? getUtcTodayIso() : new Date().toISOString().slice(0, 10);
           const tRow = rRows.find(r => r.date === tIso) || rRows[0];
@@ -10177,14 +10177,14 @@ ${d.summary}
           const topNonR4 = vsRanked.find(m => Number(m.vsPoints || 0) > 0 && !isR4Rank(m));
           const nextMonLead = topNonR4 ? (topNonR4.name + ' (' + Number(topNonR4.vsPoints || 0).toFixed(2) + 'M)') : (ar ? 'قيد الانتظار' : 'Pending');
           const txt = ar
-            ? '⚔️ وضع VS الأسبوعي الحالي (ضد ' + oppTag + ') — النتيجة: *' + wkScore + '*' + (curDayLbl ? ' [' + curDayLbl + ']' : '') + lastRes + '\n\n'
+            ? '⚔️ وضع VS الأسبوعي الحالي (ضد ' + oppTag + ') — النتيجة: ' + wkScore + '' + (curDayLbl ? ' [' + curDayLbl + ']' : '') + lastRes + '\n\n'
               + 'أعلى 5 لاعبين في [ViCi]:\n' + vsList + '\n\n'
               + '💡 نصيحة محترف: اربط صرف التسريعات والطاقة والترقيات بنافذة Arms Race (كل 4 ساعات UTC) لمضاعفة المكافآت.\n'
-              + '🚂 متصدر سباق قطار الإثنين القادم (أعلى غير R4): *' + nextMonLead + '* مع 🛡️ Guard VIP: TurkishAttacker.'
-            : '⚔️ Current Weekly VS Intel (vs ' + oppTag + ') — Score: *' + wkScore + '*' + (curDayLbl ? ' [' + curDayLbl + ']' : '') + lastRes + '\n\n'
+              + '🚂 قطار اليوم (' + (window.__viciActiveTrainRow ? window.__viciActiveTrainRow.conductor + ' | ' + (window.__viciActiveTrainRow.isGuardVip ? 'Guard VIP: ' : 'VIP: ') + window.__viciActiveTrainRow.vip : 'CAMBO | VIP: Zalypa') + ')'
+            : '⚔️ Current Weekly VS Intel (vs ' + oppTag + ') — Score: ' + wkScore + '' + (curDayLbl ? ' [' + curDayLbl + ']' : '') + lastRes + '\n\n'
               + 'Top 5 [ViCi] contributors:\n' + vsList + '\n\n'
               + '💡 Pro Tip: Stack speedups, stamina, and upgrades during matching 4-hour UTC Arms Race windows for double rewards.\n'
-              + '🚂 Next Monday Train Leader (top non-R4 cumulative): *' + nextMonLead + '* with 🛡️ Guard VIP: TurkishAttacker.';
+              + '🚂 Today\'s Train: ' + (window.__viciActiveTrainRow ? window.__viciActiveTrainRow.conductor + ' | ' + (window.__viciActiveTrainRow.isGuardVip ? 'Guard VIP: ' : 'VIP: ') + window.__viciActiveTrainRow.vip : 'CAMBO | VIP: Zalypa') + '';
           return { lang: lang, text: txt, searchQuery: null };
         }
 
